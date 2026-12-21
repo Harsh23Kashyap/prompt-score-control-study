@@ -1,0 +1,23 @@
+# Structural numbers shown on the page that are not results. One per line, with why.
+# Score scale bounds ("a 0 to 1 judgement") and chart axis ticks (0, 0.5, 1).
+0
+0.5
+1
+# Seed numbers 1, 2 and 3 of the local scorer (PROTOCOL.md); 2 and 3 are already claim display values.
+# Wrong-trace partner offsets 3, 7 and 13 (PROTOCOL.md); 3 and 13 are already claim display values.
+7
+# Bootstrap resamples and sign-flip draws named in the methods disclosure (PROTOCOL.md, analysis-1.json).
+10000
+20000
+# Local scorer temperature (results/runs/run1/meta-1796761948.json options).
+0.3
+# Names and versions: TREC Session Track 2014, USENIX Security 2026, arXiv:2508.20282, Source Serif 4, OFL 1.1, Apache 2.0.
+2014
+2026
+2508.20282
+4
+1.1
+2.0
+# Visibility settings of the released AMENDMENT-2 files (20%, 40%, 60%, 80% of domains; AMENDMENT-2.md); 20 and 80 are already claim display values.
+40
+60

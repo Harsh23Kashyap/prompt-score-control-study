@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/trace-leakage-case-01-func.json" --data website/dist/data.json
+exit 0
+export check PASS: case 0, metric func, 0 problems
+

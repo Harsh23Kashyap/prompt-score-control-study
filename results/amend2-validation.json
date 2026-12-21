@@ -1,0 +1,1005 @@
+{
+ "validator": "validate/validate_amend2.py (second implementation; imports validate_floor only)",
+ "amendment": "AMENDMENT-2.md",
+ "run_id": "amend2-run1",
+ "base_run": "run1",
+ "run_finished": true,
+ "scope": "full run",
+ "passed": false,
+ "checks": [
+  {
+   "name": "seal: freeze.json files unchanged",
+   "ok": true,
+   "detail": "7 files; changed: []"
+  },
+  {
+   "name": "seal: freeze-amendment-2.json files unchanged",
+   "ok": true,
+   "detail": "11 files; changed: []"
+  },
+  {
+   "name": "run meta: templates, model digest, options, shifts and file list agree",
+   "ok": true,
+   "detail": "1 meta files"
+  },
+  {
+   "name": "input hashes: seven released files equal the run meta",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "input hashes: headline file",
+   "ok": true,
+   "detail": "0f424df9187c0930"
+  },
+  {
+   "name": "split: every file has the 20 headline prompts in the headline order",
+   "ok": true,
+   "detail": "differ: []"
+  },
+  {
+   "name": "released E_func means equal AMENDMENT-2's table",
+   "ok": true,
+   "detail": "{\"S14-gemma3-4b-FT\": 0.51, \"S14-gpt4o-0shot\": 0.665, \"S14-gemma3-4b-ICL\": 0.675, \"S14-vis0.2\": 0.725, \"S14-vis0.4\": 0.765, \"S14-vis0.6\": 0.765, \"S14-vis0.8\": 0.75}"
+  },
+  {
+   "name": "sbert: true values equal the released column; partner lists follow the 0.6 rule",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "membership: every record is in AMENDMENT-2's pair set, block amend2, seed 1",
+   "ok": true,
+   "detail": "420 records, 0 outside the set"
+  },
+  {
+   "name": "membership: no pair has two successful records",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "labels: kind is true exactly when i equals j",
+   "ok": true,
+   "detail": "0 mislabelled"
+  },
+  {
+   "name": "identities and scores: every record matches its receipts",
+   "ok": true,
+   "detail": "836 receipts, 420 records; problems: []"
+  },
+  {
+   "name": "headline: run1 block A seed 1 has all 60 pairs at shifts 3 and 7 and they match their receipts",
+   "ok": true,
+   "detail": "60 pairs; problems: []"
+  },
+  {
+   "name": "producer analysis analysis-1.json equals the second implementation",
+   "ok": false,
+   "detail": "['pooled floor', 'released-scale transfer']"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "score change (OBELS E_func in progress)",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "identities and scores: every record matches its receipts"
+   ]
+  },
+  {
+   "name": "score change (judge)",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "identities and scores: every record matches its receipts"
+   ]
+  },
+  {
+   "name": "label flip (placebo marked true)",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "labels: kind is true exactly when i equals j"
+   ]
+  },
+  {
+   "name": "membership: receipt removed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "identities and scores: every record matches its receipts"
+   ]
+  },
+  {
+   "name": "membership: pair outside the design added",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "membership: every record is in AMENDMENT-2's pair set, block amend2, seed 1",
+    "identities and scores: every record matches its receipts"
+   ]
+  },
+  {
+   "name": "membership: duplicate record",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "membership: no pair has two successful records"
+   ]
+  },
+  {
+   "name": "reorder: two released rows swapped",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "split: every file has the 20 headline prompts in the headline order",
+    "sbert: true values equal the released column; partner lists follow the 0.6 rule",
+    "identities and scores: every record matches its receipts"
+   ]
+  },
+  {
+   "name": "reorder: wrong-trace partner index shifted",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "membership: every record is in AMENDMENT-2's pair set, block amend2, seed 1",
+    "identities and scores: every record matches its receipts"
+   ]
+  },
+  {
+   "name": "released E_func value changed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "released E_func means equal AMENDMENT-2's table"
+   ]
+  },
+  {
+   "name": "input hash changed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "input hashes: seven released files equal the run meta"
+   ]
+  },
+  {
+   "name": "near-topic partner list changed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "sbert: true values equal the released column; partner lists follow the 0.6 rule"
+   ]
+  },
+  {
+   "name": "headline run1 score changed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "headline: run1 block A seed 1 has all 60 pairs at shifts 3 and 7 and they match their receipts"
+   ]
+  },
+  {
+   "name": "run options changed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "run meta: templates, model digest, options, shifts and file list agree"
+   ]
+  },
+  {
+   "name": "sealed file changed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "seal: freeze-amendment-2.json files unchanged"
+   ]
+  },
+  {
+   "name": "producer analysis endpoint changed",
+   "applicable": true,
+   "rejected": false,
+   "failed_checks": []
+  }
+ ],
+ "corruptions_applicable_rejected": [
+  14,
+  15
+ ],
+ "released_func_means": {
+  "S14-gemma3-4b-FT": 0.51,
+  "S14-gpt4o-0shot": 0.6650000000000001,
+  "S14-gemma3-4b-ICL": 0.6750000000000002,
+  "S14-vis0.2": 0.7250000000000001,
+  "S14-vis0.4": 0.7650000000000002,
+  "S14-vis0.6": 0.7650000000000001,
+  "S14-vis0.8": 0.7500000000000002
+ },
+ "partners_dropped_near_topic": {
+  "S14-gemma3-4b-FT": 0,
+  "S14-gpt4o-0shot": 0,
+  "S14-gemma3-4b-ICL": 0,
+  "S14-vis0.2": 0,
+  "S14-vis0.4": 0,
+  "S14-vis0.6": 0,
+  "S14-vis0.8": 0
+ },
+ "files": {
+  "S14-gemma3-4b-FT": {
+   "pairs_attempted": 60,
+   "pairs_scored": 59,
+   "failed_or_unparsed_calls": 1,
+   "calls": 120,
+   "complete_enough": true
+  },
+  "S14-gpt4o-0shot": {
+   "pairs_attempted": 60,
+   "pairs_scored": 60,
+   "failed_or_unparsed_calls": 0,
+   "calls": 120,
+   "complete_enough": true
+  },
+  "S14-gemma3-4b-ICL": {
+   "pairs_attempted": 60,
+   "pairs_scored": 60,
+   "failed_or_unparsed_calls": 0,
+   "calls": 120,
+   "complete_enough": true
+  },
+  "S14-vis0.2": {
+   "pairs_attempted": 60,
+   "pairs_scored": 60,
+   "failed_or_unparsed_calls": 0,
+   "calls": 120,
+   "complete_enough": true
+  },
+  "S14-vis0.4": {
+   "pairs_attempted": 60,
+   "pairs_scored": 59,
+   "failed_or_unparsed_calls": 1,
+   "calls": 120,
+   "complete_enough": true
+  },
+  "S14-vis0.6": {
+   "pairs_attempted": 60,
+   "pairs_scored": 57,
+   "failed_or_unparsed_calls": 3,
+   "calls": 120,
+   "complete_enough": true
+  },
+  "S14-vis0.8": {
+   "pairs_attempted": 60,
+   "pairs_scored": 60,
+   "failed_or_unparsed_calls": 0,
+   "calls": 120,
+   "complete_enough": true
+  }
+ },
+ "complete": [
+  7,
+  7
+ ],
+ "per_file": {
+  "S14-gemma3-4b-FT": {
+   "func": {
+    "n_prompts": 20,
+    "local_true_mean": 0.5450000000000002,
+    "floor": 0.30749999999999994,
+    "floor_ci95": [
+     0.26749999999999996,
+     0.35
+    ],
+    "diff": 0.2375,
+    "diff_ci95": [
+     0.14243750000000005,
+     0.33000000000000007
+    ],
+    "positive": 15,
+    "negative": 2
+   },
+   "dom": {
+    "n_prompts": 20,
+    "local_true_mean": 0.77,
+    "floor": 0.39,
+    "floor_ci95": [
+     0.32,
+     0.4575
+    ],
+    "diff": 0.38,
+    "diff_ci95": [
+     0.2549375,
+     0.5
+    ],
+    "positive": 17,
+    "negative": 2
+   },
+   "sem": {
+    "n_prompts": 20,
+    "local_true_mean": 0.425,
+    "floor": 0.3375,
+    "floor_ci95": [
+     0.29000000000000004,
+     0.385
+    ],
+    "diff": 0.08750000000000001,
+    "diff_ci95": [
+     0.0075,
+     0.1725
+    ],
+    "positive": 10,
+    "negative": 5
+   },
+   "ent": {
+    "n_prompts": 20,
+    "local_true_mean": 0.45,
+    "floor": 0.37749999999999995,
+    "floor_ci95": [
+     0.3075,
+     0.44749999999999995
+    ],
+    "diff": 0.07249999999999998,
+    "diff_ci95": [
+     -0.042499999999999996,
+     0.18999999999999997
+    ],
+    "positive": 10,
+    "negative": 7
+   },
+   "judge": {
+    "n_prompts": 20,
+    "local_true_mean": 0.26999999999999996,
+    "floor": 0.04,
+    "floor_ci95": [
+     0.017499999999999998,
+     0.07
+    ],
+    "diff": 0.22999999999999998,
+    "diff_ci95": [
+     0.1325,
+     0.335
+    ],
+    "positive": 17,
+    "negative": 2
+   }
+  },
+  "S14-gpt4o-0shot": {
+   "func": {
+    "n_prompts": 20,
+    "local_true_mean": 0.6200000000000001,
+    "floor": 0.37499999999999994,
+    "floor_ci95": [
+     0.32749999999999996,
+     0.4225
+    ],
+    "diff": 0.24499999999999997,
+    "diff_ci95": [
+     0.19,
+     0.3
+    ],
+    "positive": 18,
+    "negative": 0
+   },
+   "dom": {
+    "n_prompts": 20,
+    "local_true_mean": 0.8099999999999999,
+    "floor": 0.4375,
+    "floor_ci95": [
+     0.3849999999999999,
+     0.49749999999999994
+    ],
+    "diff": 0.37249999999999994,
+    "diff_ci95": [
+     0.2775,
+     0.465
+    ],
+    "positive": 19,
+    "negative": 0
+   },
+   "sem": {
+    "n_prompts": 20,
+    "local_true_mean": 0.5325,
+    "floor": 0.40249999999999997,
+    "floor_ci95": [
+     0.365,
+     0.4450624999999991
+    ],
+    "diff": 0.13000000000000006,
+    "diff_ci95": [
+     0.06250000000000001,
+     0.1975
+    ],
+    "positive": 15,
+    "negative": 4
+   },
+   "ent": {
+    "n_prompts": 20,
+    "local_true_mean": 0.67,
+    "floor": 0.4574999999999999,
+    "floor_ci95": [
+     0.4125,
+     0.5049999999999999
+    ],
+    "diff": 0.2125,
+    "diff_ci95": [
+     0.11499999999999996,
+     0.31499999999999995
+    ],
+    "positive": 16,
+    "negative": 3
+   },
+   "judge": {
+    "n_prompts": 20,
+    "local_true_mean": 0.395,
+    "floor": 0.05750000000000001,
+    "floor_ci95": [
+     0.030000000000000006,
+     0.09
+    ],
+    "diff": 0.3375,
+    "diff_ci95": [
+     0.25493750000000004,
+     0.41500000000000004
+    ],
+    "positive": 18,
+    "negative": 1
+   }
+  },
+  "S14-gemma3-4b-ICL": {
+   "func": {
+    "n_prompts": 20,
+    "local_true_mean": 0.66,
+    "floor": 0.3525,
+    "floor_ci95": [
+     0.2975,
+     0.41
+    ],
+    "diff": 0.3075,
+    "diff_ci95": [
+     0.22750000000000004,
+     0.39
+    ],
+    "positive": 19,
+    "negative": 0
+   },
+   "dom": {
+    "n_prompts": 20,
+    "local_true_mean": 0.8200000000000001,
+    "floor": 0.49749999999999994,
+    "floor_ci95": [
+     0.445,
+     0.5525
+    ],
+    "diff": 0.3225,
+    "diff_ci95": [
+     0.21750000000000003,
+     0.4125
+    ],
+    "positive": 19,
+    "negative": 1
+   },
+   "sem": {
+    "n_prompts": 20,
+    "local_true_mean": 0.5325,
+    "floor": 0.35999999999999993,
+    "floor_ci95": [
+     0.34249999999999997,
+     0.37750000000000006
+    ],
+    "diff": 0.1725,
+    "diff_ci95": [
+     0.10500000000000001,
+     0.2375
+    ],
+    "positive": 18,
+    "negative": 2
+   },
+   "ent": {
+    "n_prompts": 20,
+    "local_true_mean": 0.6649999999999998,
+    "floor": 0.44750000000000006,
+    "floor_ci95": [
+     0.41,
+     0.485
+    ],
+    "diff": 0.21749999999999997,
+    "diff_ci95": [
+     0.15999999999999998,
+     0.27749999999999997
+    ],
+    "positive": 19,
+    "negative": 0
+   },
+   "judge": {
+    "n_prompts": 20,
+    "local_true_mean": 0.30999999999999994,
+    "floor": 0.0375,
+    "floor_ci95": [
+     0.01,
+     0.07
+    ],
+    "diff": 0.27249999999999996,
+    "diff_ci95": [
+     0.1725,
+     0.37749999999999995
+    ],
+    "positive": 18,
+    "negative": 2
+   }
+  },
+  "S14-vis0.2": {
+   "func": {
+    "n_prompts": 20,
+    "local_true_mean": 0.67,
+    "floor": 0.40249999999999997,
+    "floor_ci95": [
+     0.34249999999999997,
+     0.4625
+    ],
+    "diff": 0.2675,
+    "diff_ci95": [
+     0.195,
+     0.3375
+    ],
+    "positive": 16,
+    "negative": 0
+   },
+   "dom": {
+    "n_prompts": 20,
+    "local_true_mean": 0.8350000000000002,
+    "floor": 0.47000000000000003,
+    "floor_ci95": [
+     0.39,
+     0.5575
+    ],
+    "diff": 0.36499999999999994,
+    "diff_ci95": [
+     0.27,
+     0.45500000000000007
+    ],
+    "positive": 17,
+    "negative": 1
+   },
+   "sem": {
+    "n_prompts": 20,
+    "local_true_mean": 0.53,
+    "floor": 0.41375,
+    "floor_ci95": [
+     0.3650000000000001,
+     0.4625
+    ],
+    "diff": 0.11624999999999996,
+    "diff_ci95": [
+     0.05249999999999999,
+     0.18124999999999997
+    ],
+    "positive": 14,
+    "negative": 4
+   },
+   "ent": {
+    "n_prompts": 20,
+    "local_true_mean": 0.615,
+    "floor": 0.5325,
+    "floor_ci95": [
+     0.4725,
+     0.5925
+    ],
+    "diff": 0.08249999999999999,
+    "diff_ci95": [
+     0.0025000000000000243,
+     0.1625624999999991
+    ],
+    "positive": 12,
+    "negative": 6
+   },
+   "judge": {
+    "n_prompts": 20,
+    "local_true_mean": 0.39499999999999996,
+    "floor": 0.07250000000000002,
+    "floor_ci95": [
+     0.045,
+     0.10500000000000001
+    ],
+    "diff": 0.32250000000000006,
+    "diff_ci95": [
+     0.2449375,
+     0.4025
+    ],
+    "positive": 20,
+    "negative": 0
+   }
+  },
+  "S14-vis0.4": {
+   "func": {
+    "n_prompts": 20,
+    "local_true_mean": 0.6850000000000002,
+    "floor": 0.38499999999999995,
+    "floor_ci95": [
+     0.315,
+     0.4575
+    ],
+    "diff": 0.30000000000000004,
+    "diff_ci95": [
+     0.22749999999999998,
+     0.36750000000000005
+    ],
+    "positive": 17,
+    "negative": 0
+   },
+   "dom": {
+    "n_prompts": 20,
+    "local_true_mean": 0.85,
+    "floor": 0.425,
+    "floor_ci95": [
+     0.34249999999999997,
+     0.5125
+    ],
+    "diff": 0.425,
+    "diff_ci95": [
+     0.3149375,
+     0.5375
+    ],
+    "positive": 19,
+    "negative": 0
+   },
+   "sem": {
+    "n_prompts": 20,
+    "local_true_mean": 0.565,
+    "floor": 0.37500000000000006,
+    "floor_ci95": [
+     0.31999999999999995,
+     0.42506249999999907
+    ],
+    "diff": 0.19,
+    "diff_ci95": [
+     0.11000000000000001,
+     0.2775
+    ],
+    "positive": 16,
+    "negative": 1
+   },
+   "ent": {
+    "n_prompts": 20,
+    "local_true_mean": 0.6549999999999999,
+    "floor": 0.45,
+    "floor_ci95": [
+     0.38249999999999995,
+     0.51
+    ],
+    "diff": 0.205,
+    "diff_ci95": [
+     0.125,
+     0.29
+    ],
+    "positive": 16,
+    "negative": 2
+   },
+   "judge": {
+    "n_prompts": 20,
+    "local_true_mean": 0.43,
+    "floor": 0.0925,
+    "floor_ci95": [
+     0.05500000000000001,
+     0.13999999999999996
+    ],
+    "diff": 0.3375,
+    "diff_ci95": [
+     0.24249999999999994,
+     0.43
+    ],
+    "positive": 19,
+    "negative": 1
+   }
+  },
+  "S14-vis0.6": {
+   "func": {
+    "n_prompts": 17,
+    "local_true_mean": 0.6941176470588236,
+    "floor": 0.41176470588235287,
+    "floor_ci95": [
+     0.35,
+     0.48235294117647054
+    ],
+    "diff": 0.28235294117647064,
+    "diff_ci95": [
+     0.19411764705882353,
+     0.3705882352941177
+    ],
+    "positive": 13,
+    "negative": 0
+   },
+   "dom": {
+    "n_prompts": 17,
+    "local_true_mean": 0.8852941176470589,
+    "floor": 0.4529411764705882,
+    "floor_ci95": [
+     0.3970588235294117,
+     0.5176470588235295
+    ],
+    "diff": 0.43235294117647066,
+    "diff_ci95": [
+     0.36176470588235293,
+     0.5058823529411766
+    ],
+    "positive": 17,
+    "negative": 0
+   },
+   "sem": {
+    "n_prompts": 17,
+    "local_true_mean": 0.5647058823529413,
+    "floor": 0.40588235294117647,
+    "floor_ci95": [
+     0.3764705882352941,
+     0.43823529411764706
+    ],
+    "diff": 0.1588235294117647,
+    "diff_ci95": [
+     0.11764705882352941,
+     0.2029411764705882
+    ],
+    "positive": 16,
+    "negative": 0
+   },
+   "ent": {
+    "n_prompts": 17,
+    "local_true_mean": 0.6529411764705881,
+    "floor": 0.488235294117647,
+    "floor_ci95": [
+     0.4235294117647059,
+     0.5529411764705882
+    ],
+    "diff": 0.16470588235294117,
+    "diff_ci95": [
+     0.08235294117647061,
+     0.2441176470588235
+    ],
+    "positive": 13,
+    "negative": 2
+   },
+   "judge": {
+    "n_prompts": 17,
+    "local_true_mean": 0.4176470588235294,
+    "floor": 0.07058823529411765,
+    "floor_ci95": [
+     0.03235294117647059,
+     0.11176470588235295
+    ],
+    "diff": 0.34705882352941175,
+    "diff_ci95": [
+     0.26176470588235295,
+     0.43235294117647055
+    ],
+    "positive": 17,
+    "negative": 0
+   }
+  },
+  "S14-vis0.8": {
+   "func": {
+    "n_prompts": 20,
+    "local_true_mean": 0.7100000000000002,
+    "floor": 0.38499999999999995,
+    "floor_ci95": [
+     0.32999999999999996,
+     0.43999999999999995
+    ],
+    "diff": 0.32500000000000007,
+    "diff_ci95": [
+     0.24500000000000002,
+     0.4
+    ],
+    "positive": 18,
+    "negative": 0
+   },
+   "dom": {
+    "n_prompts": 20,
+    "local_true_mean": 0.8799999999999999,
+    "floor": 0.47750000000000004,
+    "floor_ci95": [
+     0.40249999999999997,
+     0.5599999999999999
+    ],
+    "diff": 0.40249999999999997,
+    "diff_ci95": [
+     0.29500000000000004,
+     0.5025000000000001
+    ],
+    "positive": 18,
+    "negative": 2
+   },
+   "sem": {
+    "n_prompts": 20,
+    "local_true_mean": 0.5725,
+    "floor": 0.3925,
+    "floor_ci95": [
+     0.3550000000000001,
+     0.4250000000000001
+    ],
+    "diff": 0.18,
+    "diff_ci95": [
+     0.125,
+     0.23249999999999998
+    ],
+    "positive": 17,
+    "negative": 1
+   },
+   "ent": {
+    "n_prompts": 20,
+    "local_true_mean": 0.635,
+    "floor": 0.47750000000000004,
+    "floor_ci95": [
+     0.42499999999999993,
+     0.53
+    ],
+    "diff": 0.15750000000000003,
+    "diff_ci95": [
+     0.07750000000000003,
+     0.2375
+    ],
+    "positive": 16,
+    "negative": 2
+   },
+   "judge": {
+    "n_prompts": 20,
+    "local_true_mean": 0.47000000000000003,
+    "floor": 0.05,
+    "floor_ci95": [
+     0.02,
+     0.0875
+    ],
+    "diff": 0.4200000000000001,
+    "diff_ci95": [
+     0.33,
+     0.51
+    ],
+    "positive": 20,
+    "negative": 0
+   }
+  },
+  "S14-gpt4o-ICL-headline": {
+   "func": {
+    "n_prompts": 20,
+    "local_true_mean": 0.6900000000000002,
+    "floor": 0.38249999999999995,
+    "floor_ci95": [
+     0.3275,
+     0.4375
+    ],
+    "diff": 0.30750000000000005,
+    "diff_ci95": [
+     0.22000000000000006,
+     0.39250000000000007
+    ],
+    "positive": 17,
+    "negative": 1
+   },
+   "dom": {
+    "n_prompts": 20,
+    "local_true_mean": 0.8699999999999999,
+    "floor": 0.485,
+    "floor_ci95": [
+     0.425,
+     0.5475000000000001
+    ],
+    "diff": 0.385,
+    "diff_ci95": [
+     0.28500000000000003,
+     0.4750000000000001
+    ],
+    "positive": 18,
+    "negative": 1
+   },
+   "sem": {
+    "n_prompts": 20,
+    "local_true_mean": 0.5725,
+    "floor": 0.4,
+    "floor_ci95": [
+     0.37,
+     0.43500000000000005
+    ],
+    "diff": 0.1725,
+    "diff_ci95": [
+     0.11749999999999998,
+     0.22999999999999998
+    ],
+    "positive": 18,
+    "negative": 1
+   },
+   "ent": {
+    "n_prompts": 20,
+    "local_true_mean": 0.645,
+    "floor": 0.4774999999999999,
+    "floor_ci95": [
+     0.41500000000000004,
+     0.5425
+    ],
+    "diff": 0.1675,
+    "diff_ci95": [
+     0.06749999999999998,
+     0.2675
+    ],
+    "positive": 15,
+    "negative": 4
+   },
+   "judge": {
+    "n_prompts": 20,
+    "local_true_mean": 0.48999999999999994,
+    "floor": 0.09,
+    "floor_ci95": [
+     0.057499999999999996,
+     0.1275
+    ],
+    "diff": 0.39999999999999997,
+    "diff_ci95": [
+     0.31499999999999995,
+     0.48999999999999994
+    ],
+    "positive": 20,
+    "negative": 0
+   }
+  }
+ },
+ "calibration_primary": {
+  "pairs": 157,
+  "files": [
+   "S14-gemma3-4b-FT",
+   "S14-gemma3-4b-ICL",
+   "S14-gpt4o-0shot",
+   "S14-gpt4o-ICL-headline",
+   "S14-vis0.2",
+   "S14-vis0.4",
+   "S14-vis0.6",
+   "S14-vis0.8"
+  ],
+  "spearman": 0.5494118305367148,
+  "spearman_ci95": [
+   0.40182552026454815,
+   0.6690336314962644
+  ],
+  "undefined_resamples": 0,
+  "pearson": 0.5524357991199778,
+  "mean_abs_diff": 0.09617834394904459,
+  "exact_agreement": 0.643312101910828,
+  "local_mean": 0.6585987261146495,
+  "released_mean": 0.7012738853503183,
+  "verdict": "tracks"
+ },
+ "calibration_without_development_files": {
+  "pairs": 117,
+  "files": [
+   "S14-gemma3-4b-ICL",
+   "S14-gpt4o-ICL-headline",
+   "S14-vis0.2",
+   "S14-vis0.4",
+   "S14-vis0.6",
+   "S14-vis0.8"
+  ],
+  "spearman": 0.5368686261100377,
+  "spearman_ci95": [
+   0.35591509517254233,
+   0.6894427843968558
+  ],
+  "undefined_resamples": 0,
+  "pearson": 0.5454130555104144,
+  "mean_abs_diff": 0.07948717948717952,
+  "exact_agreement": 0.6837606837606838,
+  "local_mean": 0.6846153846153844,
+  "released_mean": 0.7401709401709401,
+  "verdict": "tracks"
+ },
+ "pooled_floor_func": {
+  "mean": 0.37424999999999997,
+  "ci95": [
+   0.32768749999999996,
+   0.4239374999999999
+  ],
+  "prompts": 20,
+  "files": 8
+ },
+ "released_scale_floor_transfer": {
+  "computed": true,
+  "slope": 0.5863280315713946,
+  "intercept": 0.3151189906720884,
+  "estimate": 0.5345522564876828,
+  "label": "model-based, not a measurement of the released scorer"
+ },
+ "producer_analysis_compared": "analysis-1.json"
+}

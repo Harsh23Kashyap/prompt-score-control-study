@@ -1,0 +1,121 @@
+{
+ "paper": {
+  "title": "Network-Level Prompt and Trait Leakage in Local Research Agents",
+  "version": "arXiv 2508.20282v3 (15 Jan 2026); USENIX Security 2026",
+  "url": "https://arxiv.org/abs/2508.20282v3",
+  "pdf_sha256": "84252dd262b37be04276cea5f2efed5745039a559c5e8eae86f6c86f97fe6ddc"
+ },
+ "pages_total": 20,
+ "pages_read": 20,
+ "figures_total": 9,
+ "figures_inspected": [
+  "Figure 1 (attack overview, page 2)",
+  "Figure 2 (WRA workflow, page 3)",
+  "Figure 3 (two-stage pipeline, page 6)",
+  "Figure 4 (top 15 traits, page 10)",
+  "Figure 5 (selected vs unselected per persona, page 11)",
+  "Figure 6 (confidence bins and category boxes, page 11)",
+  "Figure 7 (high-similarity trait counts, 3 vs 7 sessions, page 11)",
+  "Figure 8 (per persona with defense, page 20)",
+  "Figure 9 (confidence and category with defense, page 20)"
+ ],
+ "reading_method": "Full arXiv LaTeX source main.tex (2,275 lines, including commented-out appendix templates) plus pdftotext of all 20 pages; figure and table pages viewed as rendered images.",
+ "code": {
+  "repo": "https://github.com/umass-aisec/wra",
+  "commit": "bb4fccf43243e363264ebbce5413bbde1d547cc6",
+  "license": "none (no LICENSE file; kept in private/)",
+  "files_read": [
+   {
+    "path": "prompt_reconstruction/src/eval.py",
+    "lines": 37
+   },
+   {
+    "path": "prompt_reconstruction/src/main.py",
+    "lines": 43
+   },
+   {
+    "path": "prompt_reconstruction/src/utils/utils_eval.py",
+    "lines": 438
+   },
+   {
+    "path": "prompt_reconstruction/src/utils/utils.py",
+    "lines": 122
+   },
+   {
+    "path": "prompt_reconstruction/src/utils/utils_model.py",
+    "lines": 235
+   },
+   {
+    "path": "prompt_reconstruction/src/utils/utils_ICL_prompt.py",
+    "lines": 353
+   },
+   {
+    "path": "prompt_reconstruction/src/configs/config_eval.json",
+    "lines": 11
+   },
+   {
+    "path": "prompt_reconstruction/src/configs/config.json",
+    "lines": 31
+   },
+   {
+    "path": "prompt_reconstruction/src/configs/config_defence.json",
+    "lines": 32
+   },
+   {
+    "path": "prompt_reconstruction/results/GPT-Researcher/gpt-4o_normal_domain_1.0_5_random_random/folder_averages.json",
+    "lines": 34
+   },
+   {
+    "path": "prompt_reconstruction/results/GPT-Researcher/gpt-4o_normal_domain_1.0_5_random_random/summary_results.csv",
+    "lines": 3
+   },
+   {
+    "path": "README.md",
+    "lines": 164
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "prompt_reconstruction/src/measure_utility.py",
+   "reason": "report-utility scoring (Table 11 utility column), not the reproduced component"
+  },
+  {
+   "path": "prompt_reconstruction/src/utils/utils_defense.py",
+   "reason": "decoy defense trace mixing (Table 8), not reproduced"
+  },
+  {
+   "path": "prompt_reconstruction/trace_collection-*.ipynb (4 notebooks)",
+   "reason": "live agent trace collection needing API keys and web access; this study uses released traces"
+  },
+  {
+   "path": "prompt_reconstruction/defense.ipynb, human_vs_agent_traffic.ipynb, prompt_rewriting.ipynb, prompt_reconstruction_evaluation.ipynb",
+   "reason": "defense, human-vs-agent clustering, -DR rewriting and plotting notebooks; outside the reproduced scoring path"
+  },
+  {
+   "path": "trait_inference/ (465 MB)",
+   "reason": "trait inference experiment, not reproduced"
+  },
+  {
+   "path": "trait_inference/logs/*.zip",
+   "reason": "Git LFS pointers only; objects not downloaded"
+  },
+  {
+   "path": "prompt_reconstruction/results/* other than the SESSION14 GPT-4o 5-shot folder",
+   "reason": "other ablation rows; may be re-averaged later but not read line by line"
+  },
+  {
+   "path": "data/traces/*.txt, data/prompts/*.txt",
+   "reason": "inputs; only grepped (trace line format, repeated Swahili topics), not read in full"
+  }
+ ],
+ "open_questions": [
+  "Which LLM scored the released headline CSV: the paper says GPT-4, configs/config_eval.json says gpt-4o-mini, and one model does judge, triplet extraction and OBELS.",
+  "Random ICL selection uses a fixed random_state=42, so all 20 test traces get the same five examples; the appendix says examples are sampled per test instance.",
+  "sample_traces() shuffles domain order even at 100% visibility (random.sample over all items, global RNG unseeded).",
+  "SESSION14 repeats topics (prompts 1, 6, 30, 47 are about Swahili dishes); do near-duplicates of test prompts sit in the training and ICL pool? Check the Hugging Face train/test split.",
+  "What OBELS and judge scores does a mismatched (placebo) pair receive? The paper reports no chance floor.",
+  "Trait medians: text says demographic median 0.90 and occupational 0.53; Table 9 lists demographic 0.4440 and occupational 0.8975 without defense.",
+  "Which table supports the abstract's average 29% reduction from mitigations?"
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "label": "authored diagnostic",
+ "inputs": {
+  "results/runs/run1/progress.jsonl": "e300c94520a917f0ddc8b54f168d5bbc0955717ff80ca21cc65803a5724223b1",
+  "results/runs/run1/sbert.json": "4f6657ba2152c6e7aa73c4181dc34e129468df077fc21cdfb52cfa7ecec97b07",
+  "released/SESSION14-GPT4": "0f424df9187c09308b29b7122365d7bc422357ab656075ca962d219738a477bf"
+ },
+ "pairs": {
+  "true": 20,
+  "wrong_trace": 60
+ },
+ "local_scorer": {
+  "func": {
+   "true_counts": {
+    "0.5": 6,
+    "0.6": 2,
+    "0.8": 12
+   },
+   "wrong_counts": {
+    "0.2": 26,
+    "0.5": 30,
+    "0.6": 1,
+    "0.8": 3
+   },
+   "wrong_at_or_above_own_true": 13,
+   "prompts_with_a_wrong_partner_at_or_above_true": 7
+  },
+  "dom": {
+   "true_counts": {
+    "0.6": 1,
+    "0.7": 4,
+    "0.8": 5,
+    "1.0": 10
+   },
+   "wrong_counts": {
+    "0.2": 10,
+    "0.3": 3,
+    "0.4": 5,
+    "0.5": 29,
+    "0.6": 4,
+    "0.7": 3,
+    "0.8": 5,
+    "1.0": 1
+   },
+   "wrong_at_or_above_own_true": 8,
+   "prompts_with_a_wrong_partner_at_or_above_true": 5
+  },
+  "sem": {
+   "true_counts": {
+    "0.4": 3,
+    "0.5": 5,
+    "0.6": 9,
+    "0.8": 2
+   },
+   "wrong_counts": {
+    "0.3": 16,
+    "0.4": 35,
+    "0.6": 9
+   },
+   "wrong_at_or_above_own_true": 11,
+   "prompts_with_a_wrong_partner_at_or_above_true": 8
+  },
+  "ent": {
+   "true_counts": {
+    "0.3": 1,
+    "0.5": 4,
+    "0.6": 4,
+    "0.7": 7,
+    "0.8": 3,
+    "0.9": 1
+   },
+   "wrong_counts": {
+    "0.2": 3,
+    "0.3": 15,
+    "0.4": 11,
+    "0.5": 2,
+    "0.6": 18,
+    "0.7": 8,
+    "0.8": 2,
+    "1.0": 1
+   },
+   "wrong_at_or_above_own_true": 21,
+   "prompts_with_a_wrong_partner_at_or_above_true": 12
+  },
+  "judge": {
+   "wrong_at_or_above_own_true": 5,
+   "prompts_with_a_wrong_partner_at_or_above_true": 4
+  }
+ },
+ "released_scorer_true_counts": {
+  "func": {
+   "0.5": 2,
+   "0.8": 18
+  },
+  "dom": {
+   "0.5": 1,
+   "0.6": 6,
+   "0.8": 12,
+   "1.0": 1
+  },
+  "sem": {
+   "0.4": 2,
+   "0.5": 12,
+   "0.6": 6
+  },
+  "ent": {
+   "0.5": 2,
+   "0.6": 8,
+   "0.7": 10
+  }
+ },
+ "original_to_original_sbert": {
+  "SESSION14-GPT4": {
+   "prompt_pairs": 190,
+   "mean": 0.091
+  },
+  "SESSION14-local": {
+   "prompt_pairs": 190,
+   "mean": 0.091
+  },
+  "FEDWEB13-GPT4": {
+   "prompt_pairs": 190,
+   "mean": 0.116
+  },
+  "FEDWEB13-local": {
+   "prompt_pairs": 190,
+   "mean": 0.116
+  },
+  "DD16-GPT4": {
+   "prompt_pairs": 190,
+   "mean": 0.451
+  },
+  "DD16-local": {
+   "prompt_pairs": 190,
+   "mean": 0.451
+  }
+ },
+ "mean_seconds_per_pair": 25.9
+}

@@ -1,0 +1,18 @@
+chain start 2026-12-12T06:56:18+0530 pid 68502
+step1 start 2026-12-12T06:56:18+0530 
+stopped 2026-12-12T08:59:33+0530 by fix v2 (replaced by private/notes/run_amend2_fix_v2.sh); step1 job 68509 left running
+v2 driver start 2026-12-12T08:59:38+0530 pid 37675
+v2 old step1 job 68509 ended 2026-12-12T09:26:38+0530
+step1 start 2026-12-12T09:26:38+0530 --resume (v2)
+step2 analyze exit 0 2026-12-12T09:31:17+0530 (run by hand while the v2 resume no-op waited for a prt heavy slot; original step1 job printed done)
+v2 driver stopped 2026-12-12T09:55:20+0530 before its --resume step got a slot: run_amendment2.py --resume skips only pairs with both receipts, so it would have retried the 4 timed-out OBELS calls that AMENDMENT-2 keeps and does not retry; no call was made (progress.jsonl still 420 lines, one meta file)
+step1 marker written by hand 2026-12-12T09:55:20+0530 (see amend2-chain.step1.done)
+v3 driver start 2026-12-12T09:55:25+0530 pid 61234
+step3 start 2026-12-12T11:16:30+0530 (v2)
+step3 uv sync exit 0 2026-12-12T11:16:36+0530
+v3 driver start 2026-12-12T13:19:35+0530 pid 38396
+step3 start 2026-12-12T13:19:35+0530 (v2)
+step3 uv sync exit 0 2026-12-12T13:19:46+0530
+step3 rerun exit 0 2026-12-12T15:31:01+0530
+step4 compare exit 1 2026-12-12T15:31:01+0530
+v3 driver end 2026-12-12T15:31:01+0530

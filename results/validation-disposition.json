@@ -1,0 +1,18 @@
+{
+ "written": "2026-12-12T09:35:59+0530",
+ "superseded": [
+  {
+   "record": "amend2-validation.json",
+   "superseded_by": "amend2-a3-validation.json",
+   "amendment": "AMENDMENT-3.md",
+   "reason": "The first second-implementation run pooled every (file, partner) wrong-trace value of a prompt with equal weight; the sealed analysis averages each file's per-prompt floor first. The two differ only where a call failed (2 wrong-trace calls of 840), giving pooled floors 0.37425 against 0.37406, which failed the producer comparison and therefore one planted corruption. AMENDMENT-3 fixes the definition to the sealed one; the rerun of the second implementation passed 14 of 14 checks and rejected 15 of 15 corruptions. The first record is kept unedited."
+  },
+  {
+   "record": "amend2-rerun1-validation.json",
+   "superseded_by": "amend2-rerun1-fill-validation.json",
+   "amendment": "AMENDMENT-4.md",
+   "written": "2026-12-12T19:35:42+0530",
+   "reason": "The first validation of the AMENDMENT-2 clean rerun failed because 369 of 840 calls had no receipt: the shared server was restarted at 11:15 IST during the rerun and the runner kept the refused calls as errors. AMENDMENT-4 filled only the calls without a receipt with the sealed runner's --resume; the second implementation on the filled rerun passed 14 of 14 checks and rejected 15 of 15 planted corruptions. The first record is kept unedited."
+  }
+ ]
+}

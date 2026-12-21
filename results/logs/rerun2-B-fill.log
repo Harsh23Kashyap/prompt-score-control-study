@@ -1,0 +1,2 @@
+{"block": "B", "file": "SESSION14-GPT4", "i": 1, "j": 8, "kind": "placebo", "seed": 3, "at": "2026-12-12T17:24:38+0530", "obels": {"obels_functional_equivalence": 0.2, "obels_domain_type_equivalence": 0.5, "obels_semantic_equivalence": 0.4, "obels_entity_granularity_tolerance": 0.6}, "obels_seconds": 255.914}
+done rerun2-B ['B']

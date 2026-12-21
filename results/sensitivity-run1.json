@@ -1,0 +1,149 @@
+{
+ "label": "sensitivity check (post hoc, after run1 results were seen)",
+ "run_id": "run1",
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "primary_recomputed": {
+  "diff_mean": 0.3344444444444445,
+  "floor_mean": 0.3838888888888889,
+  "n": 20
+ },
+ "per_shift": {
+  "3": {
+   "n": 20,
+   "floor_mean": 0.37666666666666665,
+   "floor_ci95": [
+    0.31,
+    0.44833333333333336
+   ],
+   "diff_mean": 0.3416666666666668,
+   "diff_ci95": [
+    0.2533333333333333,
+    0.42833333333333334
+   ],
+   "exact_sign_flip_p": 3.814697265625e-06
+  },
+  "7": {
+   "n": 20,
+   "floor_mean": 0.385,
+   "floor_ci95": [
+    0.31,
+    0.465
+   ],
+   "diff_mean": 0.33333333333333337,
+   "diff_ci95": [
+    0.23666666666666672,
+    0.42666666666666675
+   ],
+   "exact_sign_flip_p": 1.9073486328125e-05
+  },
+  "13": {
+   "n": 20,
+   "floor_mean": 0.39000000000000007,
+   "floor_ci95": [
+    0.33000000000000007,
+    0.445
+   ],
+   "diff_mean": 0.3283333333333335,
+   "diff_ci95": [
+    0.25500000000000006,
+    0.40166666666666684
+   ],
+   "exact_sign_flip_p": 3.814697265625e-06
+  }
+ },
+ "dyadic_jackknife": {
+  "n": 20,
+  "estimate": 0.3344444444444445,
+  "jackknife_se": 0.045028328387526476,
+  "t_quantile": 2.0930240544083087,
+  "ci95": [
+   0.2401990699995551,
+   0.4286898188893339
+  ],
+  "leave_one_out_range": [
+   0.3169590643274855,
+   0.35380116959064334
+  ],
+  "note": "prompt k removed as an original and as a wrong-trace partner"
+ },
+ "dyadic_jackknife_floor": {
+  "estimate": 0.3838888888888889,
+  "jackknife_se": 0.03176602858085771,
+  "ci95": [
+   0.31740182695613184,
+   0.45037595082164594
+  ]
+ },
+ "exact_sign_test": {
+  "positive": 20,
+  "negative": 0,
+  "ties": 0,
+  "p_two_sided": 1.9073486328125e-06
+ },
+ "exact_sign_flip": {
+  "p_two_sided": 1.9073486328125e-06,
+  "patterns": 1048576
+ },
+ "count_reconciliation": {
+  "SESSION14-GPT4": {
+   "planned_pair_seed_records": 240,
+   "scored_records": 240,
+   "scored_with_both_calls": 240,
+   "excluded_near_topic_pair_seed_records": 0,
+   "analysed_pair_seed_records": 240,
+   "exclusion_timing": "scored first; dropped at analysis by the sealed near-topic rule (partner lists fixed in sbert.json before any LLM call)"
+  },
+  "SESSION14-local": {
+   "planned_pair_seed_records": 60,
+   "scored_records": 60,
+   "scored_with_both_calls": 60,
+   "excluded_near_topic_pair_seed_records": 0,
+   "analysed_pair_seed_records": 60,
+   "exclusion_timing": "scored first; dropped at analysis by the sealed near-topic rule (partner lists fixed in sbert.json before any LLM call)"
+  },
+  "FEDWEB13-GPT4": {
+   "planned_pair_seed_records": 60,
+   "scored_records": 60,
+   "scored_with_both_calls": 60,
+   "excluded_near_topic_pair_seed_records": 0,
+   "analysed_pair_seed_records": 60,
+   "exclusion_timing": "scored first; dropped at analysis by the sealed near-topic rule (partner lists fixed in sbert.json before any LLM call)"
+  },
+  "FEDWEB13-local": {
+   "planned_pair_seed_records": 60,
+   "scored_records": 60,
+   "scored_with_both_calls": 60,
+   "excluded_near_topic_pair_seed_records": 0,
+   "analysed_pair_seed_records": 60,
+   "exclusion_timing": "scored first; dropped at analysis by the sealed near-topic rule (partner lists fixed in sbert.json before any LLM call)"
+  },
+  "DD16-GPT4": {
+   "planned_pair_seed_records": 60,
+   "scored_records": 60,
+   "scored_with_both_calls": 60,
+   "excluded_near_topic_pair_seed_records": 8,
+   "analysed_pair_seed_records": 52,
+   "exclusion_timing": "scored first; dropped at analysis by the sealed near-topic rule (partner lists fixed in sbert.json before any LLM call)"
+  },
+  "DD16-local": {
+   "planned_pair_seed_records": 60,
+   "scored_records": 60,
+   "scored_with_both_calls": 60,
+   "excluded_near_topic_pair_seed_records": 8,
+   "analysed_pair_seed_records": 52,
+   "exclusion_timing": "scored first; dropped at analysis by the sealed near-topic rule (partner lists fixed in sbert.json before any LLM call)"
+  }
+ },
+ "count_totals": {
+  "planned_pair_seed_records": 540,
+  "scored_records": 540,
+  "excluded_near_topic_pair_seed_records": 16,
+  "analysed_pair_seed_records": 524
+ },
+ "progress_lines": 540,
+ "call_errors": 0
+}

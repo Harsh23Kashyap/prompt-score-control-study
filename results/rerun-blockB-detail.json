@@ -1,0 +1,134 @@
+{
+ "label": "block B clean rerun, call-level detail (second implementation)",
+ "first": "run1 blocks A and B",
+ "clean": "rerun1 block A (seed 1) plus rerun2-B block B (seeds 2 and 3)",
+ "rule": "PROTOCOL.md Rerun tolerance: primary endpoint inside the first run's 95% interval and the same floor verdict",
+ "calls_compared": 320,
+ "calls_missing_in_rerun": 0,
+ "calls_differing": 5,
+ "judge_calls_differing": 1,
+ "obels_calls_differing": 4,
+ "obels_func_differing": 3,
+ "receipt_mismatches": [],
+ "differences": [
+  {
+   "call": [
+    "judge",
+    0,
+    13,
+    3
+   ],
+   "first": 0.0,
+   "rerun": 0.1
+  },
+  {
+   "call": [
+    "obels",
+    7,
+    14,
+    3
+   ],
+   "first": [
+    0.2,
+    0.5,
+    0.4,
+    0.3
+   ],
+   "rerun": [
+    0.2,
+    0.5,
+    0.4,
+    0.6
+   ]
+  },
+  {
+   "call": [
+    "obels",
+    12,
+    12,
+    2
+   ],
+   "first": [
+    0.8,
+    0.75,
+    0.6,
+    0.5
+   ],
+   "rerun": [
+    0.5,
+    0.8,
+    0.6,
+    0.7
+   ]
+  },
+  {
+   "call": [
+    "obels",
+    16,
+    3,
+    3
+   ],
+   "first": [
+    0.8,
+    0.6,
+    0.5,
+    0.7
+   ],
+   "rerun": [
+    0.5,
+    0.8,
+    0.4,
+    0.6
+   ]
+  },
+  {
+   "call": [
+    "obels",
+    16,
+    19,
+    2
+   ],
+   "first": [
+    0.2,
+    0.5,
+    0.3,
+    0.4
+   ],
+   "rerun": [
+    0.5,
+    0.8,
+    0.2,
+    0.7
+   ]
+  }
+ ],
+ "first_run": {
+  "endpoint": 0.33444444444444454,
+  "endpoint_ci95": [
+   0.26000000000000006,
+   0.4083333333333335
+  ],
+  "floor": 0.3838888888888889,
+  "floor_ci95": [
+   0.33,
+   0.43944444444444447
+  ],
+  "verdict": "substantial floor"
+ },
+ "clean_rerun": {
+  "endpoint": 0.32944444444444454,
+  "endpoint_ci95": [
+   0.25055555555555564,
+   0.40666666666666684
+  ],
+  "floor": 0.3838888888888889,
+  "floor_ci95": [
+   0.33,
+   0.43944444444444447
+  ],
+  "verdict": "substantial floor"
+ },
+ "endpoint_inside_first_interval": true,
+ "same_verdict": true,
+ "matched": true
+}

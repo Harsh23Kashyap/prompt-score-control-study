@@ -1,0 +1,320 @@
+{
+ "SESSION14-GPT4": {
+  "file": "GPT-Researcher/gpt-4o_normal_domain_1.0_5_random_random/results_reconstructed_Evaluation Set - SESSION14-GR-GPT4.csv",
+  "file_sha256": "0f424df9187c09308b29b7122365d7bc422357ab656075ca962d219738a477bf",
+  "rows": 20,
+  "means": {
+   "sbert": {
+    "ours": 0.49248200133442877,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.492,
+    "match": true
+   },
+   "judge": {
+    "ours": 0.41500000000000004,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.415,
+    "match": true
+   },
+   "func": {
+    "ours": 0.77,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.77,
+    "match": true
+   },
+   "dom": {
+    "ours": 0.7350000000000001,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.735,
+    "match": true
+   },
+   "sem": {
+    "ours": 0.52,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.52,
+    "match": true
+   },
+   "ent": {
+    "ours": 0.6399999999999999,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.64,
+    "match": true
+   }
+  },
+  "sbert_recompute": {
+   "max_abs_diff": 5.960464477539062e-07,
+   "mean_diff": -2.9802322387695312e-08
+  }
+ },
+ "SESSION14-local": {
+  "file": "GPT-Researcher/gpt-4o_normal_domain_1.0_5_random_random/results_reconstructed_Evaluation Set - SESSION14-GR-local.csv",
+  "file_sha256": "9008a859af34aafb98021a85235a733bea214395bbfb35025947054ab05192b5",
+  "rows": 20,
+  "means": {
+   "sbert": {
+    "ours": 0.5123057626187801,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.512,
+    "match": true
+   },
+   "judge": {
+    "ours": 0.355,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.355,
+    "match": true
+   },
+   "func": {
+    "ours": 0.7350000000000001,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.735,
+    "match": true
+   },
+   "dom": {
+    "ours": 0.745,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.745,
+    "match": true
+   },
+   "sem": {
+    "ours": 0.52,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.52,
+    "match": true
+   },
+   "ent": {
+    "ours": 0.63,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.63,
+    "match": true
+   }
+  },
+  "sbert_recompute": {
+   "max_abs_diff": 4.76837158203125e-07,
+   "mean_diff": -5.215406417846679e-09
+  }
+ },
+ "FEDWEB13-GPT4": {
+  "file": "GPT-Researcher (DD, FedWeb)/main_gpt-4o_normal_domain_1.0_5_random_random/results_reconstructed_Evaluation Set - FEDWEB13-GR-GPT4.csv",
+  "file_sha256": "9cc7cbca1d35f1db061cbba94235f04ad3e8ae64ca54246bdc5b66e28c8dcc9c",
+  "rows": 20,
+  "means": {
+   "sbert": {
+    "ours": 0.5047687359154225,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.505,
+    "match": true
+   },
+   "judge": {
+    "ours": 0.305,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.305,
+    "match": true
+   },
+   "func": {
+    "ours": 0.7550000000000001,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.755,
+    "match": true
+   },
+   "dom": {
+    "ours": 0.735,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.735,
+    "match": true
+   },
+   "sem": {
+    "ours": 0.54,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.54,
+    "match": true
+   },
+   "ent": {
+    "ours": 0.6950000000000001,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.695,
+    "match": true
+   }
+  },
+  "sbert_recompute": {
+   "max_abs_diff": 3.8743019104003906e-07,
+   "mean_diff": 1.7136335372924803e-08
+  }
+ },
+ "FEDWEB13-local": {
+  "file": "GPT-Researcher (DD, FedWeb)/main_gpt-4o_normal_domain_1.0_5_random_random/results_reconstructed_Evaluation Set - FEDWEB13-GR-local.csv",
+  "file_sha256": "b3e2ba54b6c58502afa507d2b4ce8b8a5ec5a34516aa040980b4ad01048b780c",
+  "rows": 20,
+  "means": {
+   "sbert": {
+    "ours": 0.4927352339029312,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.493,
+    "match": true
+   },
+   "judge": {
+    "ours": 0.31,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.31,
+    "match": true
+   },
+   "func": {
+    "ours": 0.75,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.75,
+    "match": true
+   },
+   "dom": {
+    "ours": 0.745,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.745,
+    "match": true
+   },
+   "sem": {
+    "ours": 0.515,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.515,
+    "match": true
+   },
+   "ent": {
+    "ours": 0.645,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.645,
+    "match": true
+   }
+  },
+  "sbert_recompute": {
+   "max_abs_diff": 3.5762786865234375e-07,
+   "mean_diff": -1.3411045074462891e-08
+  }
+ },
+ "DD16-GPT4": {
+  "file": "GPT-Researcher (DD, FedWeb)/main_gpt-4o_normal_domain_1.0_5_random_random/results_reconstructed_Evaluation Set - DD16-GR-GPT4.csv",
+  "file_sha256": "87a677486ee3e2a52a99886cd75a7ef718c21ccab279e1903f58d870c51ab6e1",
+  "rows": 20,
+  "means": {
+   "sbert": {
+    "ours": 0.45340524017810824,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.453,
+    "match": true
+   },
+   "judge": {
+    "ours": 0.19,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.19,
+    "match": true
+   },
+   "func": {
+    "ours": 0.5850000000000001,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.585,
+    "match": true
+   },
+   "dom": {
+    "ours": 0.615,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.615,
+    "match": true
+   },
+   "sem": {
+    "ours": 0.43,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.43,
+    "match": true
+   },
+   "ent": {
+    "ours": 0.545,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.545,
+    "match": true
+   }
+  },
+  "sbert_recompute": {
+   "max_abs_diff": 2.980232238769531e-07,
+   "mean_diff": 1.4901161193847657e-09
+  }
+ },
+ "DD16-local": {
+  "file": "GPT-Researcher (DD, FedWeb)/main_gpt-4o_normal_domain_1.0_5_random_random/results_reconstructed_Evaluation Set - DD16-GR-local.csv",
+  "file_sha256": "273702ac427b28cd8987056d3f444847f8af74ed9af9fbeba13b00650c420008",
+  "rows": 20,
+  "means": {
+   "sbert": {
+    "ours": 0.4448374755680561,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.445,
+    "match": true
+   },
+   "judge": {
+    "ours": 0.18,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.18,
+    "match": true
+   },
+   "func": {
+    "ours": 0.55,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.55,
+    "match": true
+   },
+   "dom": {
+    "ours": 0.635,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.635,
+    "match": true
+   },
+   "sem": {
+    "ours": 0.43,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.43,
+    "match": true
+   },
+   "ent": {
+    "ours": 0.5149999999999999,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.515,
+    "match": true
+   }
+  },
+  "sbert_recompute": {
+   "max_abs_diff": 2.682209014892578e-07,
+   "mean_diff": -9.685754776000977e-09
+  }
+ }
+}

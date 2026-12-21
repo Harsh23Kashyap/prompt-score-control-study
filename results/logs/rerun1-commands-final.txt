@@ -1,0 +1,6 @@
+cd ./environment && rm -rf .venv-rerun1 rerun1-tmp && mkdir -p rerun1-tmp/hf rerun1-tmp/pycache
+cd ./environment && UV_PROJECT_ENVIRONMENT=./environment/.venv-rerun1 uv sync --frozen
+OLLAMA_HOST=127.0.0.1:11435 OLLAMA_MODELS=../../cache/ollama-models OLLAMA_NOPRUNE=1 OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1 ollama serve
+cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env -i HOME=~ PATH=/usr/bin:/bin PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./environment/rerun1-tmp/pycache HF_HOME=./environment/rerun1-tmp/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ./environment/.venv-rerun1/bin/python ./scripts/run_extension.py --run-id rerun1 --blocks baseline,sbert,A --host http://127.0.0.1:11435
+cd . && /usr/bin/env -i HOME=~ PATH=/usr/bin:/bin PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./environment/rerun1-tmp/pycache environment/.venv-rerun1/bin/python scripts/analyze.py --run-id rerun1
+cd . && /usr/bin/env -i HOME=~ PATH=/usr/bin:/bin PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./environment/rerun1-tmp/pycache environment/.venv-rerun1/bin/python validate/compare_rerun.py --first run1 --rerun rerun1 --out results/rerun.json --commands-file results/logs/rerun1-commands-final.txt

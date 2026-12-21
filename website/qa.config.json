@@ -1,0 +1,178 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": [
+    "trace-leakage-prefs"
+  ],
+  "steps": [
+    {
+      "name": "choose prompt 3",
+      "actions": [
+        {
+          "select": [
+            "#case-select",
+            "2"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#result",
+            "Prompt 3, Functional shaded"
+          ]
+        },
+        {
+          "text": [
+            "#case-hint",
+            "Prompt 3 of 20"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "switch to the SBERT tab",
+      "actions": [
+        {
+          "click": "#tab-sbert"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#result",
+            "Prompt 3, SBERT shaded"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "arrow key moves to the judge tab",
+      "actions": [
+        {
+          "focus": "#tab-sbert"
+        },
+        {
+          "press": "ArrowRight"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#result",
+            "LLM judge shaded"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "next prompt",
+      "actions": [
+        {
+          "click": "#next-case"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#case-hint",
+            "Prompt 4 of 20"
+          ]
+        },
+        {
+          "text": [
+            "#result",
+            "Prompt 4"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "show every domain",
+      "actions": [
+        {
+          "click": "#show-all"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#playstate",
+            "Shown (\\d+) of \\1 domains, paused"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "domain tab and the partner prompts",
+      "actions": [
+        {
+          "click": "#tab-dom"
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#result",
+            "Domain shaded"
+          ]
+        },
+        {
+          "visible": "#score-app .partners li"
+        }
+      ]
+    },
+    {
+      "name": "previous is off on prompt 1",
+      "actions": [
+        {
+          "select": [
+            "#case-select",
+            "0"
+          ]
+        }
+      ],
+      "expect": [
+        {
+          "text": [
+            "#case-hint",
+            "Previous is off"
+          ]
+        },
+        {
+          "count": [
+            "#prev-case:disabled",
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "motion": {
+    "reducedExpect": [
+      {
+        "hidden": "#play"
+      }
+    ],
+    "play": "#play",
+    "pausedExpect": [
+      {
+        "text": [
+          "#playstate",
+          "paused"
+        ]
+      }
+    ]
+  },
+  "export": {
+    "trigger": "#export",
+    "checker": "python3 website/tools/check_export.py {file} --data website/dist/data.json"
+  },
+  "colorSchemes": [
+    "light",
+    "dark"
+  ],
+  "minTabStops": 8
+}

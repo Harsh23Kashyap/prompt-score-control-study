@@ -1,0 +1,77 @@
+{
+ "written": "2026-12-12T19:35:42+0530",
+ "amendment": "AMENDMENT-4.md",
+ "first_record": "rerun-amend2.json",
+ "first_record_matched": false,
+ "first_record_reason": "incomplete rerun, not a disagreement: 233 pair records in both runs, 0 differing, 184 in one run only after the shared server restart at 11:15 IST; its second implementation passed: False",
+ "fill_record": "rerun-amend2-fill.json",
+ "fill_validation": "amend2-rerun1-fill-validation.json",
+ "fill_validation_passed": true,
+ "matched": true,
+ "per_call_identical": false,
+ "calls_compared": 836,
+ "calls_differing": 0,
+ "calls_in_one_run_only": 4,
+ "only_in_first": [],
+ "only_in_rerun": [
+  [
+   "obels",
+   "S14-gemma3-4b-FT",
+   0,
+   7
+  ],
+  [
+   "obels",
+   "S14-vis0.6",
+   0,
+   0
+  ],
+  [
+   "obels",
+   "S14-vis0.6",
+   1,
+   1
+  ],
+  [
+   "obels",
+   "S14-vis0.6",
+   9,
+   9
+  ]
+ ],
+ "primary": {
+  "first": 0.5494118305367148,
+  "first_ci95": [
+   0.40182552026454815,
+   0.6690336314962644
+  ],
+  "first_verdict": "tracks",
+  "rerun": 0.5531586541373,
+  "rerun_ci95": [
+   0.4088489945487235,
+   0.6710784073031854
+  ],
+  "rerun_verdict": "tracks",
+  "rerun_inside_first_interval": true
+ },
+ "pooled_floor_func": {
+  "first": {
+   "mean": 0.37406249999999996,
+   "ci95": [
+    0.32749999999999996,
+    0.42374999999999996
+   ],
+   "prompts": 20,
+   "files": 8
+  },
+  "rerun": {
+   "mean": 0.37406249999999996,
+   "ci95": [
+    0.32749999999999996,
+    0.42374999999999996
+   ],
+   "prompts": 20,
+   "files": 8
+  }
+ }
+}

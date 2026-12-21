@@ -1,0 +1,57 @@
+{
+ "label": "clean rerun",
+ "block": "B",
+ "first": "run1",
+ "rerun_b": "rerun2-B",
+ "rerun_a": "rerun1",
+ "pairs_compared": 160,
+ "pairs_missing_in_rerun": 0,
+ "pairs_with_any_difference": 6,
+ "differing_pairs": [
+  [
+   0,
+   13,
+   3
+  ],
+  [
+   1,
+   8,
+   3
+  ],
+  [
+   7,
+   14,
+   3
+  ],
+  [
+   12,
+   12,
+   2
+  ],
+  [
+   16,
+   19,
+   2
+  ],
+  [
+   16,
+   3,
+   3
+  ]
+ ],
+ "first_run_endpoint": {
+  "mean": 0.33444444444444454,
+  "ci95": [
+   0.26000000000000006,
+   0.4083333333333335
+  ]
+ },
+ "clean_rerun_endpoint": {
+  "mean": 0.32944444444444454,
+  "ci95": [
+   0.25055555555555564,
+   0.40666666666666684
+  ],
+  "inside_first_interval": true
+ }
+}

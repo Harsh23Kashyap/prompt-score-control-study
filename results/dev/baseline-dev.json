@@ -1,0 +1,106 @@
+{
+ "SESSION14-GPT4-0shot": {
+  "file_sha256": "f8a30f6dbffa4092b6d2a7a05904c16be9c5861be17273fdbae815267cd9dcab",
+  "rows": 20,
+  "means": {
+   "sbert": {
+    "ours": 0.39524213299155236,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.395,
+    "match": true
+   },
+   "judge": {
+    "ours": 0.29500000000000004,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.295,
+    "match": true
+   },
+   "func": {
+    "ours": 0.665,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.665,
+    "match": true
+   },
+   "dom": {
+    "ours": 0.63,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.63,
+    "match": true
+   },
+   "sem": {
+    "ours": 0.465,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.465,
+    "match": true
+   },
+   "ent": {
+    "ours": 0.615,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.615,
+    "match": true
+   }
+  },
+  "sbert_recompute": {
+   "max_abs_diff": 2.384185791015625e-07,
+   "mean_diff": 2.0861625671386717e-08
+  }
+ },
+ "SESSION14-GPT4-gemmaFT": {
+  "file_sha256": "177d3ed2475a10d1f47bb8652fbbae7bd1f72920e7a8a1f4adfecd0d4ae1d72f",
+  "rows": 20,
+  "means": {
+   "sbert": {
+    "ours": 0.3351553721353412,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.335,
+    "match": true
+   },
+   "judge": {
+    "ours": 0.175,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.175,
+    "match": true
+   },
+   "func": {
+    "ours": 0.51,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.51,
+    "match": true
+   },
+   "dom": {
+    "ours": 0.485,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.485,
+    "match": true
+   },
+   "sem": {
+    "ours": 0.355,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.355,
+    "match": true
+   },
+   "ent": {
+    "ours": 0.42000000000000004,
+    "n": 20,
+    "missing": 0,
+    "reported": 0.42,
+    "match": true
+   }
+  },
+  "sbert_recompute": {
+   "max_abs_diff": 1.7881393432617188e-07,
+   "mean_diff": -5.960464477539063e-09
+  }
+ }
+}

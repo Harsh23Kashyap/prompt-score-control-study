@@ -1,0 +1,151 @@
+Traceback (most recent call last):
+  File "./validate/validate_amend2.py", line 477, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "./validate/validate_amend2.py", line 454, in main
+    checks, rec = validate(d)
+                  ^^^^^^^^^^^
+  File "./validate/validate_amend2.py", line 225, in validate
+    jv, ov = check_receipts(p, d["rows"][p["file"]], d["receipts"], rbad)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./validate/validate_amend2.py", line 160, in check_receipts
+    stored = {k: p["obels"].get("obels_" + v) for k, v in vf.OBELS.items()}
+                 ^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'get'
+{
+ "passed": false,
+ "scope": "full run",
+ "checks_ok": [
+  13,
+  14
+ ],
+ "corruptions": [
+  14,
+  15
+ ],
+ "calibration_primary": {
+  "pairs": 157,
+  "files": [
+   "S14-gemma3-4b-FT",
+   "S14-gemma3-4b-ICL",
+   "S14-gpt4o-0shot",
+   "S14-gpt4o-ICL-headline",
+   "S14-vis0.2",
+   "S14-vis0.4",
+   "S14-vis0.6",
+   "S14-vis0.8"
+  ],
+  "spearman": 0.5494118305367148,
+  "spearman_ci95": [
+   0.40182552026454815,
+   0.6690336314962644
+  ],
+  "undefined_resamples": 0,
+  "pearson": 0.5524357991199778,
+  "mean_abs_diff": 0.09617834394904459,
+  "exact_agreement": 0.643312101910828,
+  "local_mean": 0.6585987261146495,
+  "released_mean": 0.7012738853503183,
+  "verdict": "tracks"
+ },
+ "pooled_floor_func": {
+  "mean": 0.37424999999999997,
+  "ci95": [
+   0.32768749999999996,
+   0.4239374999999999
+  ],
+  "prompts": 20,
+  "files": 8
+ }
+}
+FAIL producer analysis analysis-1.json equals the second implementation ['pooled floor', 'released-scale transfer']
+{
+ "passed": true,
+ "scope": "full run",
+ "checks_ok": [
+  14,
+  14
+ ],
+ "corruptions": [
+  15,
+  15
+ ],
+ "calibration_primary": {
+  "pairs": 157,
+  "files": [
+   "S14-gemma3-4b-FT",
+   "S14-gemma3-4b-ICL",
+   "S14-gpt4o-0shot",
+   "S14-gpt4o-ICL-headline",
+   "S14-vis0.2",
+   "S14-vis0.4",
+   "S14-vis0.6",
+   "S14-vis0.8"
+  ],
+  "spearman": 0.5494118305367148,
+  "spearman_ci95": [
+   0.40182552026454815,
+   0.6690336314962644
+  ],
+  "undefined_resamples": 0,
+  "pearson": 0.5524357991199778,
+  "mean_abs_diff": 0.09617834394904459,
+  "exact_agreement": 0.643312101910828,
+  "local_mean": 0.6585987261146495,
+  "released_mean": 0.7012738853503183,
+  "verdict": "tracks"
+ },
+ "pooled_floor_func": {
+  "mean": 0.37406249999999996,
+  "ci95": [
+   0.32749999999999996,
+   0.42374999999999996
+  ],
+  "prompts": 20,
+  "files": 8
+ }
+}
+{
+ "passed": false,
+ "scope": "partial run: 4 of 7 files complete; consistency checks only for the rest",
+ "checks_ok": [
+  13,
+  14
+ ],
+ "corruptions": [
+  13,
+  15
+ ],
+ "calibration_primary": {
+  "pairs": 99,
+  "files": [
+   "S14-gemma3-4b-FT",
+   "S14-gemma3-4b-ICL",
+   "S14-gpt4o-0shot",
+   "S14-gpt4o-ICL-headline",
+   "S14-vis0.2"
+  ],
+  "spearman": 0.5363217893481955,
+  "spearman_ci95": [
+   0.3616127973949853,
+   0.6783264434230196
+  ],
+  "undefined_resamples": 0,
+  "pearson": 0.5410033181210627,
+  "mean_abs_diff": 0.10505050505050507,
+  "exact_agreement": 0.6060606060606061,
+  "local_mean": 0.6353535353535352,
+  "released_mean": 0.6676767676767674,
+  "verdict": "tracks"
+ },
+ "pooled_floor_func": {
+  "mean": 0.36325,
+  "ci95": [
+   0.3195,
+   0.40825000000000006
+  ],
+  "prompts": 20,
+  "files": 5
+ }
+}
+FAIL identities and scores: every record matches its receipts 471 receipts, 420 records; problems: ['S14-vis0.2_19_19_s1: judge receipt missing', 'S14-vis0.2_19_02_s1: judge receipt missing', 'S14-vis0.2_19_06_s1: judge receipt missing', 'S14-vis0.4_00_00_s1: judge receipt missing', 'S14-vis0.4_00_03_s1: judge receipt missing']

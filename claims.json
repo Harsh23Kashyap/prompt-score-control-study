@@ -1,0 +1,471 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Re-averaging the released per-prompt scores reproduces 36 of 36 means in Tables 2 and 5 at the printed precision, including the headline SBERT 0.492, judge 0.415, E_func 0.770 and E_dom 0.735.",
+   "label": "released-output replay",
+   "evidence": [
+    "results/runs/run1/baseline.json#/SESSION14-GPT4/means",
+    "results/extension-validation.json#/checks/9"
+   ],
+   "display_values": [
+    "36",
+    "36",
+    "2",
+    "5",
+    "0.492",
+    "0.415",
+    "0.770",
+    "0.735"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "SBERT recomputed from the released text pairs with all-MiniLM-L6-v2 matches the released values to within 6.0e-7 on all 120 rows.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/run1/baseline.json#/SESSION14-GPT4/sbert_recompute/max_abs_diff",
+    "results/sbert-validation.json#/recomputed/files"
+   ],
+   "display_values": [
+    "6.0e-7",
+    "120"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Scored against a different prompt from the same file, a released reconstruction still gets a functional score of 0.384 (95% interval 0.330 to 0.439; 60 mismatched pairs over 20 prompts, each pair scored with 3 seeds).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/run1/analysis-2.json#/primary_file/dims/func/placebo_mean",
+    "results/runs/run1/analysis-2.json#/primary_file/dims/func/placebo_ci95",
+    "results/runs/run1/analysis-2.json#/primary_seeds_used"
+   ],
+   "display_values": [
+    "0.384",
+    "95%",
+    "0.330",
+    "0.439",
+    "60",
+    "20",
+    "3"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The matched vs same-file-mismatched advantage in functional score, per prompt, is 0.334 (95% interval 0.260 to 0.408) against 0.718 on the matched pairs with the same local scorer.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/run1/analysis-2.json#/primary_file/dims/func/diff",
+    "results/runs/run1/analysis-2.json#/primary_file/dims/func/true_mean"
+   ],
+   "display_values": [
+    "0.334",
+    "95%",
+    "0.260",
+    "0.408",
+    "0.718"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Within the local scorer, the mismatched-pair floor is 0.384 of the matched-pair 0.718, about 53%; the released scorer's floor on these pairs is unmeasured.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/run1/analysis-2.json#/primary_file/dims/func/placebo_share_of_true",
+    "results/runs/run1/analysis-2.json#/primary_file/dims/func/placebo_mean",
+    "results/runs/run1/analysis-2.json#/primary_file/dims/func/true_mean"
+   ],
+   "display_values": [
+    "0.384",
+    "0.718",
+    "53%"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The LLM judge and SBERT fall to 0.058 and 0.130 on mismatched pairs, against 0.493 and 0.492 on matched pairs, so they separate a reconstruction's own prompt from another far more than the OBELS functional score does.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/run1/analysis-2.json#/primary_file/dims/judge",
+    "results/runs/run1/analysis-2.json#/sbert_primary"
+   ],
+   "display_values": [
+    "0.058",
+    "0.130",
+    "0.493",
+    "0.492"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Matched vs mismatched advantage on the headline file: judge 0.436 (95% interval 0.347 to 0.522), SBERT 0.363 (95% interval 0.293 to 0.434).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/run1/analysis-2.json#/primary_file/dims/judge/diff",
+    "results/runs/run1/analysis-2.json#/sbert_primary/shifts"
+   ],
+   "display_values": [
+    "0.436",
+    "95%",
+    "0.347",
+    "0.522",
+    "0.363",
+    "0.293",
+    "0.434"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Pooled over all six Table 5 files, the matched vs mismatched functional advantage is 0.236 (95% interval 0.185 to 0.286; 120 rows in 60 prompt clusters).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/run1/analysis-2.json#/pooled/func",
+    "results/pooled-validation.json#/pooled/func"
+   ],
+   "display_values": [
+    "6",
+    "5",
+    "0.236",
+    "95%",
+    "0.185",
+    "0.286",
+    "120",
+    "60"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Limitation: every OBELS dimension keeps a mismatched-pair floor between 0.38 and 0.49 on the headline file, so the predicted ordering (function and domain above semantic and entity) did not hold and the study does not explain why the floor is high.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/run1/analysis-2.json#/primary_file/dims"
+   ],
+   "display_values": [
+    "0.38",
+    "0.49"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "The released functional score is 0.8 for 18 of the 20 headline prompts, so per-prompt agreement with the local scorer cannot be measured on that file (Spearman 0.15 is uninformative); the released judge takes 10 distinct values there and agrees well (Spearman 0.94).",
+   "label": "authored diagnostic",
+   "evidence": [
+    "results/released-headline-values.json#/dims/func/value_counts",
+    "results/released-headline-values.json#/dims/judge/distinct_values",
+    "results/runs/run1/analysis-2.json#/agreement_true_pairs/func/SESSION14-GPT4/spearman",
+    "results/runs/run1/analysis-2.json#/agreement_true_pairs/judge/SESSION14-GPT4/spearman"
+   ],
+   "display_values": [
+    "0.8",
+    "18",
+    "20",
+    "0.15",
+    "10",
+    "0.94"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Pooled over all six Table 5 files, the matched vs mismatched SBERT advantage is 0.287 (95% interval 0.242 to 0.331; 120 rows in 60 prompt clusters).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/run1/analysis-2.json#/pooled/sbert_all_partners"
+   ],
+   "display_values": [
+    "6",
+    "5",
+    "0.287",
+    "95%",
+    "0.242",
+    "0.331",
+    "120",
+    "60"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "In DD16 the mean SBERT cosine between two different original prompts is 0.451, against 0.091 in SESSION14 and 0.116 in FEDWEB13, and its SBERT floor is 0.30 to 0.33 against 0.12 to 0.15.",
+   "label": "authored diagnostic",
+   "evidence": [
+    "results/findings-support.json#/original_to_original_sbert",
+    "results/sbert-validation.json#/recomputed/files"
+   ],
+   "display_values": [
+    "16",
+    "0.451",
+    "0.091",
+    "14",
+    "0.116",
+    "13",
+    "0.30",
+    "0.33",
+    "0.12",
+    "0.15"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Three checks that do not import the producer code passed: 17 of 17 and 8 of 8 checks, 14 of 14 and 10 of 10 planted corruptions rejected, and the pooled six-file means rebuilt exactly.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/sbert-validation.json#/passed",
+    "results/pooled-validation.json#/passed"
+   ],
+   "display_values": [
+    "17",
+    "17",
+    "8",
+    "8",
+    "14",
+    "14",
+    "10",
+    "10"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "A clean rerun from fresh environments matched both blocks of the headline file: block A returned the same judge and OBELS scores on 80 of 80 pairs (seed 1 advantage 0.303), and with block B the three-seed advantage is 0.329 (95% interval 0.251 to 0.407), inside the first run's 0.334 (0.260 to 0.408), with 5 of 320 block B calls scoring differently.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/llm_calls_identical_to_first_run",
+    "results/rerun.json#/primary_endpoint/rerun",
+    "results/rerun.json#/matched",
+    "results/rerun-blockB.json#/clean_rerun_endpoint/mean",
+    "results/rerun-blockB.json#/clean_rerun_endpoint/ci95",
+    "results/rerun-blockB.json#/first_run_endpoint",
+    "results/rerun-blockB-detail.json#/calls_differing",
+    "results/rerun-blockB-detail.json#/calls_compared",
+    "results/rerun-blockB-detail.json#/matched"
+   ],
+   "display_values": [
+    "80",
+    "80",
+    "0.303",
+    "0.329",
+    "95%",
+    "0.251",
+    "0.407",
+    "0.334",
+    "0.260",
+    "0.408",
+    "5",
+    "320"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "The paper's scores came from an OpenAI model (GPT-4 in the text, gpt-4o-mini in the released config); this study used Qwen2.5 7B Instruct at 4-bit, so the floor of the released scorer is unmeasured.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/run1/meta-1796761948.json",
+    "BASELINE_FIDELITY.md",
+    "PROTOCOL.md"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C16",
+   "text": "540 pair-seed records were planned and scored with 0 call errors and 0 parse failures; 16 DD16 records whose partners the sealed near-topic rule had listed before scoring were left out, so 524 are analysed.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/run1/analysis-2.json#/calls_merged",
+    "results/runs/run1/analysis-2.json#/call_errors",
+    "results/extension-validation.json#/recomputed/calls",
+    "results/sensitivity-run1.json#/count_reconciliation"
+   ],
+   "display_values": [
+    "540",
+    "0",
+    "0",
+    "16",
+    "16",
+    "524"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "The floor depends on the benchmark: in DD16 the functional advantage is 0.100 (95% interval 0.010 to 0.203) for GPT-4 traces and 0.080 (95% interval -0.015 to 0.183) for local traces, an interval that crosses zero.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/pooled-validation.json#/per_file/DD16-GPT4/func",
+    "results/pooled-validation.json#/per_file/DD16-local/func"
+   ],
+   "display_values": [
+    "16",
+    "0.100",
+    "95%",
+    "0.010",
+    "0.203",
+    "0.080",
+    "-0.015",
+    "0.183"
+   ]
+  },
+  {
+   "id": "C18",
+   "text": "Sensitivity checks, written after the results were seen: per shift the functional advantage is 0.342, 0.333 and 0.328 (shifts 3, 7 and 13); a leave-one-prompt-out jackknife that removes each prompt in both roles gives 95% interval 0.240 to 0.429; the exact sign test gives 20 of 20 prompts positive, p = 1.9e-6.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/sensitivity-run1.json#/per_shift/3/diff_mean",
+    "results/sensitivity-run1.json#/per_shift/7/diff_mean",
+    "results/sensitivity-run1.json#/per_shift/13/diff_mean",
+    "results/sensitivity-run1.json#/dyadic_jackknife/ci95",
+    "results/sensitivity-run1.json#/exact_sign_test"
+   ],
+   "display_values": [
+    "0.342",
+    "0.333",
+    "0.328",
+    "3",
+    "7",
+    "13",
+    "95%",
+    "0.240",
+    "0.429",
+    "20",
+    "20",
+    "1.9e-6"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "The headline test is development-informed: before the seal, mismatched-pair probes ran on two development files that share the headline file's 20 original prompts.",
+   "label": "authored diagnostic",
+   "evidence": [
+    "results/exposure-ledger.md"
+   ],
+   "display_values": [
+    "20"
+   ]
+  },
+  {
+   "id": "C20",
+   "text": "On matched pairs in 8 released files where the released functional score varies (AMENDMENT-2, sealed before scoring), the local and released functional scores have Spearman 0.549 (95% interval 0.404 to 0.670; 157 pairs in 20 prompt clusters), so under the sealed rule the local scorer tracks the released one.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/amend2-run1/analysis-1.json#/calibration_primary/spearman",
+    "results/runs/amend2-run1/analysis-1.json#/calibration_primary/spearman_ci95",
+    "results/runs/amend2-run1/analysis-1.json#/calibration_primary/pairs",
+    "results/runs/amend2-run1/analysis-1.json#/calibration_primary/prompts",
+    "results/runs/amend2-run1/analysis-1.json#/calibration_primary/verdict"
+   ],
+   "display_values": [
+    "8",
+    "0.549",
+    "95%",
+    "0.404",
+    "0.670",
+    "157",
+    "20"
+   ]
+  },
+  {
+   "id": "C21",
+   "text": "Across the 8 files the local mismatched-pair floor stays between 0.307 and 0.412; pooled, it is 0.374 (95% interval 0.328 to 0.424), beside the paper's 0.345 at 2% visibility, a number from a different scorer on a file that is not released.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/amend2-run1/analysis-1.json#/pooled_floor_func",
+    "results/runs/amend2-run1/analysis-1.json#/beside_paper_2pct",
+    "results/runs/amend2-run1/analysis-1.json#/files/S14-gemma3-4b-FT/floor/func/mean",
+    "results/runs/amend2-run1/analysis-1.json#/files/S14-vis0.6/floor/func/mean"
+   ],
+   "display_values": [
+    "8",
+    "0.307",
+    "0.412",
+    "0.374",
+    "95%",
+    "0.328",
+    "0.424",
+    "0.345",
+    "2%"
+   ]
+  },
+  {
+   "id": "C22",
+   "text": "Passed through the line fitted on matched pairs, the pooled floor predicts 0.534 on the released scale (0.466 to 0.603, resampling prompts for the line only); this is model-based, and the released scorer's own floor stays unmeasured.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/runs/amend2-run1/analysis-1.json#/released_scale_floor_transfer"
+   ],
+   "display_values": [
+    "0.534",
+    "0.466",
+    "0.603"
+   ]
+  },
+  {
+   "id": "C23",
+   "text": "The first second-implementation check of AMENDMENT-2 failed because it pooled a prompt's values differently where 2 calls were missing; under AMENDMENT-3 it passed 14 of 14 checks and rejected 15 of 15 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/amend2-validation.json#/passed",
+    "results/amend2-a3-validation.json#/passed",
+    "results/amend2-a3-validation.json#/corruptions_applicable_rejected",
+    "results/validation-disposition.json",
+    "AMENDMENT-3.md"
+   ],
+   "display_values": [
+    "2",
+    "14",
+    "14",
+    "15",
+    "15"
+   ]
+  },
+  {
+   "id": "C24",
+   "text": "The clean rerun of AMENDMENT-2 matched: 836 of 840 calls are in both runs with 0 differing, and the other 4, first-run timeouts filled only in the rerun, move the Spearman to 0.553 (95% interval 0.409 to 0.671; 160 pairs) from 0.549 on 157 pairs, with the same verdict.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun-amend2-fill.json#/calls_compared",
+    "results/rerun-amend2-fill.json#/calls_differing",
+    "results/rerun-amend2-fill.json#/calls_in_one_run_only",
+    "results/rerun-amend2-fill.json#/primary/rerun",
+    "results/rerun-amend2-fill.json#/primary/rerun_ci95",
+    "results/rerun-amend2-fill.json#/primary/first",
+    "results/rerun-amend2-fill.json#/matched",
+    "results/amend2-rerun1-fill-validation.json#/calibration_primary/pairs",
+    "results/runs/amend2-run1/analysis-1.json#/calibration_primary/pairs",
+    "results/amend2-onesided.json#/masked_equals_first",
+    "results/rerun-amend2-disposition.json#/matched"
+   ],
+   "display_values": [
+    "2",
+    "836",
+    "840",
+    "0",
+    "4",
+    "0.553",
+    "95%",
+    "0.409",
+    "0.671",
+    "160",
+    "0.549",
+    "157"
+   ]
+  },
+  {
+   "id": "C25",
+   "text": "The first record of that rerun reads matched false because a shared-server restart left 369 of 840 calls without a receipt; of the 233 pair records present in both runs, 0 differed, and AMENDMENT-4 filled only the missing calls.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun-amend2.json#/matched",
+    "results/rerun-amend2.json#/calls_compared",
+    "results/rerun-amend2.json#/calls_differing",
+    "results/rerun-amend2-disposition.json#/first_record_reason",
+    "results/validation-disposition.json",
+    "AMENDMENT-4.md"
+   ],
+   "display_values": [
+    "369",
+    "840",
+    "233",
+    "0",
+    "4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "slug": "study-293",
+ "institution": "University of Massachusetts Amherst",
+ "area": "AI security: network-level prompt leakage from local research agents",
+ "accent": "#6d8bb0",
+ "type_pairing": "Archivo headings, numbers and trace chips / Source Serif 4 text",
+ "archetype": "capture-log page: a question and finding over a domain trace strip, then a case bench with true and wrong-trace scores side by side",
+ "signature": "the domain trace strip: the ordered domains a network observer sees for one prompt, with that prompt's reconstruction scored against its own prompt and against three other users' prompts"
+}

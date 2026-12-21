@@ -1,0 +1,7 @@
+Third-party website notices
+
+Archivo and Source Serif 4 fonts: SIL Open Font License 1.1; full notices in archivo-OFL.txt and source-serif-4-OFL.txt.
+Taste motion assets: MIT; full notice in Taste-MIT.txt.
+Lucide icons: ISC, including Feather MIT attribution; full notices in Lucide-ISC-MIT.txt.
+
+The displayed 20 original prompts and domain lists are from juniworld/prompt_inference_traces, revision dd1e0a53fa1bf85edc28efe505d3ae8301beaa56, declared MIT in its pinned dataset card. The upstream reconstruction code, scorer templates, reconstruction text and model-call receipts are not redistributed. Numeric scores are attributed to the cited authors.

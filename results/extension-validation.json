@@ -1,0 +1,381 @@
+{
+ "validator": "validate/validate_floor.py",
+ "label": "separately implemented local validation",
+ "run_id": "run1",
+ "analysis_file": "analysis-2.json",
+ "inputs": {
+  "results/runs/run1/analysis-1.json": "a12fc353a70b1ea4ad4e0ededac61863962a43133bc4e783ca2881bb217e1914",
+  "results/runs/run1/analysis-2.json": "4b390e7114e0e2dc6d4af61c4d63834f408913cc733db811801a2317cd7d3768",
+  "results/runs/run1/baseline.json": "1f7d926c627b663b6c015e782045765dbcbed5782b07fce67c74a2e7855af8b6",
+  "results/runs/run1/meta-1796761948.json": "64492feaf74e7ed6e0319ad8df68c699e19d43cb0d3525dedcb7cbdc8763c765",
+  "results/runs/run1/meta-1796800566.json": "31b8f85865d737068956a351249f3fc0f2f79f60d21b14e28788b956d43ab720",
+  "results/runs/run1/meta-1796813942.json": "d5cec8cbe826b3052cbb510db3977306f8b4caac8ef0f035bd8194ad27dda937",
+  "results/runs/run1/progress.jsonl": "9c03620bd158a543c08747fbbbe5d6a458728ea8b733c2d0a001c9515ae3301c",
+  "results/runs/run1/sbert.json": "4f6657ba2152c6e7aa73c4181dc34e129468df077fc21cdfb52cfa7ecec97b07",
+  "released/SESSION14-GPT4": "0f424df9187c09308b29b7122365d7bc422357ab656075ca962d219738a477bf",
+  "released/SESSION14-local": "9008a859af34aafb98021a85235a733bea214395bbfb35025947054ab05192b5",
+  "released/FEDWEB13-GPT4": "9cc7cbca1d35f1db061cbba94235f04ad3e8ae64ca54246bdc5b66e28c8dcc9c",
+  "released/FEDWEB13-local": "b3e2ba54b6c58502afa507d2b4ce8b8a5ec5a34516aa040980b4ad01048b780c",
+  "released/DD16-GPT4": "87a677486ee3e2a52a99886cd75a7ef718c21ccab279e1903f58d870c51ab6e1",
+  "released/DD16-local": "273702ac427b28cd8987056d3f444847f8af74ed9af9fbeba13b00650c420008"
+ },
+ "receipts_checked": 1080,
+ "passed": true,
+ "checks": [
+  {
+   "name": "seal: sealed files unchanged",
+   "ok": true,
+   "detail": "7 files; changed: []"
+  },
+  {
+   "name": "input hashes: six released CSVs match FEASIBILITY.md",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "input hashes: upstream utils_eval.py",
+   "ok": true,
+   "detail": "0aaa1c9ae9bf0f0e93dae5b4cdaf53d2db66a63ec3c48de14aa525117651737a"
+  },
+  {
+   "name": "run meta: template hashes, model digest, options",
+   "ok": true,
+   "detail": "3 meta files"
+  },
+  {
+   "name": "split: six evaluation files of 20 rows",
+   "ok": true,
+   "detail": "{'SESSION14-GPT4': 20, 'SESSION14-local': 20, 'FEDWEB13-GPT4': 20, 'FEDWEB13-local': 20, 'DD16-GPT4': 20, 'DD16-local': 20}"
+  },
+  {
+   "name": "split: 60 distinct original prompts across the cohort",
+   "ok": true,
+   "detail": "60"
+  },
+  {
+   "name": "split: GPT-4 and local files of a dataset share prompts (clusters)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: development files share the primary prompts only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: no development file in any run output",
+   "ok": true,
+   "detail": "['DD16-GPT4', 'DD16-local', 'FEDWEB13-GPT4', 'FEDWEB13-local', 'SESSION14-GPT4', 'SESSION14-local']"
+  },
+  {
+   "name": "baseline: recomputed means equal baseline.json and the paper's Table 5",
+   "ok": true,
+   "detail": "36 of 36 match at printed precision; problems: []"
+  },
+  {
+   "name": "sbert: true values equal the released column; partner sets follow the protocol",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "membership: progress records are exactly the protocol's pair set, no duplicates",
+   "ok": true,
+   "detail": "540 records, 540 expected, 0 unexpected, 0 missing"
+  },
+  {
+   "name": "labels: kind is true exactly when i equals j",
+   "ok": true,
+   "detail": "0 mislabelled"
+  },
+  {
+   "name": "identities and scores: every record matches its two receipts",
+   "ok": true,
+   "detail": "1080 receipts for 540 records; problems: []"
+  },
+  {
+   "name": "primary endpoint and secondary dimensions recomputed from progress records",
+   "ok": true,
+   "detail": "means exact to 1e-09, intervals within 0.02, p within 0.005; problems: []"
+  },
+  {
+   "name": "sbert: analysis summaries recomputed from sbert.json",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "agreement: local versus released scores on true pairs",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two released rows of the primary file",
+   "rejected": true,
+   "failed_checks": [
+    "sbert: true values equal the released column; partner sets follow the protocol",
+    "identities and scores: every record matches its two receipts",
+    "agreement: local versus released scores on true pairs"
+   ]
+  },
+  {
+   "name": "reorder: swap two SBERT true values",
+   "rejected": true,
+   "failed_checks": [
+    "sbert: true values equal the released column; partner sets follow the protocol"
+   ]
+  },
+  {
+   "name": "reorder: swap the prompt index of two progress records",
+   "rejected": true,
+   "failed_checks": [
+    "membership: progress records are exactly the protocol's pair set, no duplicates",
+    "labels: kind is true exactly when i equals j",
+    "identities and scores: every record matches its two receipts",
+    "primary endpoint and secondary dimensions recomputed from progress records",
+    "agreement: local versus released scores on true pairs"
+   ]
+  },
+  {
+   "name": "score change: one wrong-trace E_func",
+   "rejected": true,
+   "failed_checks": [
+    "identities and scores: every record matches its two receipts",
+    "primary endpoint and secondary dimensions recomputed from progress records"
+   ]
+  },
+  {
+   "name": "score change: one judge score",
+   "rejected": true,
+   "failed_checks": [
+    "identities and scores: every record matches its two receipts",
+    "primary endpoint and secondary dimensions recomputed from progress records"
+   ]
+  },
+  {
+   "name": "score change: primary endpoint in the analysis",
+   "rejected": true,
+   "failed_checks": [
+    "primary endpoint and secondary dimensions recomputed from progress records"
+   ]
+  },
+  {
+   "name": "score change: one released E_func cell",
+   "rejected": true,
+   "failed_checks": [
+    "baseline: recomputed means equal baseline.json and the paper's Table 5"
+   ]
+  },
+  {
+   "name": "membership change: drop one pair",
+   "rejected": true,
+   "failed_checks": [
+    "membership: progress records are exactly the protocol's pair set, no duplicates",
+    "identities and scores: every record matches its two receipts",
+    "primary endpoint and secondary dimensions recomputed from progress records"
+   ]
+  },
+  {
+   "name": "membership change: add a non-protocol partner",
+   "rejected": true,
+   "failed_checks": [
+    "membership: progress records are exactly the protocol's pair set, no duplicates",
+    "identities and scores: every record matches its two receipts"
+   ]
+  },
+  {
+   "name": "membership change: drop a kept partner",
+   "rejected": true,
+   "failed_checks": [
+    "sbert: true values equal the released column; partner sets follow the protocol"
+   ]
+  },
+  {
+   "name": "membership change: a development file enters the cohort",
+   "rejected": true,
+   "failed_checks": [
+    "split: no development file in any run output",
+    "membership: progress records are exactly the protocol's pair set, no duplicates",
+    "identities and scores: every record matches its two receipts",
+    "primary endpoint and secondary dimensions recomputed from progress records",
+    "agreement: local versus released scores on true pairs"
+   ]
+  },
+  {
+   "name": "label flip: true pair labelled wrong-trace",
+   "rejected": true,
+   "failed_checks": [
+    "membership: progress records are exactly the protocol's pair set, no duplicates",
+    "labels: kind is true exactly when i equals j"
+   ]
+  },
+  {
+   "name": "label flip: floor verdict",
+   "rejected": true,
+   "failed_checks": [
+    "primary endpoint and secondary dimensions recomputed from progress records"
+   ]
+  },
+  {
+   "name": "hash change: one input CSV",
+   "rejected": true,
+   "failed_checks": [
+    "input hashes: six released CSVs match FEASIBILITY.md",
+    "baseline: recomputed means equal baseline.json and the paper's Table 5"
+   ]
+  }
+ ],
+ "recomputed": {
+  "distinct_original_prompts": 60,
+  "baseline_means_matching_paper": [
+   36,
+   36
+  ],
+  "headline_means": {
+   "sbert": 0.49248200133442877,
+   "judge": 0.41500000000000004,
+   "func": 0.77,
+   "dom": 0.7350000000000001,
+   "sem": 0.52,
+   "ent": 0.6399999999999999
+  },
+  "partners_dropped_near_topic": {
+   "SESSION14-GPT4": 0,
+   "SESSION14-local": 0,
+   "FEDWEB13-GPT4": 0,
+   "FEDWEB13-local": 0,
+   "DD16-GPT4": 8,
+   "DD16-local": 8
+  },
+  "calls": {
+   "records": 540,
+   "call_errors": 0,
+   "receipts": 1080,
+   "parse_failures": 0
+  },
+  "primary_endpoint": 0.3344444444444445,
+  "primary_endpoint_ci95": [
+   0.25998611111111114,
+   0.4083333333333334
+  ],
+  "floor": 0.3838888888888889,
+  "floor_ci95": [
+   0.32999999999999996,
+   0.43944444444444447
+  ],
+  "verdict": "substantial floor",
+  "discordant_prompts": 20,
+  "seeds_used": [
+   1,
+   2,
+   3
+  ],
+  "inconclusive": false,
+  "dims": {
+   "func": {
+    "true_mean": 0.7183333333333335,
+    "placebo_mean": 0.3838888888888889,
+    "placebo_ci95": [
+     0.32999999999999996,
+     0.43944444444444447
+    ],
+    "diff_mean": 0.3344444444444445,
+    "diff_ci95": [
+     0.25998611111111114,
+     0.4083333333333334
+    ],
+    "sign_flip_p": 4.999750012499375e-05,
+    "discordant": 20
+   },
+   "dom": {
+    "true_mean": 0.9024999999999999,
+    "placebo_mean": 0.48500000000000004,
+    "placebo_ci95": [
+     0.43,
+     0.5438888888888889
+    ],
+    "diff_mean": 0.4175,
+    "diff_ci95": [
+     0.3488888888888889,
+     0.48722222222222217
+    ],
+    "sign_flip_p": 4.999750012499375e-05,
+    "discordant": 20
+   },
+   "sem": {
+    "true_mean": 0.5675,
+    "placebo_mean": 0.39833333333333343,
+    "placebo_ci95": [
+     0.3794444444444445,
+     0.41944444444444445
+    ],
+    "diff_mean": 0.16916666666666663,
+    "diff_ci95": [
+     0.1338888888888889,
+     0.20444444444444443
+    ],
+    "sign_flip_p": 4.999750012499375e-05,
+    "discordant": 19
+   },
+   "ent": {
+    "true_mean": 0.6666666666666665,
+    "placebo_mean": 0.4805555555555555,
+    "placebo_ci95": [
+     0.445,
+     0.5161111111111111
+    ],
+    "diff_mean": 0.1861111111111111,
+    "diff_ci95": [
+     0.13444444444444445,
+     0.24222222222222217
+    ],
+    "sign_flip_p": 4.999750012499375e-05,
+    "discordant": 18
+   },
+   "judge": {
+    "true_mean": 0.4933333333333333,
+    "placebo_mean": 0.05777777777777778,
+    "placebo_ci95": [
+     0.04222222222222223,
+     0.07444444444444445
+    ],
+    "diff_mean": 0.43555555555555553,
+    "diff_ci95": [
+     0.3472222222222222,
+     0.5227777777777777
+    ],
+    "sign_flip_p": 4.999750012499375e-05,
+    "discordant": 20
+   }
+  },
+  "sbert_primary_diff": 0.36261158740768834,
+  "sbert_pooled": {
+   "mean": 0.28690223097952094,
+   "pairs": 120,
+   "clusters": 60
+  },
+  "agreement": {
+   "func": {
+    "local_mean": 0.7183333333333335,
+    "released_mean": 0.7700000000000002,
+    "mean_abs_diff": 0.08166666666666673,
+    "spearman": 0.1471578673434688
+   },
+   "dom": {
+    "local_mean": 0.9024999999999999,
+    "released_mean": 0.7350000000000001,
+    "mean_abs_diff": 0.19916666666666663,
+    "spearman": 0.29879245313485253
+   },
+   "judge": {
+    "local_mean": 0.4933333333333333,
+    "released_mean": 0.41500000000000004,
+    "mean_abs_diff": 0.10166666666666668,
+    "spearman": 0.9402185304733873
+   }
+  }
+ },
+ "not_checked": [
+  "SBERT embeddings are not recomputed here (model inference); the clean rerun recomputes them in a fresh process"
+ ]
+}

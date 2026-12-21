@@ -1,0 +1,15 @@
+start 2026-12-12T07:20:04+0530 pid 79274
+stopped 2026-12-12T07:20:57+0530 to shorten the header; restarted below
+start 2026-12-12T07:20:57+0530 pid 79557
+stopped 2026-12-12T07:21:11+0530 for a comment fix; restarted below
+start 2026-12-12T07:21:11+0530 pid 79658
+stopped 2026-12-12T08:59:33+0530 by fix v2 while waiting (replaced by private/notes/run_amend2_fix_v2.sh)
+v2 driver start 2026-12-12T08:59:38+0530 pid 37675
+step1 validate exit 1 2026-12-12T09:32:55+0530 (run by hand; record written with passed false, kept unedited; see AMENDMENT-3.md)
+v3 driver start 2026-12-12T09:55:25+0530 pid 61234
+step2 uv sync exit 0 2026-12-12T10:02:52+0530
+step2 rerun exit 0 2026-12-12T11:15:41+0530
+step3 analyze exit 0 2026-12-12T11:15:59+0530
+step3 validate exit 1 2026-12-12T11:16:26+0530
+step3 compare exit 1 2026-12-12T11:16:30+0530
+v3 driver start 2026-12-12T13:19:35+0530 pid 38396

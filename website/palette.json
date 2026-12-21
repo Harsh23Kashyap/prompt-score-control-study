@@ -1,0 +1,160 @@
+{
+ "pairs": [
+  {
+   "name": "light body text on paper",
+   "fg": "#17130f",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on paper",
+   "fg": "#605a53",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light link on paper",
+   "fg": "#465f7d",
+   "bg": "#fcfaf8",
+   "kind": "text"
+  },
+  {
+   "name": "light true-trace mark on paper",
+   "fg": "#6d8bb0",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light wrong-trace mark on paper",
+   "fg": "#7e7870",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring on paper",
+   "fg": "#6d8bb0",
+   "bg": "#fcfaf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light body text on shelf",
+   "fg": "#17130f",
+   "bg": "#f6f3f0",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on shelf",
+   "fg": "#605a53",
+   "bg": "#f6f3f0",
+   "kind": "text"
+  },
+  {
+   "name": "light link on shelf",
+   "fg": "#465f7d",
+   "bg": "#f6f3f0",
+   "kind": "text"
+  },
+  {
+   "name": "light true-trace mark on shelf",
+   "fg": "#6d8bb0",
+   "bg": "#f6f3f0",
+   "kind": "ui"
+  },
+  {
+   "name": "light wrong-trace mark on shelf",
+   "fg": "#7e7870",
+   "bg": "#f6f3f0",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus ring on shelf",
+   "fg": "#6d8bb0",
+   "bg": "#f6f3f0",
+   "kind": "ui"
+  },
+  {
+   "name": "light button label on slate",
+   "fg": "#17130f",
+   "bg": "#6d8bb0",
+   "kind": "text"
+  },
+  {
+   "name": "dark body text on paper",
+   "fg": "#fcfaf8",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on paper",
+   "fg": "#aaa39d",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark link on paper",
+   "fg": "#8da8ca",
+   "bg": "#17130f",
+   "kind": "text"
+  },
+  {
+   "name": "dark true-trace mark on paper",
+   "fg": "#8da8ca",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark wrong-trace mark on paper",
+   "fg": "#aaa39d",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring on paper",
+   "fg": "#8da8ca",
+   "bg": "#17130f",
+   "kind": "ui"
+  },
+  {
+   "name": "dark body text on shelf",
+   "fg": "#fcfaf8",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on shelf",
+   "fg": "#aaa39d",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark link on shelf",
+   "fg": "#8da8ca",
+   "bg": "#24201b",
+   "kind": "text"
+  },
+  {
+   "name": "dark true-trace mark on shelf",
+   "fg": "#8da8ca",
+   "bg": "#24201b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark wrong-trace mark on shelf",
+   "fg": "#aaa39d",
+   "bg": "#24201b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus ring on shelf",
+   "fg": "#8da8ca",
+   "bg": "#24201b",
+   "kind": "ui"
+  },
+  {
+   "name": "dark button label on slate",
+   "fg": "#17130f",
+   "bg": "#8da8ca",
+   "kind": "text"
+  }
+ ]
+}

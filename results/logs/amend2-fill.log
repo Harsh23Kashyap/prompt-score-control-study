@@ -1,0 +1,14 @@
+fill driver start 2026-12-12T17:24:38+0530 pid 61372
+step2 block B fill exit 0 2026-12-12T17:28:54+0530
+step4 block B compare exit 0 2026-12-12T17:28:55+0530
+after-fill waiter start 2026-12-12T17:33:06+0530 pid 66479
+one-pass driver 61372 and waiter 66479 stopped at 2026-12-12T17:42:35+0530 (replaced by run_amend2_fill_loop.sh; pass PID 64415 left running)
+fill loop start 2026-12-12T17:42:35+0530 pid 73118 receipts 473
+fill loop: no pass running 2026-12-12T19:33:42+0530 receipts 837
+fill loop pass 1 exit 0 receipts 837 -> 840 2026-12-12T19:34:39+0530
+light analyze exit 0 2026-12-12T19:35:07+0530
+light validate exit 0 2026-12-12T19:35:37+0530
+light compare exit 0 2026-12-12T19:35:42+0530
+{"matched": true, "fill_validation_passed": true, "calls_compared": 836, "calls_differing": 0, "calls_in_one_run_only": 4}
+dispositions exit 0 2026-12-12T19:35:42+0530
+fill loop end 2026-12-12T19:35:42+0530

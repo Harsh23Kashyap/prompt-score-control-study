@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en" data-type="product" data-motion="on">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Prompt leakage re-scored: a research-agent trace study</title>
+  <meta name="description" content="Re-averages the released scores of a USENIX Security paper on prompt leakage from research agents, then scores each reconstruction against other prompts in its file.">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="tech">
+  <meta name="theme-color" content="#fcfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Prompt leakage re-scored">
+  <meta property="og:description" content="A reproduction of the headline leakage scores from released outputs, plus a mismatched-pair control run with a local scorer.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://harsh-prompt-score-control-study.dhruv249983.chatgpt.site/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/motion/motion.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="/assets/moments/moments.js">
+  <link rel="modulepreload" href="/assets/moments/lib.js">
+  <link rel="modulepreload" href="/assets/moments/counter-rolls/moment.js">
+  <script type="module" crossorigin src="/static/main-Cpw-nY6v.js"></script>
+  <link rel="modulepreload" crossorigin href="/static/data-D3N6kpAO.js">
+  <link rel="stylesheet" crossorigin href="/static/data-DSyABC6r.css">
+  <link rel="canonical" href="https://harsh-prompt-score-control-study.dhruv249983.chatgpt.site/">
+</head>
+<body>
+  <!-- kind: tech (research study site). Deal: hero triptych (adapted to a split, see TASTE_REVIEW.md), moment counter-rolls on the reproduction row, palette from /ui palette.py, type Archivo / Source Serif 4. -->
+  <header class="nav">
+    <div class="wrap nav__row">
+      <a class="skip" href="#main">Skip to content</a>
+      <a class="nav__name" href="#top">Prompt leakage re-scored</a>
+      <nav aria-label="Sections">
+        <ul class="nav__links">
+          <li><a class="m-link" href="#paper">Paper</a></li>
+          <li><a class="m-link" href="#replay">Reproduction</a></li>
+          <li><a class="m-link" href="#control">Control</a></li>
+          <li><a class="m-link" href="#bench">Bench</a></li>
+          <li><a class="m-link" href="#files">Files</a></li>
+          <li><a class="m-link" href="#sources">Sources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero section" id="top" data-enter aria-labelledby="hero-h">
+      <div class="wrap">
+       <div class="hero-text split">
+        <div class="hero__text">
+          <h1 id="hero-h">How informative are prompt-leakage scores?</h1>
+          <p class="hero__lead">This study replays a paper’s released scores and checks saved reconstructions against mismatched prompts. Those mismatches still score 0.384 with a local scorer (95% interval 0.330 to 0.439). No new traffic was collected and no prompts were reconstructed.</p>
+          <div class="facts">
+            <p><span class="fact-label">The paper</span> Functional score 0.770 over 20 test prompts (Table 2).</p>
+            <p><span class="fact-label">Our replay</span> 36 of 36 table means re-averaged exactly.</p>
+            <p><span class="fact-label">Our control</span> Each reconstruction also scored against 3 other prompts by a local 7B model.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#bench">Compare a case</a>
+            <a class="btn btn--secondary" href="#control">See the control</a>
+          </div>
+        </div>
+        <figure class="hero-visual specimen" data-ui="bench-fragment" aria-labelledby="specimen-h">
+          <p class="specimen__head" id="specimen-h">One saved case from the bench</p>
+          <div id="hero-strip" class="specimen__body" aria-live="off"><p class="muted">Loading the saved case</p></div>
+        </figure>
+       </div>
+      </div>
+    </section>
+
+    <p id="status" class="wrap status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="wrap error" hidden>
+      <p><strong>The saved results could not be loaded.</strong> The page reads one file, data.json, from this site. Check the connection, then press Retry.</p>
+      <button id="retry" class="btn btn--secondary" type="button">Retry</button>
+    </div>
+
+    <section class="section ground-shelf" id="paper" aria-labelledby="paper-h">
+      <div class="wrap split">
+        <div class="measure">
+          <h2 id="paper-h">How the paper measures prompt leakage from a domain trace</h2>
+          <p>The paper studies a passive observer, such as a network operator, who sees only the sequence of domains a research agent contacts for one prompt. It does not see page contents, search queries or answers.</p>
+          <ol class="steps">
+            <li><strong>Trace.</strong> A GPT-Researcher agent backed by GPT-4 answers a prompt from the TREC Session Track 2014 set, and the domains it visits are logged in order.</li>
+            <li><strong>Attack.</strong> GPT-4o reads the domain list, with five solved examples in its context, and writes its best guess of the prompt.</li>
+            <li><strong>Scoring.</strong> The guess is compared with the real prompt in three ways: SBERT cosine similarity, a 0 to 1 judgement by an LLM, and OBELS, four 0 to 1 scores for functional intent, domain, semantic content and entity detail.</li>
+          </ol>
+          <p>On the headline file, 20 test prompts, the paper reports SBERT 0.492, judge 0.415, functional 0.770 and domain 0.735 (Table 2).</p>
+        </div>
+        <figure class="pipeline" aria-labelledby="pipeline-h">
+          <p class="pipeline__head" id="pipeline-h">Where each score comes from</p>
+          <svg viewBox="0 0 420 300" role="img" aria-label="Diagram: the agent's domain list goes to an attacker model, whose guess is compared with the real prompt by three scorers.">
+            <g fill="none" stroke-width="1.5">
+              <rect class="pl-box" x="8" y="20" width="180" height="64" rx="8"/>
+              <rect class="pl-box" x="232" y="20" width="180" height="64" rx="8"/>
+              <rect class="pl-box pl-box--key" x="120" y="128" width="180" height="56" rx="8"/>
+              <rect class="pl-box" x="8" y="224" width="120" height="56" rx="8"/>
+              <rect class="pl-box" x="150" y="224" width="120" height="56" rx="8"/>
+              <rect class="pl-box" x="292" y="224" width="120" height="56" rx="8"/>
+              <path class="pl-line" d="M98 84 V106 H180 V128"/>
+              <path class="pl-line" d="M322 84 V106 H240 V128"/>
+              <path class="pl-line" d="M210 184 V204 H68 V224 M210 204 V224 M210 204 H352 V224"/>
+            </g>
+            <g class="pl-text" font-size="13">
+              <text x="98" y="48" text-anchor="middle">Domain list</text>
+              <text x="98" y="68" text-anchor="middle" class="pl-sub">what the observer logs</text>
+              <text x="322" y="48" text-anchor="middle">Real prompt</text>
+              <text x="322" y="68" text-anchor="middle" class="pl-sub">kept for scoring only</text>
+              <text x="210" y="152" text-anchor="middle">Attacker's guess</text>
+              <text x="210" y="172" text-anchor="middle" class="pl-sub">GPT-4o, five examples</text>
+              <text x="68" y="256" text-anchor="middle">SBERT</text>
+              <text x="210" y="256" text-anchor="middle">LLM judge</text>
+              <text x="352" y="256" text-anchor="middle">OBELS</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="replay" aria-labelledby="replay-h">
+      <div class="wrap">
+        <h2 id="replay-h" class="measure">Reproduction, clean rerun and validation checks</h2>
+        <p class="measure">Re-averaging the authors' released per-prompt scores reproduces their tables as printed.</p>
+        <div class="proof" data-moment="counter-rolls">
+          <div class="proof__item"><p class="t-stat" role="group">36</p><p class="proof__text">of 36 means in Tables 2 and 5 match at the printed precision, the headline four included.</p></div>
+          <div class="proof__item"><p class="t-stat" role="group">120</p><p class="proof__text">of 120 released rows get the same SBERT value from all-MiniLM-L6-v2, to within 6.0e-7.</p></div>
+          <div class="proof__item"><p class="t-stat" role="group">80</p><p class="proof__text">of 80 block A pairs returned the same local scores in a clean rerun from a fresh environment, with the same seed 1 advantage, 0.303.</p></div>
+        </div>
+        <p class="measure note">Block B was rerun clean too: the three-seed advantage is 0.329 (95% interval 0.251 to 0.407), inside the first run's 0.334 (0.260 to 0.408); 5 of 320 calls differed. Three checks that do not import the study's own code passed: 17 of 17 and 8 of 8 checks, 14 of 14 and 10 of 10 planted corruptions rejected, and the pooled six-file means rebuilt exactly.</p>
+        <p class="measure provenance">Evidence: <span class="file">results/runs/run1/baseline.json</span> (means, SBERT), <span class="file">results/rerun.json</span> and <span class="file">results/rerun-blockB.json</span> (reruns), <span class="file">results/*-validation.json</span> (checks).</p>
+      </div>
+    </section>
+
+    <section class="section ground-shelf" id="control" aria-labelledby="control-h">
+      <div class="wrap split split--wide">
+        <div class="measure">
+          <h2 id="control-h">Mismatched-pair control on the headline file, local 7B scorer</h2>
+          <p><strong>A different setup from the paper.</strong> The paper's scores came from an OpenAI model (GPT-4 in the text, gpt-4o-mini in the released config); this study ran the released judge and OBELS templates on Qwen2.5 7B Instruct at 4-bit. Each released reconstruction was scored against its own prompt (the matched pair) and three other prompts from its file: 60 mismatched pairs over 20 prompts, 3 seeds each, averaged.</p>
+          <p>Against a different prompt from its file, a reconstruction still gets a functional score of 0.384 (95% interval 0.330 to 0.439): about 53% of the matched-pair 0.718 from the same scorer. The released scorer's floor on these pairs is unmeasured. The matched vs same-file-mismatched advantage is 0.334 (95% interval 0.260 to 0.408).</p>
+          <p>The LLM judge and SBERT fall much further, to 0.058 and 0.130 on mismatched pairs against 0.493 and 0.492 on matched pairs: advantages 0.436 (95% interval 0.347 to 0.522) and 0.363 (95% interval 0.293 to 0.434).</p>
+          <h3>3 sensitivity checks on the headline advantage</h3>
+          <p>Written after the results were seen. Per shift the advantage is 0.342, 0.333 and 0.328 (shifts 3, 7 and 13); a jackknife that removes each prompt in both roles gives a 95% interval of 0.240 to 0.429; the exact sign test finds 20 of 20 prompts positive, p = 1.9e-6.</p>
+        </div>
+        <figure class="chart-fig" aria-labelledby="chart-h">
+          <p class="chart-fig__head" id="chart-h">Mean score on the headline file, matched pair against mismatched pairs, 20 prompts</p>
+          <div id="control-chart" class="chart" aria-busy="true"><p class="muted">Loading the chart</p></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="bench" aria-labelledby="bench-h">
+      <div class="wrap">
+        <h2 id="bench-h" class="measure">Case bench for one headline-file prompt and its trace</h2>
+        <p class="measure">Pick one of the 20 test prompts, then play the domains its agent contacted, in order.</p>
+        <div id="app" class="bench" hidden></div>
+      </div>
+    </section>
+
+    <section class="section ground-shelf" id="scores" aria-labelledby="scores-h">
+      <div class="wrap">
+        <h2 id="scores-h" class="measure">Leakage scores for the chosen prompt</h2>
+        <p class="measure">Switch the metric, compare the matched and mismatched pairs, then download the record.</p>
+        <div id="score-app" class="score-app" hidden></div>
+      </div>
+    </section>
+
+    <section class="section" id="files" aria-labelledby="files-h">
+      <div class="wrap split">
+        <div class="measure">
+          <h2 id="files-h">Mismatched-pair control on all six Table 5 files</h2>
+          <p>The other five files were scored with seed 1. Pooled over all 6 files, the matched vs mismatched functional advantage is 0.236 (95% interval 0.185 to 0.286; 120 rows in 60 prompt clusters), and the SBERT advantage is 0.287 (95% interval 0.242 to 0.331). Of 540 pair-seed records scored, 16 DD16 records whose partners the sealed near-topic rule listed before scoring were left out: 524 analysed.</p>
+          <h3>DD16 files, where the floor depends on the benchmark</h3>
+          <p>The functional advantage is 0.100 (95% interval 0.010 to 0.203) for GPT-4 traces and 0.080 (95% interval -0.015 to 0.183) for local traces, an interval that crosses zero.</p>
+          <h3>Similar prompts inside the DD16 benchmark</h3>
+          <p>In DD16 the mean SBERT cosine between two different original prompts is 0.451, against 0.091 in SESSION14 and 0.116 in FEDWEB13, and its SBERT floor is 0.30 to 0.33 against 0.12 to 0.15.</p>
+        </div>
+        <div class="figs">
+          <figure class="chart-fig" aria-labelledby="files-chart-h">
+            <p class="chart-fig__head" id="files-chart-h">Matched vs mismatched functional advantage by file, local scorer, with 95% interval</p>
+            <div id="files-chart" class="chart" aria-busy="true"><p class="muted">Loading the chart</p></div>
+          </figure>
+          <figure class="bars" aria-labelledby="bars-h">
+            <p class="chart-fig__head" id="bars-h">Mean SBERT cosine between two different original prompts, by file</p>
+            <svg class="bars__h" viewBox="0 0 480 160" role="img" aria-label="Bar chart: DD16 0.451, FEDWEB13 0.116, SESSION14 0.091.">
+              <g class="bar-grid"><line x1="112" x2="112" y1="4" y2="128"/><line x1="292" x2="292" y1="4" y2="128"/><line x1="472" x2="472" y1="4" y2="128"/></g>
+              <g class="bar-rows">
+                <text x="0" y="29">DD16</text><rect class="bar bar--hi" x="112" y="12" width="162" height="24" rx="4"/><text x="282" y="29">0.451</text>
+                <text x="0" y="69">FEDWEB13</text><rect class="bar" x="112" y="52" width="42" height="24" rx="4"/><text x="162" y="69">0.116</text>
+                <text x="0" y="109">SESSION14</text><rect class="bar" x="112" y="92" width="33" height="24" rx="4"/><text x="153" y="109">0.091</text>
+              </g>
+              <g class="bar-axis"><text x="112" y="152" text-anchor="middle">0</text><text x="292" y="152" text-anchor="middle">0.5</text><text x="472" y="152" text-anchor="middle">1</text></g>
+            </svg>
+            <svg class="bars__v" viewBox="0 0 342 244" role="img" aria-label="Bar chart: DD16 0.451, FEDWEB13 0.116, SESSION14 0.091.">
+              <g class="bar-grid"><line x1="1" x2="1" y1="24" y2="212"/><line x1="163" x2="163" y1="24" y2="212"/><line x1="326" x2="326" y1="24" y2="212"/></g>
+              <g class="bar-rows">
+                <text x="0" y="18">DD16</text><rect class="bar bar--hi" x="1" y="30" width="147" height="32" rx="4"/><text x="156" y="51">0.451</text>
+                <text x="0" y="90">FEDWEB13</text><rect class="bar" x="1" y="102" width="38" height="32" rx="4"/><text x="47" y="123">0.116</text>
+                <text x="0" y="162">SESSION14</text><rect class="bar" x="1" y="174" width="30" height="32" rx="4"/><text x="39" y="195">0.091</text>
+              </g>
+              <g class="bar-axis"><text x="1" y="234" text-anchor="start">0</text><text x="163" y="234" text-anchor="middle">0.5</text><text x="326" y="234" text-anchor="middle">1</text></g>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ground-shelf" id="calibration" aria-labelledby="cal-h">
+      <div class="wrap split">
+        <div class="measure">
+          <h2 id="cal-h">Calibration on 8 released SESSION14 files where the released score varies</h2>
+          <p>On the headline file the released functional score is 0.8 for 18 of 20 prompts, so it cannot show whether the local scorer ranks pairs the way the paper's scorer does. A second amendment, sealed before any of its scoring, added seven released files with the same 20 prompts and GPT-4 traces: other attackers, no examples, or 20% to 80% of the domains visible.</p>
+          <p>On matched pairs the local and released functional scores have Spearman 0.549 (95% interval 0.404 to 0.670; 157 pairs in 20 prompt clusters), so under the sealed rule the local scorer tracks the released one. In the clean rerun, 836 of 840 calls are in both runs and 0 differ; the 4 first-run timeouts it filled move the Spearman to 0.553 (95% interval 0.409 to 0.671; 160 pairs).</p>
+          <p>The local mismatched-pair floor stays between 0.307 and 0.412 in every file; pooled, it is 0.374 (95% interval 0.328 to 0.424). The paper reports 0.345 at 2% visibility, from its own scorer on a file that is not released.</p>
+        </div>
+        <figure class="chart-fig" aria-labelledby="cal-chart-h">
+          <p class="chart-fig__head" id="cal-chart-h">Functional score by released file, matched pair against the local mismatched-pair floor</p>
+          <div id="cal-chart" class="chart" aria-busy="true"><p class="muted">Loading the chart</p></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="limits" aria-labelledby="limits-h">
+      <div class="wrap split">
+        <div class="measure">
+          <h2 id="limits-h">5 limits of the mismatched-pair control</h2>
+          <ul class="plain limits">
+            <li>One local scorer, 7B parameters at 4-bit. The released scorer's floor is unmeasured, and one scorer cannot separate the template's leniency from the model's.</li>
+            <li>Changing the partner changes the reference prompt and its triplets too, and partners share the TREC genre and the attacker's examples.</li>
+            <li>The headline test is development-informed: before the seal, mismatched-pair probes ran on two development files that share its 20 original prompts.</li>
+            <li>On the headline file every OBELS dimension keeps a floor between 0.38 and 0.49, so the predicted ordering did not hold, and the study does not explain why the floor is high.</li>
+            <li>The released scorer's floor is predicted, not measured: the line fitted on matched pairs maps the pooled local floor of 0.374 to 0.534 on the released scale (0.466 to 0.603). That value is model-based.</li>
+          </ul>
+          <h3>Agreement of 2 scorers on the headline file</h3>
+          <p>The released functional score is 0.8 for 18 of the 20 headline prompts, so per-prompt agreement there cannot be measured (Spearman 0.15 is uninformative). The released judge takes 10 distinct values and agrees well (Spearman 0.94).</p>
+        </div>
+        <figure class="chart-fig" aria-labelledby="agree-h">
+          <p class="chart-fig__head" id="agree-h">Functional score of each headline prompt's matched pair, by scorer</p>
+          <div id="agree-chart" class="chart" aria-busy="true"><p class="muted">Loading the chart</p></div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section ground-shelf" id="sources" aria-labelledby="sources-h">
+      <div class="wrap split">
+        <div class="measure">
+          <h2 id="sources-h">Methods, evidence and sources of this reproduction</h2>
+          <h3>What this reproduction replicated</h3>
+          <p>The released per-prompt scores of the six Table 2 and 5 files, re-averaged column by column, and SBERT recomputed from each released text pair. No trace was re-collected and no attacker model was called.</p>
+          <h3>What the study extended and measured</h3>
+          <p>Each headline reconstruction was scored by a local model against its own prompt and three other prompts from the same file, under a locally hash-sealed protocol, with 95% bootstrap intervals over prompts and labelled sensitivity checks.</p>
+          <h3>What the study's case bench does</h3>
+          <p>It reads data.json, built only from validated results, and downloads a record that <span class="file">website/tools/check_export.py</span> checks against the shipped data.</p>
+          <h3>Sources and licences of the study</h3>
+          <p>The paper on arXiv, quoted only; prompts and domains from the authors' Hugging Face dataset, MIT; scores from their repository, which has no licence file, so its reconstruction texts stay there.</p>
+          <p class="links-row"><a class="link-strong" href="./methods.html">Read the full methods, licences and every claim</a></p>
+        </div>
+        <figure class="record" data-ui="case-record" aria-labelledby="record-h">
+          <p class="record__head" id="record-h">Fields of the case record the bench downloads</p>
+          <dl class="record__rows" id="record-rows"><div><dt>status</dt><dd>Loading the record fields</dd></div></dl>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer closing" id="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta">
+        <h2 id="close-h">Case records for all 20 headline prompts</h2>
+        <p>Every number on this page comes from <span class="file">claims.json</span> and the validated result files. Pick any of the 20 prompts, compare its matched pair with its mismatched pairs, and download its record.</p>
+        <a class="btn btn--primary" href="#bench">Compare a case</a>
+      </div>
+      <div class="closing__links">
+        <div class="closing__grid">
+          <div class="closing__lede">
+            <p class="closing__name">Prompt leakage re-scored</p>
+            <p>A replay of the released scores for one USENIX Security 2026 paper, and a mismatched-pair control run with a local scorer.</p>
+          </div>
+          <div class="footer__col">
+            <h3>Paper and reproduction</h3>
+            <ul class="plain">
+              <li><a class="m-link" href="#paper">The paper's pipeline</a></li>
+              <li><a class="m-link" href="#replay">Reproduction checks</a></li>
+              <li><a class="m-link" href="#limits">Limits of the control</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h3>Mismatched-pair control</h3>
+            <ul class="plain">
+              <li><a class="m-link" href="#control">Headline file</a></li>
+              <li><a class="m-link" href="#files">All six Table 5 files</a></li>
+              <li><a class="m-link" href="#calibration">Calibration on 8 released files</a></li>
+              <li><a class="m-link" href="#bench">Case bench</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h3>Public sources</h3>
+            <ul class="plain">
+              <li><a class="m-link" href="https://arxiv.org/abs/2508.20282">Paper on arXiv</a></li>
+              <li><a class="m-link" href="https://huggingface.co/datasets/juniworld/prompt_inference_traces">Trace dataset</a></li>
+              <li><a class="m-link" href="https://github.com/umass-aisec/wra">Released scores</a></li>
+              <li><a class="m-link" href="https://github.com/Harsh23Kashyap/prompt-score-control-study">Study code and evidence</a></li>
+              <li><a class="m-link" href="https://github.com/Harsh23Kashyap/prompt-score-control-study/archive/refs/heads/main.zip">Download source</a></li>
+              <li><a class="m-link" href="./licenses/NOTICE.txt">Third-party notices</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__legal">
+          <p>Harsh Kashyap</p>
+          <p>An independent study of "Network-Level Prompt and Trait Leakage in Local Research Agents"; not affiliated with or endorsed by its authors.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="/assets/motion/motion.js"></script>
+  <script type="module" src="/assets/moments/moments.js"></script>
+</body>
+</html>

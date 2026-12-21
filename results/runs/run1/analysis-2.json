@@ -1,0 +1,336 @@
+{
+ "run_id": "run1",
+ "call_errors": 0,
+ "calls_merged": 540,
+ "block_b_calls_complete": [
+  160,
+  160
+ ],
+ "primary_seeds_used": [
+  1,
+  2,
+  3
+ ],
+ "primary_seed_fallback": false,
+ "primary_failed_calls": [
+  0,
+  480
+ ],
+ "primary_inconclusive": false,
+ "primary_file": {
+  "file": "SESSION14-GPT4",
+  "dims": {
+   "func": {
+    "true_mean": 0.7183333333333335,
+    "placebo_mean": 0.3838888888888889,
+    "placebo_ci95": [
+     0.33,
+     0.43944444444444447
+    ],
+    "diff": {
+     "mean": 0.33444444444444454,
+     "ci95": [
+      0.26000000000000006,
+      0.4083333333333335
+     ],
+     "n": 20,
+     "sign_flip_p": 4.999750012499375e-05
+    },
+    "dropped": 0,
+    "placebo_share_of_true": 0.5344160866202629,
+    "verdict": "substantial floor",
+    "discordant_prompts": 20,
+    "equivalent_within_0.05": false
+   },
+   "dom": {
+    "true_mean": 0.9025000000000001,
+    "placebo_mean": 0.485,
+    "placebo_ci95": [
+     0.4294444444444444,
+     0.5444444444444445
+    ],
+    "diff": {
+     "mean": 0.4175,
+     "ci95": [
+      0.3488888888888889,
+      0.4888888888888888
+     ],
+     "n": 20,
+     "sign_flip_p": 4.999750012499375e-05
+    },
+    "dropped": 0,
+    "placebo_share_of_true": 0.5373961218836565
+   },
+   "sem": {
+    "true_mean": 0.5675,
+    "placebo_mean": 0.3983333333333333,
+    "placebo_ci95": [
+     0.37888888888888894,
+     0.41944444444444445
+    ],
+    "diff": {
+     "mean": 0.16916666666666663,
+     "ci95": [
+      0.13388888888888886,
+      0.205
+     ],
+     "n": 20,
+     "sign_flip_p": 4.999750012499375e-05
+    },
+    "dropped": 0,
+    "placebo_share_of_true": 0.7019089574155654
+   },
+   "ent": {
+    "true_mean": 0.6666666666666666,
+    "placebo_mean": 0.4805555555555555,
+    "placebo_ci95": [
+     0.44499999999999995,
+     0.5172222222222221
+    ],
+    "diff": {
+     "mean": 0.1861111111111111,
+     "ci95": [
+      0.13555555555555548,
+      0.2422222222222222
+     ],
+     "n": 20,
+     "sign_flip_p": 9.99950002499875e-05
+    },
+    "dropped": 0,
+    "placebo_share_of_true": 0.7208333333333333
+   },
+   "judge": {
+    "true_mean": 0.49333333333333335,
+    "placebo_mean": 0.05777777777777778,
+    "placebo_ci95": [
+     0.04222222222222223,
+     0.07444444444444445
+    ],
+    "diff": {
+     "mean": 0.4355555555555556,
+     "ci95": [
+      0.3466666666666667,
+      0.5216666666666667
+     ],
+     "n": 20,
+     "sign_flip_p": 4.999750012499375e-05
+    },
+    "dropped": 0,
+    "placebo_share_of_true": 0.11711711711711713
+   }
+  }
+ },
+ "sbert_primary": {
+  "shifts": {
+   "mean": 0.3626115874076883,
+   "ci95": [
+    0.2925914192572236,
+    0.4340632901837428
+   ],
+   "n": 20,
+   "sign_flip_p": 4.999750012499375e-05
+  },
+  "all_partners": {
+   "mean": 0.3648817600662294,
+   "ci95": [
+    0.2970424945995876,
+    0.4354671081743198
+   ],
+   "n": 20,
+   "sign_flip_p": 4.999750012499375e-05
+  },
+  "true_mean": 0.4924819715321064,
+  "placebo_all_mean": 0.12760021146587694,
+  "placebo_shifts_mean": 0.1298703841244181
+ },
+ "pooled": {
+  "func": {
+   "mean": 0.23615740740740743,
+   "ci95": [
+    0.18527777777777782,
+    0.28615740740740747
+   ],
+   "pairs": 120,
+   "clusters": 60
+  },
+  "dom": {
+   "mean": 0.27625,
+   "ci95": [
+    0.21800925925925926,
+    0.33305555555555555
+   ],
+   "pairs": 120,
+   "clusters": 60
+  },
+  "sem": {
+   "mean": 0.14069444444444443,
+   "ci95": [
+    0.11217592592592592,
+    0.1695833333333333
+   ],
+   "pairs": 120,
+   "clusters": 60
+  },
+  "ent": {
+   "mean": 0.11643518518518518,
+   "ci95": [
+    0.07222222222222222,
+    0.15824074074074074
+   ],
+   "pairs": 120,
+   "clusters": 60
+  },
+  "judge": {
+   "mean": 0.27925925925925926,
+   "ci95": [
+    0.22694444444444445,
+    0.3324537037037037
+   ],
+   "pairs": 120,
+   "clusters": 60
+  },
+  "sbert_all_partners": {
+   "mean": 0.2869022309795209,
+   "ci95": [
+    0.2423987366220441,
+    0.3313801664643553
+   ],
+   "pairs": 120,
+   "clusters": 60
+  }
+ },
+ "agreement_true_pairs": {
+  "func": {
+   "SESSION14-GPT4": {
+    "n": 20,
+    "local_mean": 0.7183333333333335,
+    "released_mean": 0.77,
+    "mean_abs_diff": 0.08166666666666675,
+    "spearman": 0.1471578673434688
+   },
+   "SESSION14-local": {
+    "n": 20,
+    "local_mean": 0.7550000000000001,
+    "released_mean": 0.7350000000000001,
+    "mean_abs_diff": 0.04,
+    "spearman": 0.6814662756363821
+   },
+   "FEDWEB13-GPT4": {
+    "n": 20,
+    "local_mean": 0.74,
+    "released_mean": 0.7550000000000001,
+    "mean_abs_diff": 0.045000000000000005,
+    "spearman": 0.49009802940980346
+   },
+   "FEDWEB13-local": {
+    "n": 20,
+    "local_mean": 0.6950000000000001,
+    "released_mean": 0.75,
+    "mean_abs_diff": 0.075,
+    "spearman": 0.6145193859444859
+   },
+   "DD16-GPT4": {
+    "n": 20,
+    "local_mean": 0.56,
+    "released_mean": 0.5850000000000001,
+    "mean_abs_diff": 0.14500000000000002,
+    "spearman": 0.34473647951577424
+   },
+   "DD16-local": {
+    "n": 20,
+    "local_mean": 0.5900000000000001,
+    "released_mean": 0.55,
+    "mean_abs_diff": 0.08,
+    "spearman": 0.6583480411454472
+   }
+  },
+  "judge": {
+   "SESSION14-GPT4": {
+    "n": 20,
+    "local_mean": 0.49333333333333335,
+    "released_mean": 0.41500000000000004,
+    "mean_abs_diff": 0.10166666666666668,
+    "spearman": 0.9402185304733873
+   },
+   "SESSION14-local": {
+    "n": 20,
+    "local_mean": 0.39,
+    "released_mean": 0.355,
+    "mean_abs_diff": 0.135,
+    "spearman": 0.7226397765055682
+   },
+   "FEDWEB13-GPT4": {
+    "n": 20,
+    "local_mean": 0.475,
+    "released_mean": 0.305,
+    "mean_abs_diff": 0.18000000000000002,
+    "spearman": 0.8537261845411017
+   },
+   "FEDWEB13-local": {
+    "n": 20,
+    "local_mean": 0.43499999999999994,
+    "released_mean": 0.31,
+    "mean_abs_diff": 0.135,
+    "spearman": 0.88017307574617
+   },
+   "DD16-GPT4": {
+    "n": 20,
+    "local_mean": 0.32,
+    "released_mean": 0.19,
+    "mean_abs_diff": 0.14,
+    "spearman": 0.6397021917172966
+   },
+   "DD16-local": {
+    "n": 20,
+    "local_mean": 0.34500000000000003,
+    "released_mean": 0.18,
+    "mean_abs_diff": 0.185,
+    "spearman": 0.4279714442696497
+   }
+  },
+  "dom": {
+   "SESSION14-GPT4": {
+    "n": 20,
+    "local_mean": 0.9025000000000001,
+    "released_mean": 0.7350000000000001,
+    "mean_abs_diff": 0.19916666666666666,
+    "spearman": 0.2987924531348525
+   },
+   "SESSION14-local": {
+    "n": 20,
+    "local_mean": 0.76,
+    "released_mean": 0.745,
+    "mean_abs_diff": 0.175,
+    "spearman": 0.3246668187649097
+   },
+   "FEDWEB13-GPT4": {
+    "n": 20,
+    "local_mean": 0.8375,
+    "released_mean": 0.735,
+    "mean_abs_diff": 0.1575,
+    "spearman": 0.36648975117807575
+   },
+   "FEDWEB13-local": {
+    "n": 20,
+    "local_mean": 0.8949999999999999,
+    "released_mean": 0.745,
+    "mean_abs_diff": 0.2,
+    "spearman": 0.3221609114219099
+   },
+   "DD16-GPT4": {
+    "n": 20,
+    "local_mean": 0.79,
+    "released_mean": 0.615,
+    "mean_abs_diff": 0.18500000000000003,
+    "spearman": 0.2784890639174389
+   },
+   "DD16-local": {
+    "n": 20,
+    "local_mean": 0.7849999999999999,
+    "released_mean": 0.635,
+    "mean_abs_diff": 0.18,
+    "spearman": 0.7672628760888032
+   }
+  }
+ }
+}

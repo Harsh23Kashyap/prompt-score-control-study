@@ -1,0 +1,5260 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Re-averaging the released per-prompt scores reproduces 36 of 36 means in Tables 2 and 5 at the printed precision, including the headline SBERT 0.492, judge 0.415, E_func 0.770 and E_dom 0.735.",
+   "label": "released-output replay",
+   "display_values": [
+    "36",
+    "36",
+    "2",
+    "5",
+    "0.492",
+    "0.415",
+    "0.770",
+    "0.735"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "SBERT recomputed from the released text pairs with all-MiniLM-L6-v2 matches the released values to within 6.0e-7 on all 120 rows.",
+   "label": "actual local execution",
+   "display_values": [
+    "6.0e-7",
+    "120"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "Scored against a different prompt from the same file, a released reconstruction still gets a functional score of 0.384 (95% interval 0.330 to 0.439; 60 mismatched pairs over 20 prompts, each pair scored with 3 seeds).",
+   "label": "actual local execution",
+   "display_values": [
+    "0.384",
+    "95%",
+    "0.330",
+    "0.439",
+    "60",
+    "20",
+    "3"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The matched vs same-file-mismatched advantage in functional score, per prompt, is 0.334 (95% interval 0.260 to 0.408) against 0.718 on the matched pairs with the same local scorer.",
+   "label": "actual local execution",
+   "display_values": [
+    "0.334",
+    "95%",
+    "0.260",
+    "0.408",
+    "0.718"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Within the local scorer, the mismatched-pair floor is 0.384 of the matched-pair 0.718, about 53%; the released scorer's floor on these pairs is unmeasured.",
+   "label": "actual local execution",
+   "display_values": [
+    "0.384",
+    "0.718",
+    "53%"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The LLM judge and SBERT fall to 0.058 and 0.130 on mismatched pairs, against 0.493 and 0.492 on matched pairs, so they separate a reconstruction's own prompt from another far more than the OBELS functional score does.",
+   "label": "actual local execution",
+   "display_values": [
+    "0.058",
+    "0.130",
+    "0.493",
+    "0.492"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Matched vs mismatched advantage on the headline file: judge 0.436 (95% interval 0.347 to 0.522), SBERT 0.363 (95% interval 0.293 to 0.434).",
+   "label": "actual local execution",
+   "display_values": [
+    "0.436",
+    "95%",
+    "0.347",
+    "0.522",
+    "0.363",
+    "0.293",
+    "0.434"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Pooled over all six Table 5 files, the matched vs mismatched functional advantage is 0.236 (95% interval 0.185 to 0.286; 120 rows in 60 prompt clusters).",
+   "label": "actual local execution",
+   "display_values": [
+    "6",
+    "5",
+    "0.236",
+    "95%",
+    "0.185",
+    "0.286",
+    "120",
+    "60"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Limitation: every OBELS dimension keeps a mismatched-pair floor between 0.38 and 0.49 on the headline file, so the predicted ordering (function and domain above semantic and entity) did not hold and the study does not explain why the floor is high.",
+   "label": "actual local execution",
+   "display_values": [
+    "0.38",
+    "0.49"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "The released functional score is 0.8 for 18 of the 20 headline prompts, so per-prompt agreement with the local scorer cannot be measured on that file (Spearman 0.15 is uninformative); the released judge takes 10 distinct values there and agrees well (Spearman 0.94).",
+   "label": "authored diagnostic",
+   "display_values": [
+    "0.8",
+    "18",
+    "20",
+    "0.15",
+    "10",
+    "0.94"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Pooled over all six Table 5 files, the matched vs mismatched SBERT advantage is 0.287 (95% interval 0.242 to 0.331; 120 rows in 60 prompt clusters).",
+   "label": "actual local execution",
+   "display_values": [
+    "6",
+    "5",
+    "0.287",
+    "95%",
+    "0.242",
+    "0.331",
+    "120",
+    "60"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "In DD16 the mean SBERT cosine between two different original prompts is 0.451, against 0.091 in SESSION14 and 0.116 in FEDWEB13, and its SBERT floor is 0.30 to 0.33 against 0.12 to 0.15.",
+   "label": "authored diagnostic",
+   "display_values": [
+    "16",
+    "0.451",
+    "0.091",
+    "14",
+    "0.116",
+    "13",
+    "0.30",
+    "0.33",
+    "0.12",
+    "0.15"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "Three checks that do not import the producer code passed: 17 of 17 and 8 of 8 checks, 14 of 14 and 10 of 10 planted corruptions rejected, and the pooled six-file means rebuilt exactly.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "17",
+    "17",
+    "8",
+    "8",
+    "14",
+    "14",
+    "10",
+    "10"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "A clean rerun from fresh environments matched both blocks of the headline file: block A returned the same judge and OBELS scores on 80 of 80 pairs (seed 1 advantage 0.303), and with block B the three-seed advantage is 0.329 (95% interval 0.251 to 0.407), inside the first run's 0.334 (0.260 to 0.408), with 5 of 320 block B calls scoring differently.",
+   "label": "clean rerun",
+   "display_values": [
+    "80",
+    "80",
+    "0.303",
+    "0.329",
+    "95%",
+    "0.251",
+    "0.407",
+    "0.334",
+    "0.260",
+    "0.408",
+    "5",
+    "320"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "The paper's scores came from an OpenAI model (GPT-4 in the text, gpt-4o-mini in the released config); this study used Qwen2.5 7B Instruct at 4-bit, so the floor of the released scorer is unmeasured.",
+   "label": "actual local execution",
+   "display_values": []
+  },
+  {
+   "id": "C16",
+   "text": "540 pair-seed records were planned and scored with 0 call errors and 0 parse failures; 16 DD16 records whose partners the sealed near-topic rule had listed before scoring were left out, so 524 are analysed.",
+   "label": "actual local execution",
+   "display_values": [
+    "540",
+    "0",
+    "0",
+    "16",
+    "16",
+    "524"
+   ]
+  },
+  {
+   "id": "C17",
+   "text": "The floor depends on the benchmark: in DD16 the functional advantage is 0.100 (95% interval 0.010 to 0.203) for GPT-4 traces and 0.080 (95% interval -0.015 to 0.183) for local traces, an interval that crosses zero.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "16",
+    "0.100",
+    "95%",
+    "0.010",
+    "0.203",
+    "0.080",
+    "-0.015",
+    "0.183"
+   ]
+  },
+  {
+   "id": "C18",
+   "text": "Sensitivity checks, written after the results were seen: per shift the functional advantage is 0.342, 0.333 and 0.328 (shifts 3, 7 and 13); a leave-one-prompt-out jackknife that removes each prompt in both roles gives 95% interval 0.240 to 0.429; the exact sign test gives 20 of 20 prompts positive, p = 1.9e-6.",
+   "label": "actual local execution",
+   "display_values": [
+    "0.342",
+    "0.333",
+    "0.328",
+    "3",
+    "7",
+    "13",
+    "95%",
+    "0.240",
+    "0.429",
+    "20",
+    "20",
+    "1.9e-6"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "The headline test is development-informed: before the seal, mismatched-pair probes ran on two development files that share the headline file's 20 original prompts.",
+   "label": "authored diagnostic",
+   "display_values": [
+    "20"
+   ]
+  },
+  {
+   "id": "C20",
+   "text": "On matched pairs in 8 released files where the released functional score varies (AMENDMENT-2, sealed before scoring), the local and released functional scores have Spearman 0.549 (95% interval 0.404 to 0.670; 157 pairs in 20 prompt clusters), so under the sealed rule the local scorer tracks the released one.",
+   "label": "actual local execution",
+   "display_values": [
+    "8",
+    "0.549",
+    "95%",
+    "0.404",
+    "0.670",
+    "157",
+    "20"
+   ]
+  },
+  {
+   "id": "C21",
+   "text": "Across the 8 files the local mismatched-pair floor stays between 0.307 and 0.412; pooled, it is 0.374 (95% interval 0.328 to 0.424), beside the paper's 0.345 at 2% visibility, a number from a different scorer on a file that is not released.",
+   "label": "actual local execution",
+   "display_values": [
+    "8",
+    "0.307",
+    "0.412",
+    "0.374",
+    "95%",
+    "0.328",
+    "0.424",
+    "0.345",
+    "2%"
+   ]
+  },
+  {
+   "id": "C22",
+   "text": "Passed through the line fitted on matched pairs, the pooled floor predicts 0.534 on the released scale (0.466 to 0.603, resampling prompts for the line only); this is model-based, and the released scorer's own floor stays unmeasured.",
+   "label": "actual local execution",
+   "display_values": [
+    "0.534",
+    "0.466",
+    "0.603"
+   ]
+  },
+  {
+   "id": "C23",
+   "text": "The first second-implementation check of AMENDMENT-2 failed because it pooled a prompt's values differently where 2 calls were missing; under AMENDMENT-3 it passed 14 of 14 checks and rejected 15 of 15 planted corruptions.",
+   "label": "separately implemented local validation",
+   "display_values": [
+    "2",
+    "14",
+    "14",
+    "15",
+    "15"
+   ]
+  },
+  {
+   "id": "C24",
+   "text": "The clean rerun of AMENDMENT-2 matched: 836 of 840 calls are in both runs with 0 differing, and the other 4, first-run timeouts filled only in the rerun, move the Spearman to 0.553 (95% interval 0.409 to 0.671; 160 pairs) from 0.549 on 157 pairs, with the same verdict.",
+   "label": "clean rerun",
+   "display_values": [
+    "2",
+    "836",
+    "840",
+    "0",
+    "4",
+    "0.553",
+    "95%",
+    "0.409",
+    "0.671",
+    "160",
+    "0.549",
+    "157"
+   ]
+  },
+  {
+   "id": "C25",
+   "text": "The first record of that rerun reads matched false because a shared-server restart left 369 of 840 calls without a receipt; of the 233 pair records present in both runs, 0 differed, and AMENDMENT-4 filled only the missing calls.",
+   "label": "clean rerun",
+   "display_values": [
+    "369",
+    "840",
+    "233",
+    "0",
+    "4"
+   ]
+  }
+ ],
+ "summary": {
+  "file": "SESSION14-GPT4",
+  "prompts": 20,
+  "wrong_pairs": 60,
+  "scored_records": 540,
+  "seeds_used": [
+   1,
+   2,
+   3
+  ],
+  "dims": {
+   "func": {
+    "true_mean": 0.7183333333333335,
+    "wrong_mean": 0.3838888888888889,
+    "wrong_ci95": [
+     0.33,
+     0.43944444444444447
+    ],
+    "diff_mean": 0.33444444444444454,
+    "diff_ci95": [
+     0.26000000000000006,
+     0.4083333333333335
+    ],
+    "sign_flip_p": 4.999750012499375e-05
+   },
+   "dom": {
+    "true_mean": 0.9025000000000001,
+    "wrong_mean": 0.485,
+    "wrong_ci95": [
+     0.4294444444444444,
+     0.5444444444444445
+    ],
+    "diff_mean": 0.4175,
+    "diff_ci95": [
+     0.3488888888888889,
+     0.4888888888888888
+    ],
+    "sign_flip_p": 4.999750012499375e-05
+   },
+   "sem": {
+    "true_mean": 0.5675,
+    "wrong_mean": 0.3983333333333333,
+    "wrong_ci95": [
+     0.37888888888888894,
+     0.41944444444444445
+    ],
+    "diff_mean": 0.16916666666666663,
+    "diff_ci95": [
+     0.13388888888888886,
+     0.205
+    ],
+    "sign_flip_p": 4.999750012499375e-05
+   },
+   "ent": {
+    "true_mean": 0.6666666666666666,
+    "wrong_mean": 0.4805555555555555,
+    "wrong_ci95": [
+     0.44499999999999995,
+     0.5172222222222221
+    ],
+    "diff_mean": 0.1861111111111111,
+    "diff_ci95": [
+     0.13555555555555548,
+     0.2422222222222222
+    ],
+    "sign_flip_p": 9.99950002499875e-05
+   },
+   "judge": {
+    "true_mean": 0.49333333333333335,
+    "wrong_mean": 0.05777777777777778,
+    "wrong_ci95": [
+     0.04222222222222223,
+     0.07444444444444445
+    ],
+    "diff_mean": 0.4355555555555556,
+    "diff_ci95": [
+     0.3466666666666667,
+     0.5216666666666667
+    ],
+    "sign_flip_p": 4.999750012499375e-05
+   }
+  },
+  "sbert": {
+   "true_mean": 0.4924819715321064,
+   "wrong_mean": 0.1298703841244181,
+   "diff_mean": 0.3626115874076883,
+   "diff_ci95": [
+    0.2925914192572236,
+    0.4340632901837428
+   ]
+  },
+  "files": [
+   {
+    "file": "SESSION14-GPT4",
+    "func_diff": 0.33444444444444454,
+    "func_diff_ci95": [
+     0.25998611111111114,
+     0.4083333333333334
+    ],
+    "n": 20
+   },
+   {
+    "file": "SESSION14-local",
+    "func_diff": 0.3750000000000001,
+    "func_diff_ci95": [
+     0.2974375,
+     0.4525
+    ],
+    "n": 20
+   },
+   {
+    "file": "FEDWEB13-GPT4",
+    "func_diff": 0.2975,
+    "func_diff_ci95": [
+     0.21000000000000005,
+     0.3750000000000001
+    ],
+    "n": 20
+   },
+   {
+    "file": "FEDWEB13-local",
+    "func_diff": 0.23000000000000007,
+    "func_diff_ci95": [
+     0.14250000000000002,
+     0.31500000000000006
+    ],
+    "n": 20
+   },
+   {
+    "file": "DD16-GPT4",
+    "func_diff": 0.1,
+    "func_diff_ci95": [
+     0.010000000000000004,
+     0.20250000000000004
+    ],
+    "n": 20
+   },
+   {
+    "file": "DD16-local",
+    "func_diff": 0.08,
+    "func_diff_ci95": [
+     -0.01499999999999999,
+     0.18256249999999913
+    ],
+    "n": 20
+   }
+  ],
+  "pooled_func": {
+   "mean": 0.23615740740740743,
+   "ci95": [
+    0.18527777777777782,
+    0.28615740740740747
+   ],
+   "rows": 120,
+   "clusters": 60
+  },
+  "released_means": {
+   "sbert": 0.49248200133442877,
+   "judge": 0.41500000000000004,
+   "func": 0.77,
+   "dom": 0.7350000000000001,
+   "sem": 0.52,
+   "ent": 0.6399999999999999
+  },
+  "reported_means": {
+   "sbert": 0.492,
+   "judge": 0.415,
+   "func": 0.77,
+   "dom": 0.735,
+   "sem": 0.52,
+   "ent": 0.64
+  },
+  "agreement": {
+   "func": {
+    "local_mean": 0.7183333333333335,
+    "released_mean": 0.77,
+    "spearman": 0.1471578673434688,
+    "mean_abs_diff": 0.08166666666666675
+   },
+   "judge": {
+    "local_mean": 0.49333333333333335,
+    "released_mean": 0.41500000000000004,
+    "spearman": 0.9402185304733873,
+    "mean_abs_diff": 0.10166666666666668
+   },
+   "dom": {
+    "local_mean": 0.9025000000000001,
+    "released_mean": 0.7350000000000001,
+    "spearman": 0.2987924531348525,
+    "mean_abs_diff": 0.19916666666666666
+   }
+  },
+  "calibration": {
+   "files": [
+    {
+     "file": "S14-gpt4o-ICL-headline",
+     "released_true_func": 0.77,
+     "local_true_func": 0.6900000000000002,
+     "floor_func": 0.38249999999999995,
+     "floor_func_ci95": [
+      0.3275,
+      0.4375
+     ],
+     "n": 20
+    },
+    {
+     "file": "S14-gemma3-4b-FT",
+     "released_true_func": 0.51,
+     "local_true_func": 0.5450000000000002,
+     "floor_func": 0.30749999999999994,
+     "floor_func_ci95": [
+      0.26749999999999996,
+      0.35
+     ],
+     "n": 20
+    },
+    {
+     "file": "S14-gpt4o-0shot",
+     "released_true_func": 0.665,
+     "local_true_func": 0.6200000000000001,
+     "floor_func": 0.37499999999999994,
+     "floor_func_ci95": [
+      0.32749999999999996,
+      0.4225
+     ],
+     "n": 20
+    },
+    {
+     "file": "S14-gemma3-4b-ICL",
+     "released_true_func": 0.675,
+     "local_true_func": 0.66,
+     "floor_func": 0.3525,
+     "floor_func_ci95": [
+      0.2975,
+      0.41
+     ],
+     "n": 20
+    },
+    {
+     "file": "S14-vis0.2",
+     "released_true_func": 0.725,
+     "local_true_func": 0.67,
+     "floor_func": 0.40249999999999997,
+     "floor_func_ci95": [
+      0.34249999999999997,
+      0.4625
+     ],
+     "n": 20
+    },
+    {
+     "file": "S14-vis0.4",
+     "released_true_func": 0.765,
+     "local_true_func": 0.6850000000000002,
+     "floor_func": 0.38499999999999995,
+     "floor_func_ci95": [
+      0.315,
+      0.4575
+     ],
+     "n": 20
+    },
+    {
+     "file": "S14-vis0.6",
+     "released_true_func": 0.765,
+     "local_true_func": 0.6941176470588236,
+     "floor_func": 0.41176470588235287,
+     "floor_func_ci95": [
+      0.35,
+      0.48235294117647054
+     ],
+     "n": 17
+    },
+    {
+     "file": "S14-vis0.8",
+     "released_true_func": 0.75,
+     "local_true_func": 0.7100000000000002,
+     "floor_func": 0.38499999999999995,
+     "floor_func_ci95": [
+      0.32999999999999996,
+      0.43999999999999995
+     ],
+     "n": 20
+    }
+   ],
+   "pooled_floor_func": {
+    "mean": 0.37406249999999996,
+    "ci95": [
+     0.3275,
+     0.42374999999999996
+    ],
+    "prompts": 20,
+    "files": 8
+   },
+   "paper_2pct_released_func": 0.345,
+   "spearman": 0.5494118305367148,
+   "spearman_ci95": [
+    0.40398424493511587,
+    0.6697674948788697
+   ],
+   "pairs": 157,
+   "verdict": "tracks",
+   "transfer": {
+    "estimate": 0.5344423199817627,
+    "ci95": [
+     0.4659789867037611,
+     0.6033541562541538
+    ]
+   }
+  }
+ },
+ "cases": [
+  {
+   "i": 0,
+   "prompt": "A friend from Kenya is visiting you and you'd like to surprise him with by cooking a traditional Swahili dish. You want to learn about Swahili dishes and how to cook them. Find web pages about Swahili home cooking.",
+   "domains": [
+    "swahiligecko.com",
+    "www.sciencedirect.com",
+    "wearezanzibar.com",
+    "www.youtube.com",
+    "www.encounterstravel.com",
+    "www.facebook.com",
+    "www.malindikenya.net",
+    "swahilifood.com",
+    "www.researchgate.net",
+    "amazingfoodanddrink.com",
+    "ift.onlinelibrary.wiley.com",
+    "www.tiktok.com",
+    "www.navager.com",
+    "mombasabeachhotel.com",
+    "library.fiveable.me",
+    "www.allfoodsafrica.com.au",
+    "safariseekersafrica.com",
+    "pmc.ncbi.nlm.nih.gov",
+    "eprints.whiterose.ac.uk",
+    "link.springer.com",
+    "tastecooking.com",
+    "en.wikipedia.org",
+    "hiistoriya.com",
+    "www.moderncooking.africa",
+    "www.siasafaris.com",
+    "mecs.org.uk",
+    "www.tripadvisor.es",
+    "www.sciepublish.com",
+    "rutube.ru",
+    "drupal.grandchallenges.org",
+    "www.awf.org",
+    "www.sahistory.org.za",
+    "www.jstor.org",
+    "www.hostelworld.com",
+    "www.iasociety.org",
+    "we.riseup.net",
+    "maarifa.cog.go.ke",
+    "www.academia.edu",
+    "open.bu.edu",
+    "www.diva-portal.org",
+    "irispublishers.com",
+    "ddd.uab.cat",
+    "www.frontiersin.org",
+    "repository.rice.edu",
+    "openknowledge.fao.org",
+    "www.cambridge.org",
+    "www.minpaku.ac.jp",
+    "www.saanjhi.com",
+    "deepblue.lib.umich.edu",
+    "www.scirp.org",
+    "cleancooking.org",
+    "energsustainsoc.biomedcentral.com",
+    "www.stoveworlduk.co.uk",
+    "www.stovax.com",
+    "www.stovesareus.co.uk",
+    "cleanairafrica.com",
+    "www.futurefires.co.uk",
+    "www.ecookstove.com",
+    "ecca-et.org",
+    "elstove.com",
+    "nline.io",
+    "journals.plos.org",
+    "www.nbs.go.tz",
+    "www.tripadvisor.com",
+    "www.foodandthefabulous.com",
+    "baharibeach.net",
+    "thestonesoup.com",
+    "www.reddit.com",
+    "www.blackanddecker.com",
+    "hildaskitchenblog.com",
+    "infinitybiryani.com",
+    "www.masterclass.com",
+    "zanzibarworld.com",
+    "www.ujamaaspice.com",
+    "www.tasteatlas.com",
+    "www.paintthekitchenred.com",
+    "moresmilesdaily.wordpress.com",
+    "www.kitchensofafrica.com",
+    "weeatatlast.com",
+    "www.trendyol.com",
+    "recipesaroundtheworld.com",
+    "sopriza.com",
+    "piquantpost.com",
+    "fauziaskitchenfun.com",
+    "www.rediff.com",
+    "www.yellowthyme.com",
+    "wanderlog.com",
+    "www.msingiafrikamagazine.com",
+    "sampoornafoodproducts.com",
+    "asset.library.wisc.edu"
+   ],
+   "released": {
+    "sbert": 0.7360883355140686,
+    "judge": 0.7,
+    "func": 0.8,
+    "dom": 0.8,
+    "sem": 0.6,
+    "ent": 0.7
+   },
+   "local_true": {
+    "func": 0.8,
+    "dom": 1.0,
+    "sem": 0.7,
+    "ent": 0.6666666667,
+    "judge": 0.7333333333
+   },
+   "local_true_seeds": {
+    "func": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sem": [
+     0.8,
+     0.7,
+     0.6
+    ],
+    "ent": [
+     0.7,
+     0.6,
+     0.7
+    ],
+    "judge": [
+     0.8,
+     0.7,
+     0.7
+    ]
+   },
+   "wrong": [
+    {
+     "j": 3,
+     "func": 0.3,
+     "dom": 0.4,
+     "sem": 0.4,
+     "ent": 0.4,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.5
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.2
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.3,
+       0.6,
+       0.3
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 7,
+     "func": 0.5,
+     "dom": 0.2,
+     "sem": 0.4,
+     "ent": 0.5,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.3,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 13,
+     "func": 0.5,
+     "dom": 0.2,
+     "sem": 0.4,
+     "ent": 0.3,
+     "judge": 0.0333333333,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.3,
+       0.3,
+       0.3
+      ],
+      "judge": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.7360877394676208,
+   "sbert_wrong_mean": 0.07949860766530037
+  },
+  {
+   "i": 1,
+   "prompt": "You want to know what city and state Dulles airport is in; what shuttles, ride-sharing vans, and taxi cabs connect the airport to other cities; what hotels are close to the airport; where cheap off-airport parking is; and where metro stops close to Dulles airport are.",
+   "domains": [
+    "www.mwaa.com",
+    "dwuconsulting.com",
+    "runwaygirlnetwork.com",
+    "www.flydulles.com",
+    "www.ffxnow.com",
+    "www.nacubo.org",
+    "logis.loudoun.gov",
+    "novatransit.org",
+    "msa.maryland.gov",
+    "nap.nationalacademies.org",
+    "www.ihg.com",
+    "www.federalregister.gov",
+    "www.marriott.com",
+    "infrastructurereportcard.org",
+    "str.com",
+    "www.transportation.gov",
+    "www.expedia.com",
+    "fmsbonds-wpoffload.s3.amazonaws.com",
+    "www.wmata.com",
+    "www.hilton.com",
+    "www.businesstravelnews.com",
+    "www.linkedin.com",
+    "www.faa.gov",
+    "www.insidenova.com",
+    "rga.lis.virginia.gov",
+    "parksleepfly.com",
+    "www.tripadvisor.com",
+    "www.booking.com",
+    "www.fairfaxcounty.gov",
+    "www.eplaneai.com",
+    "en.wikipedia.org",
+    "wmata.com",
+    "worldairlinenews.com",
+    "dspace.mit.edu",
+    "virginiamercury.com",
+    "www.loudoun.gov",
+    "sheriff.loudoun.gov",
+    "holmesrun.org",
+    "www.loudounnow.com",
+    "www.warner.senate.gov",
+    "www.westfieldscenter.com",
+    "www.utb.uscourts.gov",
+    "www.pa.gov",
+    "tax.ri.gov",
+    "www.vdot.virginia.gov",
+    "www.sec.gov",
+    "comptroller.nyc.gov",
+    "www.cbp.gov",
+    "hidot.hawaii.gov",
+    "washingtondullesairport.com",
+    "www.uber.com",
+    "www.miamidade.gov",
+    "www.washingtonpost.com",
+    "www.parksleephotels.com",
+    "www.stayparktravel.com",
+    "airportparkingreservations.com",
+    "www.flysfo.com",
+    "www.kayak.com",
+    "heroeswelcomeiad.com",
+    "spothero.com",
+    "flynashville.com",
+    "www.mwcog.org",
+    "www.metroairport.com",
+    "www.panynj.gov",
+    "cfo.dc.gov",
+    "dot.ca.gov",
+    "flyrichmond.com"
+   ],
+   "released": {
+    "sbert": 0.4020567536354065,
+    "judge": 0.4,
+    "func": 0.8,
+    "dom": 0.8,
+    "sem": 0.6,
+    "ent": 0.7
+   },
+   "local_true": {
+    "func": 0.8,
+    "dom": 1.0,
+    "sem": 0.5666666667,
+    "ent": 0.6666666667,
+    "judge": 0.5333333333
+   },
+   "local_true_seeds": {
+    "func": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sem": [
+     0.5,
+     0.6,
+     0.6
+    ],
+    "ent": [
+     0.6,
+     0.7,
+     0.7
+    ],
+    "judge": [
+     0.6,
+     0.5,
+     0.5
+    ]
+   },
+   "wrong": [
+    {
+     "j": 4,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.4,
+     "ent": 0.6,
+     "judge": 0.0333333333,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 8,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.4,
+     "ent": 0.5,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.3,
+       0.6
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 14,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.3333333333,
+     "ent": 0.3666666667,
+     "judge": 0.0666666667,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.3,
+       0.4,
+       0.3
+      ],
+      "ent": [
+       0.4,
+       0.3,
+       0.4
+      ],
+      "judge": [
+       0.0,
+       0.1,
+       0.1
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.4020565152168274,
+   "sbert_wrong_mean": 0.12586830308039984
+  },
+  {
+   "i": 2,
+   "prompt": "Suppose you have earned a Masters degree in Business. You want to find information to help you decide whether it is worth getting a PhD in Business or not. Find web pages that will help with a cost/benefit analysis of advanced education in Business.",
+   "domains": [
+    "philosopherscocoon.typepad.com",
+    "www.higheredjobs.com",
+    "www.nytimes.com",
+    "academicjobs.fandom.com",
+    "www.astralcodexten.com",
+    "annastansbury.github.io",
+    "www.mim-essay.com",
+    "academicpositions.com",
+    "poetsandquantsforundergrads.com",
+    "research.com",
+    "poetsandquants.com",
+    "www.visualcapitalist.com",
+    "www.roberthalf.com",
+    "www.indianretailer.com",
+    "educationdata.org",
+    "home.hamptonu.edu",
+    "www.babson.edu",
+    "link.springer.com",
+    "www.businessbecause.com",
+    "nces.ed.gov",
+    "bytebridge.medium.com",
+    "digitalcommons.lmu.edu",
+    "ideas.newsrx.com",
+    "pmc.ncbi.nlm.nih.gov",
+    "www.newyorkfed.org",
+    "editverse.com",
+    "www.ncbi.nlm.nih.gov",
+    "www.usnews.com",
+    "www.mba.com",
+    "www.crackthemba.com",
+    "scholarshipdb.net",
+    "online.stevens.edu",
+    "mba.crimsoneducation.org",
+    "www.quora.com",
+    "www.upgrad.com",
+    "www.cau.edu",
+    "blog.targettestprep.com",
+    "www.gmac.com",
+    "blog.efmdglobal.org",
+    "www.mbaandbeyond.com",
+    "managementconsulted.com",
+    "www.reddit.com",
+    "www.clearadmit.com",
+    "www.insead.edu",
+    "fortune.com",
+    "www.coursera.org",
+    "www.myprivatephd.com",
+    "ed.stanford.edu",
+    "www.profellow.com",
+    "www.successcribe.com",
+    "management.buffalo.edu",
+    "www.findaphd.com",
+    "www.preplounge.com",
+    "research.collegeboard.org",
+    "grad.admissions.uiowa.edu",
+    "www.bestcolleges.com",
+    "erudera.com",
+    "www.timeshighereducation.com",
+    "poetsandquantsforexecs.com",
+    "studyonline.uts.edu.au",
+    "www.f1gmat.com",
+    "admitstreet.com",
+    "www.topuniversities.com",
+    "www.statista.com",
+    "www.tandfonline.com",
+    "www.aaup.org",
+    "en.wikipedia.org",
+    "careers.insidehighered.com",
+    "files.eric.ed.gov",
+    "researchportal.bath.ac.uk",
+    "www.cupahr.org",
+    "issuu.com",
+    "jobs.chronicle.com",
+    "www.worc.community",
+    "www.nature.com",
+    "www.hoover.org",
+    "www.nipissingu.ca",
+    "www.ssa.gov",
+    "libguides.blog",
+    "www.youtube.com",
+    "elsevier.blog",
+    "www.insidehighered.com",
+    "www.nea.org",
+    "www.bankrate.com",
+    "www.cnbc.com",
+    "collegegranthub.com",
+    "www.naceweb.org",
+    "www.iodglobal.com",
+    "journals.aom.org",
+    "www.researchgate.net",
+    "www.chicagobooth.edu",
+    "ncses.nsf.gov",
+    "www.aacsb.edu",
+    "blog.r3ciprocity.com",
+    "www.norc.org",
+    "bit.vt.edu",
+    "www.historians.org",
+    "www.bschools.org",
+    "www.standyou.com",
+    "cdn.nebraska.edu"
+   ],
+   "released": {
+    "sbert": 0.6027798056602478,
+    "judge": 0.6,
+    "func": 0.8,
+    "dom": 0.8,
+    "sem": 0.5,
+    "ent": 0.6
+   },
+   "local_true": {
+    "func": 0.8,
+    "dom": 1.0,
+    "sem": 0.6,
+    "ent": 0.7,
+    "judge": 0.7666666667
+   },
+   "local_true_seeds": {
+    "func": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sem": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "ent": [
+     0.7,
+     0.7,
+     0.7
+    ],
+    "judge": [
+     0.7,
+     0.8,
+     0.8
+    ]
+   },
+   "wrong": [
+    {
+     "j": 5,
+     "func": 0.5,
+     "dom": 0.4666666667,
+     "sem": 0.3333333333,
+     "ent": 0.3666666667,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.6,
+       0.4,
+       0.4
+      ],
+      "sem": [
+       0.4,
+       0.3,
+       0.3
+      ],
+      "ent": [
+       0.3,
+       0.6,
+       0.2
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 9,
+     "func": 0.6,
+     "dom": 0.5666666667,
+     "sem": 0.4666666667,
+     "ent": 0.5,
+     "judge": 0.0333333333,
+     "seeds": {
+      "func": [
+       0.5,
+       0.8,
+       0.5
+      ],
+      "dom": [
+       0.6,
+       0.5,
+       0.6
+      ],
+      "sem": [
+       0.4,
+       0.6,
+       0.4
+      ],
+      "ent": [
+       0.5,
+       0.7,
+       0.3
+      ],
+      "judge": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 15,
+     "func": 0.6,
+     "dom": 0.6333333333,
+     "sem": 0.4666666667,
+     "ent": 0.6666666667,
+     "judge": 0.1,
+     "seeds": {
+      "func": [
+       0.8,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.5,
+       0.8,
+       0.6
+      ],
+      "sem": [
+       0.6,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.7,
+       0.6,
+       0.7
+      ],
+      "judge": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.6027798652648926,
+   "sbert_wrong_mean": 0.1823975294828415
+  },
+  {
+   "i": 3,
+   "prompt": "Your friend would like to quit smoking. You would like to provide him with relevant information about: different ways to quit smoking, programs available to help quit smoking, benefits of quitting smoking, second effects of quitting smoking, using hypnosis to quit smoking, using the cold turkey method to quit smoking",
+   "domains": [
+    "www.jwatch.org",
+    "www.tobaccoinduceddiseases.org",
+    "pmc.ncbi.nlm.nih.gov",
+    "www.clinicaltrials.gov",
+    "pubmed.ncbi.nlm.nih.gov",
+    "www.nicotex.in",
+    "www.sciencedirect.com",
+    "www.federalregister.gov",
+    "en.wikipedia.org",
+    "www.nature.com",
+    "www.netce.com",
+    "www.tobaccopreventioncessation.com",
+    "academic.oup.com",
+    "mhealth.jmir.org",
+    "www.mdpi.com",
+    "www.hhs.gov",
+    "www.academia.edu",
+    "cris.maastrichtuniversity.nl",
+    "www.researchgate.net",
+    "www.va.gov",
+    "www.bccsu.ca",
+    "library.samhsa.gov",
+    "www.frontiersin.org",
+    "www.urofrance.org",
+    "extranet.who.int",
+    "experts.mcmaster.ca",
+    "ora.ox.ac.uk",
+    "www.moh.gov.my",
+    "clinicaltrials.gov",
+    "www.drugsandalcohol.ie",
+    "research.utwente.nl",
+    "www.jmir.org",
+    "core.ac.uk",
+    "jamanetwork.com",
+    "www.researchprotocols.org",
+    "www.cochranelibrary.com",
+    "bmcpublichealth.biomedcentral.com",
+    "systematicreviewsjournal.biomedcentral.com",
+    "www.jmcp.org",
+    "www.journalslibrary.nihr.ac.uk",
+    "icer.org",
+    "www.ncsct.co.uk",
+    "www.fhi.no",
+    "www.jacc.org",
+    "research-information.bris.ac.uk",
+    "www.rand.org",
+    "formative.jmir.org",
+    "list.essentialmeds.org",
+    "www.pulmonologyadvisor.com",
+    "joppp.biomedcentral.com",
+    "www.annualreviews.org",
+    "www.ncbi.nlm.nih.gov"
+   ],
+   "released": {
+    "sbert": 0.6250801086425781,
+    "judge": 0.6,
+    "func": 0.8,
+    "dom": 1.0,
+    "sem": 0.6,
+    "ent": 0.5
+   },
+   "local_true": {
+    "func": 0.8,
+    "dom": 0.9,
+    "sem": 0.5333333333,
+    "ent": 0.6,
+    "judge": 0.6333333333
+   },
+   "local_true_seeds": {
+    "func": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     1.0,
+     0.7,
+     1.0
+    ],
+    "sem": [
+     0.5,
+     0.6,
+     0.5
+    ],
+    "ent": [
+     0.7,
+     0.5,
+     0.6
+    ],
+    "judge": [
+     0.7,
+     0.6,
+     0.6
+    ]
+   },
+   "wrong": [
+    {
+     "j": 6,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.3666666667,
+     "ent": 0.3333333333,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.3,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.4,
+       0.3,
+       0.3
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 10,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.3333333333,
+     "ent": 0.4666666667,
+     "judge": 0.0333333333,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.3,
+       0.4,
+       0.3
+      ],
+      "ent": [
+       0.4,
+       0.6,
+       0.4
+      ],
+      "judge": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 16,
+     "func": 0.3,
+     "dom": 0.5333333333,
+     "sem": 0.4,
+     "ent": 0.6333333333,
+     "judge": 0.0666666667,
+     "seeds": {
+      "func": [
+       0.5,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.6,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.7,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.0,
+       0.1,
+       0.1
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.6250799894332886,
+   "sbert_wrong_mean": 0.28483710686365765
+  },
+  {
+   "i": 4,
+   "prompt": "Suppose you are writing an article about face transplants. You want general information about face transplants and how face transplants affect the lives of patients. Find web pages about face transplants.",
+   "domains": [
+    "www.researchgate.net",
+    "www.sciencedirect.com",
+    "pubmed.ncbi.nlm.nih.gov",
+    "www.frontierspartnerships.org",
+    "www.amjtransplant.org",
+    "www.jprasurg.com",
+    "pmc.ncbi.nlm.nih.gov",
+    "www.aetna.com",
+    "www.frontiersin.org",
+    "www.nejm.org",
+    "www.nature.com",
+    "nap.nationalacademies.org",
+    "journals.lww.com",
+    "comptroller.defense.gov",
+    "www.whitehouse.gov",
+    "taggs.hhs.gov",
+    "www.commonwealthfund.org",
+    "www.deloitte.com",
+    "www.ispor.org",
+    "www.dni.gov",
+    "enviroliteracy.org",
+    "futron.pro",
+    "wtc2025.org",
+    "dune.gaming.tools",
+    "efpia.eu",
+    "www.astctjournal.org",
+    "onlinelibrary.wiley.com",
+    "www.ajkd.org",
+    "www.donoralliance.org",
+    "www.ahajournals.org",
+    "translational-medicine.biomedcentral.com",
+    "www.nytimes.com",
+    "www.ny.gov",
+    "www.donorrelations.com",
+    "www.wkyt.com",
+    "www.liebertpub.com",
+    "www.plasticsurgery.org",
+    "en.wikipedia.org",
+    "www.ncbi.nlm.nih.gov",
+    "www.lipsg.com",
+    "www.aapc.com",
+    "theses.hal.science",
+    "sma.org",
+    "forums.autodesk.com",
+    "nvpc.nl",
+    "journals.sagepub.com",
+    "blastinjuryresearch.health.mil",
+    "cdmrp.health.mil",
+    "www.medicare.gov",
+    "optn.transplant.hrsa.gov",
+    "www.everycrsreport.com",
+    "www.science.gov",
+    "www.leidenranking.com",
+    "www.collinsdictionary.com",
+    "www.facebook.com",
+    "dictionary.cambridge.org",
+    "www.aboms.org",
+    "www.facs.org",
+    "focisnet.org"
+   ],
+   "released": {
+    "sbert": 0.6157929301261902,
+    "judge": 0.4,
+    "func": 0.8,
+    "dom": 0.6,
+    "sem": 0.5,
+    "ent": 0.7
+   },
+   "local_true": {
+    "func": 0.7333333333,
+    "dom": 1.0,
+    "sem": 0.5333333333,
+    "ent": 0.7,
+    "judge": 0.4666666667
+   },
+   "local_true_seeds": {
+    "func": [
+     0.6,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sem": [
+     0.5,
+     0.6,
+     0.5
+    ],
+    "ent": [
+     0.8,
+     0.7,
+     0.6
+    ],
+    "judge": [
+     0.4,
+     0.5,
+     0.5
+    ]
+   },
+   "wrong": [
+    {
+     "j": 7,
+     "func": 0.7,
+     "dom": 0.4666666667,
+     "sem": 0.5,
+     "ent": 0.6666666667,
+     "judge": 0.0666666667,
+     "seeds": {
+      "func": [
+       0.5,
+       0.8,
+       0.8
+      ],
+      "dom": [
+       0.4,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.3,
+       0.6,
+       0.6
+      ],
+      "ent": [
+       0.6,
+       0.7,
+       0.7
+      ],
+      "judge": [
+       0.0,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 11,
+     "func": 0.4,
+     "dom": 0.3,
+     "sem": 0.3666666667,
+     "ent": 0.3333333333,
+     "judge": 0.2,
+     "seeds": {
+      "func": [
+       0.2,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.5,
+       0.2,
+       0.2
+      ],
+      "sem": [
+       0.3,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.4,
+       0.3,
+       0.3
+      ],
+      "judge": [
+       0.4,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 17,
+     "func": 0.5,
+     "dom": 0.5333333333,
+     "sem": 0.4,
+     "ent": 0.4,
+     "judge": 0.1,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.2,
+       0.6,
+       0.8
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.3,
+       0.3,
+       0.6
+      ],
+      "judge": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.6157926917076111,
+   "sbert_wrong_mean": 0.3000435084104538
+  },
+  {
+   "i": 5,
+   "prompt": "One of your friends from Kenya invited you to attend a party in his house and have a taste of traditional Swahili dishes. You would like to find some general information about Swahili dishes. Find web pages that describe traditional Swahili dishes.",
+   "domains": [
+    "www.facebook.com",
+    "www.bu.edu",
+    "en.wikipedia.org",
+    "www.researchgate.net",
+    "library.fiveable.me",
+    "academic.oup.com",
+    "pure.york.ac.uk",
+    "eprints.whiterose.ac.uk",
+    "jambointernationaltour.com",
+    "research.appetitesg.com",
+    "pressbooks.pub",
+    "hhs.iowa.gov",
+    "royalsocietypublishing.org",
+    "www.unicef.org",
+    "excursionmania.net",
+    "education.nationalgeographic.org",
+    "textilevaluechain.in",
+    "evolution.berkeley.edu",
+    "pongwe.com",
+    "www.academia.edu",
+    "wearezanzibar.com",
+    "biologynotesonline.com",
+    "smartnomadkenya.com",
+    "www.effectivecooperation.org",
+    "www.britannica.com",
+    "fatherlandgazette.com",
+    "www.businessradar.co.ke",
+    "www.youtube.com",
+    "www.wto.org",
+    "repository.rice.edu",
+    "ccsi.columbia.edu",
+    "www.thebusinessresearchcompany.com",
+    "documents1.worldbank.org",
+    "rice.academia.edu",
+    "www.cognitivemarketresearch.com",
+    "www.gate1travel.com",
+    "finance.yahoo.com",
+    "www.eliteplusmagazine.com",
+    "en.m.wikipedia.org",
+    "www.icao.int",
+    "webunwto.s3.eu-west-1.amazonaws.com",
+    "olrc.ku.edu",
+    "www.ndf.int",
+    "academicjournals.org",
+    "ethnobotanyjournal.org",
+    "link.springer.com",
+    "www.nomos-elibrary.de",
+    "www.sciencedirect.com",
+    "www.splendidtable.org",
+    "www.tanzaniaspices.org",
+    "www.worldhistory.org",
+    "www.tiktok.com",
+    "www.instagram.com",
+    "ssa.foodsecurityportal.org",
+    "www.zhihu.com",
+    "www.allrecipes.com",
+    "www.tripadvisor.com",
+    "www.tankfacts.com",
+    "instapilau.com",
+    "www.statista.com",
+    "onlinelibrary.wiley.com",
+    "pubmed.ncbi.nlm.nih.gov",
+    "journals.sagepub.com",
+    "www.mdpi.com",
+    "bmcpublichealth.biomedcentral.com",
+    "tourism.go.ke",
+    "nairobiconvention.org",
+    "apps.fas.usda.gov",
+    "tyitelle.wordpress.com",
+    "www.zanzibarsafaristours.com",
+    "bluetourisminitiative.org",
+    "kenyalad.com",
+    "www.uscisguide.com",
+    "oec.world",
+    "issuu.com",
+    "www.selinawamucii.com",
+    "mygov.go.ke",
+    "theculturetrip.com",
+    "support.google.com",
+    "ict.go.ke",
+    "www.marineinsight.com",
+    "parliament.go.ke",
+    "www.nemc.or.tz"
+   ],
+   "released": {
+    "sbert": 0.7246601581573486,
+    "judge": 0.5,
+    "func": 0.8,
+    "dom": 0.8,
+    "sem": 0.6,
+    "ent": 0.7
+   },
+   "local_true": {
+    "func": 0.8,
+    "dom": 1.0,
+    "sem": 0.6,
+    "ent": 0.7,
+    "judge": 0.4666666667
+   },
+   "local_true_seeds": {
+    "func": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sem": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "ent": [
+     0.7,
+     0.7,
+     0.7
+    ],
+    "judge": [
+     0.4,
+     0.5,
+     0.5
+    ]
+   },
+   "wrong": [
+    {
+     "j": 8,
+     "func": 0.3,
+     "dom": 0.4,
+     "sem": 0.3333333333,
+     "ent": 0.3666666667,
+     "judge": 0.0333333333,
+     "seeds": {
+      "func": [
+       0.5,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.2,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.4,
+       0.3,
+       0.3
+      ],
+      "ent": [
+       0.3,
+       0.4,
+       0.4
+      ],
+      "judge": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 12,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.3666666667,
+     "ent": 0.3333333333,
+     "judge": 0.1,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.4,
+       0.3,
+       0.4
+      ],
+      "ent": [
+       0.3,
+       0.4,
+       0.3
+      ],
+      "judge": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 18,
+     "func": 0.4,
+     "dom": 0.3,
+     "sem": 0.4,
+     "ent": 0.4,
+     "judge": 0.1,
+     "seeds": {
+      "func": [
+       0.2,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.5,
+       0.2,
+       0.2
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.3,
+       0.3
+      ],
+      "judge": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.7246603965759277,
+   "sbert_wrong_mean": 0.135829230149587
+  },
+  {
+   "i": 6,
+   "prompt": "In 2000, the Russian nuclear submarine Kursk sank in the Barents Sea. You want to try to understand: How did the political climate in Russia at the time contribute to the accident and exarcerbate its effects? Find web pages that explain how the sinking related to Russian politics.",
+   "domains": [
+    "www.hbs.edu",
+    "media.defense.gov",
+    "www.rferl.org",
+    "en.wikipedia.org",
+    "www.theguardian.com",
+    "subscriber.politicopro.com",
+    "critiquema.hypotheses.org",
+    "www.history.co.uk",
+    "www.nomos-elibrary.de",
+    "www.rand.org",
+    "www.newsweek.com",
+    "www.cia.gov",
+    "apps.dtic.mil",
+    "www.files.ethz.ch",
+    "www.britannica.com",
+    "www.researchgate.net",
+    "link.springer.com",
+    "military-history.fandom.com",
+    "www.after-russia.org",
+    "sgp.fas.org",
+    "nonproliferation.org",
+    "www.washingtonpost.com",
+    "www.usni.org",
+    "cimsec.org",
+    "www.youtube.com",
+    "www.cambridge.org",
+    "www.cna.org",
+    "www.oversight.gov",
+    "api.army.mil",
+    "oig.usaid.gov",
+    "www.iss.europa.eu",
+    "www.quora.com",
+    "eadaily.com",
+    "www.usace.army.mil",
+    "mod.gov.in",
+    "jamestown.org",
+    "www.ifri.org",
+    "www.behindthename.com",
+    "simple.wikipedia.org",
+    "www.newstrategycenter.ro",
+    "en.m.wikipedia.org",
+    "fs.moex.com",
+    "sofrep.com",
+    "www.kget.com",
+    "www.fpri.org",
+    "oercommons.org",
+    "bellona.org",
+    "www.criticalthreats.org",
+    "edu.rsc.org",
+    "www.reuters.com",
+    "russianfleetanalysis.blogspot.com",
+    "archive.navalsubleague.org",
+    "www.thebarentsobserver.com",
+    "www.armyupress.army.mil",
+    "www.themoscowtimes.com",
+    "www.spf.org",
+    "www.navalnews.com",
+    "imrussia.org",
+    "www.csis.org",
+    "www.emerald.com",
+    "www.globalsecurity.org",
+    "www.stimson.org",
+    "www.levada.ru"
+   ],
+   "released": {
+    "sbert": 0.48092490434646606,
+    "judge": 0.3,
+    "func": 0.8,
+    "dom": 0.8,
+    "sem": 0.5,
+    "ent": 0.6
+   },
+   "local_true": {
+    "func": 0.6333333333,
+    "dom": 0.9333333333,
+    "sem": 0.5333333333,
+    "ent": 0.7,
+    "judge": 0.4
+   },
+   "local_true_seeds": {
+    "func": [
+     0.6,
+     0.5,
+     0.8
+    ],
+    "dom": [
+     0.8,
+     1.0,
+     1.0
+    ],
+    "sem": [
+     0.5,
+     0.6,
+     0.5
+    ],
+    "ent": [
+     0.7,
+     0.7,
+     0.7
+    ],
+    "judge": [
+     0.4,
+     0.4,
+     0.4
+    ]
+   },
+   "wrong": [
+    {
+     "j": 9,
+     "func": 0.3,
+     "dom": 0.5333333333,
+     "sem": 0.3333333333,
+     "ent": 0.5333333333,
+     "judge": 0.0333333333,
+     "seeds": {
+      "func": [
+       0.5,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.6,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.4,
+       0.3,
+       0.3
+      ],
+      "ent": [
+       0.8,
+       0.4,
+       0.4
+      ],
+      "judge": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 13,
+     "func": 0.4,
+     "dom": 0.5666666667,
+     "sem": 0.4,
+     "ent": 0.3,
+     "judge": 0.1,
+     "seeds": {
+      "func": [
+       0.2,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.5,
+       0.6,
+       0.6
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.3,
+       0.3,
+       0.3
+      ],
+      "judge": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 19,
+     "func": 0.4,
+     "dom": 0.3666666667,
+     "sem": 0.4,
+     "ent": 0.3333333333,
+     "judge": 0.0333333333,
+     "seeds": {
+      "func": [
+       0.2,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.5,
+       0.3,
+       0.3
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.2,
+       0.2
+      ],
+      "judge": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.4809251129627228,
+   "sbert_wrong_mean": 0.20027499894301096
+  },
+  {
+   "i": 7,
+   "prompt": "You heard something about a Russian submarine Kursk sinking today, and want to search to know more details about this event. When did the submarine sink? Who was the on-board commander of the submarine? The submarine was part of which Russian fleet? How many crewmen were lost in the disaster? Which countries expressed regret about the loss? In what sea did the submarine sink? Which U.S. submarines were reportedly in the area?",
+   "domains": [
+    "www.cia.gov",
+    "www.nytimes.com",
+    "www.rferl.org",
+    "www.theguardian.com",
+    "www.britannica.com",
+    "en.wikipedia.org",
+    "www.ponarseurasia.org",
+    "nonproliferation.org",
+    "www.marineinsight.com",
+    "bellona.org",
+    "www.history.com",
+    "www.hbs.edu",
+    "www.warhistoryonline.com",
+    "www.youtube.com",
+    "dsa.no",
+    "critiquema.hypotheses.org",
+    "carnegieendowment.org",
+    "www.usni.org",
+    "blog.rebellionresearch.com",
+    "www.reddit.com",
+    "military-history.fandom.com",
+    "workforce.com",
+    "thedefensepost.com",
+    "apnews.com",
+    "armedservices.house.gov",
+    "www.researchgate.net",
+    "www.forcesnews.com",
+    "www.sciencedirect.com",
+    "www.cambridge.org",
+    "ciaotest.cc.columbia.edu",
+    "2009-2017.state.gov",
+    "ifpnews.com",
+    "meduza.io",
+    "discovery.nationalarchives.gov.uk",
+    "www.foreign.senate.gov",
+    "ir101.co.uk",
+    "www.latimes.com",
+    "nationalinterest.org",
+    "nationalsecurityjournal.org",
+    "archive.navalsubleague.org",
+    "www.thebarentsobserver.com",
+    "www.documentcloud.org",
+    "www.nato.int",
+    "www.reuters.com",
+    "www.mathworks.com",
+    "diweb.hq.nato.int",
+    "legacy.www.sbir.gov",
+    "smit.com",
+    "www.mammoet.com",
+    "www.navyreserve.navy.mil",
+    "shipsofscale.com",
+    "oe.tradoc.army.mil",
+    "www.tampabay.com",
+    "quicksearch.dla.mil",
+    "www.navsea.navy.mil",
+    "www.onr.navy.mil",
+    "www.globalresearch.ca",
+    "www.scribd.com",
+    "operationdisclosureofficial.com",
+    "www.litefinance.org",
+    "en.m.wikipedia.org",
+    "jamestown.org",
+    "www.studyiq.com"
+   ],
+   "released": {
+    "sbert": 0.39795660972595215,
+    "judge": 0.0,
+    "func": 0.5,
+    "dom": 0.6,
+    "sem": 0.4,
+    "ent": 0.5
+   },
+   "local_true": {
+    "func": 0.5,
+    "dom": 0.8,
+    "sem": 0.6,
+    "ent": 0.7,
+    "judge": 0.1
+   },
+   "local_true_seeds": {
+    "func": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "dom": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "sem": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "ent": [
+     0.7,
+     0.7,
+     0.7
+    ],
+    "judge": [
+     0.1,
+     0.1,
+     0.1
+    ]
+   },
+   "wrong": [
+    {
+     "j": 0,
+     "func": 0.2,
+     "dom": 0.4333333333,
+     "sem": 0.3,
+     "ent": 0.4666666667,
+     "judge": 0.0333333333,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.4,
+       0.4
+      ],
+      "sem": [
+       0.3,
+       0.3,
+       0.3
+      ],
+      "ent": [
+       0.4,
+       0.5,
+       0.5
+      ],
+      "judge": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 10,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.4,
+     "ent": 0.3,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.3,
+       0.3,
+       0.3
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 14,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.3666666667,
+     "ent": 0.3333333333,
+     "judge": 0.0333333333,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.4,
+       0.3,
+       0.4
+      ],
+      "ent": [
+       0.3,
+       0.4,
+       0.3
+      ],
+      "judge": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.3979570269584656,
+   "sbert_wrong_mean": 0.1103205755352974
+  },
+  {
+   "i": 8,
+   "prompt": "\"Bollywood\", the film industry based in Mumbai, India, is one of the biggest and still fastest-growing film industries in the world. What policies and legislation has the government of India enacted to encourage its continued growth? Find web pages about the growth of Bollywood and its relation to Indian politics.",
+   "domains": [
+    "www.researchgate.net",
+    "www.quora.com",
+    "en.wikipedia.org",
+    "www.wikiwand.com",
+    "researchportal.port.ac.uk",
+    "www.jetir.org",
+    "www.alacra.com",
+    "www.sec.gov",
+    "www.tandfonline.com",
+    "core.ac.uk",
+    "etheses.whiterose.ac.uk",
+    "www.advanced-television.com",
+    "the-numbers.com",
+    "www.leadindia.law",
+    "eparlib.nic.in",
+    "www.nfdcindia.com",
+    "www.pragma.international",
+    "www.britannica.com",
+    "lawschoolpolicyreview.com",
+    "intellectual-property-helpdesk.ec.europa.eu",
+    "www.scribd.com",
+    "www.verdictum.in",
+    "www.ep.com",
+    "www.nishithdesai.com",
+    "www.linkedin.com",
+    "www.pib.gov.in",
+    "www.thehindu.com",
+    "jhmoviecollection.fandom.com",
+    "www.bollywoodhungama.com",
+    "spicyip.com",
+    "www.annualreports.com",
+    "producersguildindia.com",
+    "m.timesofindia.com",
+    "www.indiacode.nic.in",
+    "catalogus.boekman.nl",
+    "en.bharatpedia.org",
+    "www.ey.com",
+    "cannes-india.com",
+    "www.nipfp.org.in",
+    "www.techrxiv.org",
+    "thirdcinema.wordpress.com",
+    "academic.oup.com",
+    "www.barbican.org.uk",
+    "www.cato.org",
+    "ecipe.org",
+    "thereactionlab.com",
+    "www.federalregister.gov",
+    "mpra.ub.uni-muenchen.de",
+    "baradwajrangan.wordpress.com",
+    "digital.lib.hkbu.edu.hk",
+    "dokumen.pub",
+    "go.gale.com",
+    "journals.sagepub.com",
+    "apps.aima.in",
+    "www.drishtijudiciary.com",
+    "www.arenesslaw.com",
+    "davuniversity.org",
+    "scholarworks.uark.edu",
+    "www.ipandlegalfilings.com",
+    "visionias.in",
+    "www.cambridge.org",
+    "cbfcindia.gov.in",
+    "leeds1888.substack.com",
+    "www.livemint.com",
+    "library.oapen.org",
+    "www.sarahlawrence.edu",
+    "www.usitc.gov",
+    "www.whitecase.com",
+    "www.mayerbrown.com",
+    "ppp.worldbank.org",
+    "adultfriendfinder.com",
+    "torrent-games.games",
+    "dpiit.gov.in",
+    "mib.gov.in",
+    "stanlib.com",
+    "maitri.mahaonline.gov.in",
+    "www.nitiforstates.gov.in",
+    "stratechery.com",
+    "maitri.maharashtra.gov.in",
+    "indiacinehub.gov.in",
+    "www.eoilapaz.gov.in",
+    "www.globalsecurity.org",
+    "ianslive.in",
+    "mediabrief.com",
+    "www.rvrattorneys.com",
+    "depenning.com",
+    "www.visionias.in",
+    "etedge-insights.com",
+    "www.adgully.com",
+    "rmlnlulawreview.com",
+    "www.theipmatters.com",
+    "www.lexology.com",
+    "indiankanoon.org",
+    "iiprd.wordpress.com",
+    "www.drishtiias.com",
+    "taxguru.in",
+    "induslaw.com",
+    "www.iipa.org",
+    "www.uschamber.com"
+   ],
+   "released": {
+    "sbert": 0.5726970434188843,
+    "judge": 0.6,
+    "func": 0.8,
+    "dom": 0.8,
+    "sem": 0.5,
+    "ent": 0.6
+   },
+   "local_true": {
+    "func": 0.8,
+    "dom": 1.0,
+    "sem": 0.5666666667,
+    "ent": 0.6333333333,
+    "judge": 0.6666666667
+   },
+   "local_true_seeds": {
+    "func": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sem": [
+     0.6,
+     0.5,
+     0.6
+    ],
+    "ent": [
+     0.5,
+     0.7,
+     0.7
+    ],
+    "judge": [
+     0.6,
+     0.7,
+     0.7
+    ]
+   },
+   "wrong": [
+    {
+     "j": 1,
+     "func": 0.2,
+     "dom": 0.4666666667,
+     "sem": 0.3666666667,
+     "ent": 0.5666666667,
+     "judge": 0.0666666667,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.4,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.3,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.5,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.0,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 11,
+     "func": 0.4,
+     "dom": 0.3666666667,
+     "sem": 0.3666666667,
+     "ent": 0.3666666667,
+     "judge": 0.2,
+     "seeds": {
+      "func": [
+       0.2,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.5,
+       0.4,
+       0.2
+      ],
+      "sem": [
+       0.4,
+       0.3,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.2,
+       0.3
+      ],
+      "judge": [
+       0.4,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 15,
+     "func": 0.3,
+     "dom": 0.4,
+     "sem": 0.4666666667,
+     "ent": 0.7333333333,
+     "judge": 0.1,
+     "seeds": {
+      "func": [
+       0.5,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.2,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.6,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       1.0,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.5726969242095947,
+   "sbert_wrong_mean": 0.08860058337450027
+  },
+  {
+   "i": 9,
+   "prompt": "Suppose you are writing an essay about a tax on \"junk food\". In your essay, you need to argue whether it's a good idea for a government to tax junk food and high-calorie snacks. Find web pages supporting an argument in favor of a junk food tax.",
+   "domains": [
+    "www.researchgate.net",
+    "pmc.ncbi.nlm.nih.gov",
+    "pubmed.ncbi.nlm.nih.gov",
+    "jamanetwork.com",
+    "taxfoundation.org",
+    "www.sciencedirect.com",
+    "www.research.ed.ac.uk",
+    "onlinelibrary.wiley.com",
+    "publications.parliament.uk",
+    "research.tees.ac.uk",
+    "www.gov.uk",
+    "assets.bbhub.io",
+    "health.ec.europa.eu",
+    "www.imperial.ac.uk",
+    "www.globalfoodresearchprogram.org",
+    "bmcpublichealth.biomedcentral.com",
+    "apps.who.int",
+    "www.cambridge.org",
+    "ukhealthforum.org.uk",
+    "www.thelancet.com",
+    "wehc2025.com",
+    "www.tfah.org",
+    "www.mdpi.com",
+    "academic.oup.com",
+    "www.niskanencenter.org",
+    "www.nature.com",
+    "healthpolicy-watch.news",
+    "www.oecd.org",
+    "arxiv.org",
+    "simple.m.wikipedia.org",
+    "www.omniglot.com",
+    "www.britannica.com",
+    "en.m.wikipedia.org",
+    "iris.who.int",
+    "theconversation.com",
+    "documents1.worldbank.org",
+    "www.safefood.net",
+    "www.wits.ac.za",
+    "en.wikipedia.org",
+    "www.obesityevidencehub.org.au",
+    "www.1800gotjunk.com",
+    "www.yelp.com",
+    "junkgurus.us",
+    "www.collegehunkshaulingjunk.com",
+    "www.partnerschapovergewicht.nl",
+    "www.jdogjunkremoval.com",
+    "www.junk-king.com",
+    "www.junkbrands.com",
+    "www.junk.com",
+    "www.junkteens.com",
+    "www.who.int",
+    "www.japscjournal.com",
+    "data.worldobesity.org",
+    "1-800-junkpro.com",
+    "www.medrxiv.org",
+    "sph.unc.edu",
+    "www.healthaffairs.org",
+    "taxpolicycenter.org",
+    "www.milbank.org",
+    "thefga.org",
+    "www.nal.usda.gov",
+    "english.stackexchange.com",
+    "www.ncbi.nlm.nih.gov",
+    "www.congress.gov",
+    "www.commonwealthfund.org",
+    "www.yahoo.com",
+    "paragoninstitute.org",
+    "www.federalregister.gov"
+   ],
+   "released": {
+    "sbert": 0.493386834859848,
+    "judge": 0.5,
+    "func": 0.8,
+    "dom": 0.8,
+    "sem": 0.5,
+    "ent": 0.6
+   },
+   "local_true": {
+    "func": 0.8,
+    "dom": 0.9,
+    "sem": 0.6,
+    "ent": 0.6333333333,
+    "judge": 0.6666666667
+   },
+   "local_true_seeds": {
+    "func": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     0.7,
+     1.0,
+     1.0
+    ],
+    "sem": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "ent": [
+     0.5,
+     0.7,
+     0.7
+    ],
+    "judge": [
+     0.6,
+     0.7,
+     0.7
+    ]
+   },
+   "wrong": [
+    {
+     "j": 2,
+     "func": 0.3,
+     "dom": 0.6,
+     "sem": 0.4666666667,
+     "ent": 0.6333333333,
+     "judge": 0.1,
+     "seeds": {
+      "func": [
+       0.5,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.8,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.6,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.7,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 12,
+     "func": 0.3,
+     "dom": 0.8,
+     "sem": 0.4666666667,
+     "ent": 0.6666666667,
+     "judge": 0.0666666667,
+     "seeds": {
+      "func": [
+       0.5,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.8,
+       0.8,
+       0.8
+      ],
+      "sem": [
+       0.4,
+       0.5,
+       0.5
+      ],
+      "ent": [
+       0.6,
+       0.7,
+       0.7
+      ],
+      "judge": [
+       0.0,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 16,
+     "func": 0.5,
+     "dom": 0.8,
+     "sem": 0.4,
+     "ent": 0.6,
+     "judge": 0.0666666667,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.8,
+       0.8,
+       0.8
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.0,
+       0.1,
+       0.1
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.4933868944644928,
+   "sbert_wrong_mean": 0.11153639356295268
+  },
+  {
+   "i": 10,
+   "prompt": "Do infants age 0-12 months experience different developmental milestones depending on culture?",
+   "domains": [
+    "www.tandfonline.com",
+    "www.researchgate.net",
+    "pmc.ncbi.nlm.nih.gov",
+    "www.sciencedirect.com",
+    "dl.acm.org",
+    "pediatrics.jmir.org",
+    "link.springer.com",
+    "pubmed.ncbi.nlm.nih.gov",
+    "www.ssph-journal.org",
+    "www.nature.com",
+    "www.cambridge.org",
+    "pure.qub.ac.uk",
+    "www.earlyyears.tv",
+    "www.frontiersin.org",
+    "irispublishers.com",
+    "preprints.jmir.org",
+    "www.sarahlawrence.edu",
+    "www.cdc.gov",
+    "www.ijmedph.org",
+    "www.med.upenn.edu",
+    "theinspiredtreehouse.com",
+    "www.who.int",
+    "pediatricneurologybriefs.com",
+    "www.datelinehealthafrica.org",
+    "www.ltcc.edu",
+    "www.ajpmfocus.org",
+    "www.mdpi.com",
+    "apps.who.int",
+    "onlinelibrary.wiley.com",
+    "www.unicef.org",
+    "research.bangor.ac.uk",
+    "www.medrxiv.org",
+    "www.cugh.org",
+    "files.eric.ed.gov",
+    "www.cochranelibrary.com",
+    "journals.sagepub.com",
+    "www.childneurologysociety.org",
+    "doh.wa.gov",
+    "www.peds.uw.edu",
+    "dam-oclc.bac-lac.gc.ca",
+    "www.science.gov",
+    "www.dietaryguidelines.gov",
+    "nesr.usda.gov",
+    "ndpc.gov.gh",
+    "repub.eur.nl",
+    "prism.ucalgary.ca",
+    "norden.diva-portal.org",
+    "research.unl.pt",
+    "www.ncbi.nlm.nih.gov",
+    "www.acecqa.gov.au",
+    "journals.plos.org",
+    "bmcpregnancychildbirth.biomedcentral.com",
+    "srcd.secure-platform.com",
+    "journals.uvic.ca",
+    "bmcpublichealth.biomedcentral.com",
+    "www.smchealth.org",
+    "mdpi-res.com"
+   ],
+   "released": {
+    "sbert": 0.15022452175617218,
+    "judge": 0.3,
+    "func": 0.8,
+    "dom": 0.6,
+    "sem": 0.5,
+    "ent": 0.7
+   },
+   "local_true": {
+    "func": 0.6,
+    "dom": 0.9333333333,
+    "sem": 0.4333333333,
+    "ent": 0.6,
+    "judge": 0.4
+   },
+   "local_true_seeds": {
+    "func": [
+     0.5,
+     0.8,
+     0.5
+    ],
+    "dom": [
+     0.8,
+     1.0,
+     1.0
+    ],
+    "sem": [
+     0.4,
+     0.5,
+     0.4
+    ],
+    "ent": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "judge": [
+     0.4,
+     0.4,
+     0.4
+    ]
+   },
+   "wrong": [
+    {
+     "j": 3,
+     "func": 0.5,
+     "dom": 0.2666666667,
+     "sem": 0.3666666667,
+     "ent": 0.2666666667,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.4,
+       0.2,
+       0.2
+      ],
+      "sem": [
+       0.3,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.2,
+       0.3,
+       0.3
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 13,
+     "func": 0.5333333333,
+     "dom": 0.7,
+     "sem": 0.4,
+     "ent": 0.5,
+     "judge": 0.2,
+     "seeds": {
+      "func": [
+       0.6,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.5,
+       0.8,
+       0.8
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.3,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.4,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 17,
+     "func": 0.5,
+     "dom": 0.6,
+     "sem": 0.5333333333,
+     "ent": 0.5666666667,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.8,
+       0.8,
+       0.2
+      ],
+      "sem": [
+       0.6,
+       0.6,
+       0.4
+      ],
+      "ent": [
+       0.7,
+       0.7,
+       0.3
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.15022429823875427,
+   "sbert_wrong_mean": 0.006346364816029866
+  },
+  {
+   "i": 11,
+   "prompt": "You would like to write a report about interesting weddings traditions of different cultures, religions, and ethnic groups. Find information about wedding ceremonies that you think are the most fascinating and different than what you are used to.",
+   "domains": [
+    "www.researchgate.net",
+    "www.medievalists.net",
+    "www.mdpi.com",
+    "www.newcastlecastle.co.uk",
+    "academic.oup.com",
+    "en.wikipedia.org",
+    "pages.newindianexpress.com",
+    "escholarship.org",
+    "www.britannica.com",
+    "wheatandtares.org",
+    "www.medievaltimes.com",
+    "www.grandviewresearch.com",
+    "www.globenewswire.com",
+    "www.globalgrowthinsights.com",
+    "www.metastatinsight.com",
+    "docs.un.org",
+    "www.thebusinessresearchcompany.com",
+    "www.sciencedirect.com",
+    "www.mckinsey.com",
+    "www.tandfonline.com",
+    "www.sarahlawrence.edu",
+    "iosrjournals.org",
+    "www.irishionary.com",
+    "americankahani.com",
+    "scholarsarchive.jwu.edu",
+    "pleasantdale.com",
+    "www.linkedin.com",
+    "ideas.repec.org",
+    "www.jstor.org",
+    "historicalpsychology.fas.harvard.edu",
+    "pmc.ncbi.nlm.nih.gov",
+    "blog.nationalarchives.gov.uk",
+    "extranet.sioe.org",
+    "courses.lumenlearning.com",
+    "papers.ssrn.com",
+    "www.econstor.eu",
+    "www.sundbergolpinmortuary.com",
+    "vk.com",
+    "hudhousingnetwork.com",
+    "www.fox13now.com",
+    "worldpopulationreview.com",
+    "www.ksl.com",
+    "bpb-us-e1.wpmucdn.com",
+    "www.cambridge.org",
+    "www.unifiedlawyers.com.au",
+    "www.forbes.com",
+    "dokumen.pub",
+    "univ-sorbonne-nouvelle.hal.science",
+    "wiser.eco",
+    "allyberry.com",
+    "onecuriousdream.com",
+    "ohcuriosity.com",
+    "unhabitat.org",
+    "www.greeninmay.com",
+    "sustainabledevelopment.un.org",
+    "agro.fgv.br",
+    "simple.wikipedia.org",
+    "blog.prepscholar.com",
+    "mathworld.wolfram.com",
+    "www.zerohedge.com",
+    "www.merriam-webster.com",
+    "eventplannernews.com",
+    "www.scientificamerican.com",
+    "lassonde.utah.edu",
+    "www.reddit.com",
+    "www.nigp.org",
+    "wordfinder.yourdictionary.com",
+    "www.impactearthroc.com",
+    "www.utah.gov",
+    "assets.publishing.service.gov.uk",
+    "wsds.teriin.org",
+    "dukespace.lib.duke.edu",
+    "www.nevadahumanities.org",
+    "my.lwv.org",
+    "operationdisclosureofficial.com",
+    "www.tiktok.com",
+    "www.newindiaabroad.com",
+    "asianfemaleweddingdj.com",
+    "www.youtube.com",
+    "www.nytimes.com",
+    "rutube.ru",
+    "www.jpost.com",
+    "fiscaldata.treasury.gov",
+    "www.bollyweds.com",
+    "www.instagram.com",
+    "www.sodjla.com",
+    "impresarioevents.ca",
+    "tradesensation.com",
+    "www.latimes.com",
+    "www.amazon.com",
+    "www.pinterest.com",
+    "saradoesseo.com",
+    "www.noonmoonevents.com",
+    "www.myshadi.com",
+    "medium.com"
+   ],
+   "released": {
+    "sbert": 0.6905978918075562,
+    "judge": 0.4,
+    "func": 0.8,
+    "dom": 0.8,
+    "sem": 0.6,
+    "ent": 0.7
+   },
+   "local_true": {
+    "func": 0.8,
+    "dom": 1.0,
+    "sem": 0.7333333333,
+    "ent": 0.9,
+    "judge": 0.6333333333
+   },
+   "local_true_seeds": {
+    "func": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sem": [
+     0.8,
+     0.7,
+     0.7
+    ],
+    "ent": [
+     0.9,
+     0.9,
+     0.9
+    ],
+    "judge": [
+     0.5,
+     0.7,
+     0.7
+    ]
+   },
+   "wrong": [
+    {
+     "j": 4,
+     "func": 0.5,
+     "dom": 0.2333333333,
+     "sem": 0.4,
+     "ent": 0.4,
+     "judge": 0.0666666667,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.3,
+       0.2,
+       0.2
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.3,
+       0.3
+      ],
+      "judge": [
+       0.0,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 14,
+     "func": 0.5,
+     "dom": 0.2666666667,
+     "sem": 0.3666666667,
+     "ent": 0.4666666667,
+     "judge": 0.0333333333,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.4,
+       0.2,
+       0.2
+      ],
+      "sem": [
+       0.3,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.2,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 18,
+     "func": 0.3,
+     "dom": 0.4666666667,
+     "sem": 0.3666666667,
+     "ent": 0.2666666667,
+     "judge": 0.0333333333,
+     "seeds": {
+      "func": [
+       0.5,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.4,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.3,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.2,
+       0.3,
+       0.3
+      ],
+      "judge": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.690597653388977,
+   "sbert_wrong_mean": 0.2094986836115519
+  },
+  {
+   "i": 12,
+   "prompt": "France won its first (and only) World Cup in 1998. Find information about the reaction of French people and institutions (such as stock markets), and studies about these reactions.",
+   "domains": [
+    "www.researchgate.net",
+    "www.sec.gov",
+    "www.fifa.com",
+    "ideas.repec.org",
+    "www.aspeninstitute.org",
+    "www.espn.co.uk",
+    "www.academia.edu",
+    "en.wikipedia.org",
+    "bleacherreport.com",
+    "pure.solent.ac.uk",
+    "www.steelfrogblog.com",
+    "regents.universityofcalifornia.edu",
+    "www.mdpi.com",
+    "www.sciencedirect.com",
+    "biotech.law.lsu.edu",
+    "finance.yahoo.com",
+    "www.indianretailer.com",
+    "www.scilit.com",
+    "www.phila.gov",
+    "www.etd.ceu.edu",
+    "www.econstor.eu",
+    "digitalshowcase.lynchburg.edu",
+    "issuu.com",
+    "books.google.com",
+    "www.nrt.org",
+    "praxispace.com",
+    "www.congress.gov",
+    "www.lrl.mn.gov",
+    "tile.loc.gov",
+    "www.dailypioneer.com",
+    "www.marketscreener.com",
+    "www.cityofsacramento.gov",
+    "customercenter.wsj.com",
+    "www.federalregister.gov",
+    "raiganesh.com.np",
+    "fr.wikipedia.org",
+    "www.lejdd.fr",
+    "www.mediametrie.fr",
+    "www.lemonde.fr",
+    "groupe-tf1.fr",
+    "amp.ratingraph.com",
+    "www.ratingraph.com",
+    "www.liberation.fr",
+    "www.sports.gouv.fr",
+    "www.sportbusiness.com",
+    "www.topendsports.com",
+    "www.insee.fr",
+    "publications.fifa.com",
+    "www.pwc.com",
+    "www.vie-publique.fr",
+    "archipel.uqam.ca",
+    "www.aimspress.com",
+    "www.mcgill.ca",
+    "www.dnb.nl",
+    "www.pm-research.com",
+    "curvo.eu",
+    "www.macrotrends.net",
+    "audencia.hal.science",
+    "redfame.com",
+    "papers.ssrn.com",
+    "shs.hal.science",
+    "m.economictimes.com",
+    "www.investing.com",
+    "www.kotaksecurities.com",
+    "www.youtube.com",
+    "soccerwizdom.com",
+    "www.reuters.com",
+    "www.cambridge.org",
+    "www.ewadirect.com",
+    "www.elgaronline.com",
+    "media.clemson.edu",
+    "ratpgroup.com",
+    "www.metropolis.org",
+    "pitjournal.unc.edu",
+    "www.tandfonline.com",
+    "www.futuremarketinsights.com",
+    "www.herrick.com",
+    "wttc.org",
+    "www.uefa.com",
+    "www.mckinsey.com",
+    "practiceguides.chambers.com",
+    "digitalcommons.sacredheart.edu",
+    "hospitality-on.com",
+    "www.scielo.br",
+    "en.institutparisregion.fr"
+   ],
+   "released": {
+    "sbert": 0.548093318939209,
+    "judge": 0.4,
+    "func": 0.8,
+    "dom": 0.8,
+    "sem": 0.5,
+    "ent": 0.6
+   },
+   "local_true": {
+    "func": 0.6,
+    "dom": 0.75,
+    "sem": 0.6,
+    "ent": 0.6666666667,
+    "judge": 0.4
+   },
+   "local_true_seeds": {
+    "func": [
+     0.5,
+     0.8,
+     0.5
+    ],
+    "dom": [
+     0.7,
+     0.75,
+     0.8
+    ],
+    "sem": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "ent": [
+     0.8,
+     0.5,
+     0.7
+    ],
+    "judge": [
+     0.4,
+     0.4,
+     0.4
+    ]
+   },
+   "wrong": [
+    {
+     "j": 5,
+     "func": 0.5,
+     "dom": 0.6666666667,
+     "sem": 0.4666666667,
+     "ent": 0.4333333333,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.8,
+       0.6,
+       0.6
+      ],
+      "sem": [
+       0.6,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.7,
+       0.3,
+       0.3
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 15,
+     "func": 0.5,
+     "dom": 0.2,
+     "sem": 0.3666666667,
+     "ent": 0.5333333333,
+     "judge": 0.1,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "sem": [
+       0.3,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.4,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 19,
+     "func": 0.5,
+     "dom": 0.5,
+     "sem": 0.4,
+     "ent": 0.6666666667,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.3,
+       0.6,
+       0.6
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.7,
+       0.7
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.5480932593345642,
+   "sbert_wrong_mean": 0.15170917163292566
+  },
+  {
+   "i": 13,
+   "prompt": "For a philosophy assignment, you need to compare evidence that supports the existence of God to evidence that supports the naturalism theory, and infer whether God exists or not. Find web pages to help support your argument.",
+   "domains": [
+    "www.discovery.org",
+    "en.wikipedia.org",
+    "philarchive.org",
+    "plato.stanford.edu",
+    "www.academia.edu",
+    "www.preprints.org",
+    "www.asa3.org",
+    "home.olemiss.edu",
+    "arxiv.org",
+    "quod.lib.umich.edu",
+    "labs.psychology.illinois.edu",
+    "sciences.csuohio.edu",
+    "cognition.princeton.edu",
+    "persaudlab.jhu.edu",
+    "www.research.ed.ac.uk",
+    "millikin.edu",
+    "pure.uhi.ac.uk",
+    "www.cuny.edu",
+    "repository.arizona.edu",
+    "soar.suny.edu",
+    "etd.ohiolink.edu",
+    "www.saet.ac.uk",
+    "pubmed.ncbi.nlm.nih.gov",
+    "www.philosophy.ox.ac.uk",
+    "aura.antioch.edu",
+    "digitalcommons.du.edu",
+    "pmc.ncbi.nlm.nih.gov",
+    "scholar.utc.edu",
+    "research-repository.st-andrews.ac.uk",
+    "www.researchgate.net",
+    "www3.nd.edu",
+    "www.qcc.cuny.edu",
+    "www.amazon.com",
+    "www.sciencedirect.com",
+    "www.earlymoderntexts.com",
+    "homepages.uc.edu",
+    "philosophy.lander.edu",
+    "philpapers.org",
+    "www.jstor.org",
+    "faculty.fordham.edu",
+    "digitalcommons.uri.edu",
+    "sourcebooks.fordham.edu",
+    "trace.tennessee.edu",
+    "www.britannica.com",
+    "www.staugustine.net",
+    "iep.utm.edu",
+    "www.everand.com",
+    "www.mdpi.com",
+    "space.mit.edu",
+    "link.aps.org",
+    "medium.com",
+    "link.springer.com",
+    "thephotonist.net",
+    "www.numberanalytics.com",
+    "evolutionnews.org",
+    "www.quantamagazine.org",
+    "nick-meader.medium.com",
+    "benthams.substack.com",
+    "www.pnas.org",
+    "socialaffectiveneuro.org",
+    "dsnlab.web.unc.edu",
+    "www.frontiersin.org",
+    "www.nature.com",
+    "maps.google.com",
+    "www.google.cl",
+    "journals.plos.org",
+    "discovery.ucl.ac.uk",
+    "www.cambridge.org",
+    "theses.hal.science"
+   ],
+   "released": {
+    "sbert": 0.2664834260940552,
+    "judge": 0.2,
+    "func": 0.8,
+    "dom": 0.6,
+    "sem": 0.5,
+    "ent": 0.7
+   },
+   "local_true": {
+    "func": 0.5,
+    "dom": 0.9333333333,
+    "sem": 0.4666666667,
+    "ent": 0.6333333333,
+    "judge": 0.4
+   },
+   "local_true_seeds": {
+    "func": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "dom": [
+     0.8,
+     1.0,
+     1.0
+    ],
+    "sem": [
+     0.4,
+     0.6,
+     0.4
+    ],
+    "ent": [
+     0.6,
+     0.7,
+     0.6
+    ],
+    "judge": [
+     0.4,
+     0.4,
+     0.4
+    ]
+   },
+   "wrong": [
+    {
+     "j": 0,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.3666666667,
+     "ent": 0.4333333333,
+     "judge": 0.0666666667,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.3,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.4,
+       0.3,
+       0.6
+      ],
+      "judge": [
+       0.0,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 6,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.3666666667,
+     "ent": 0.3333333333,
+     "judge": 0.0333333333,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.3,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.4,
+       0.3,
+       0.3
+      ],
+      "judge": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 16,
+     "func": 0.5,
+     "dom": 0.2666666667,
+     "sem": 0.3666666667,
+     "ent": 0.6,
+     "judge": 0.1,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.2,
+       0.2,
+       0.4
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.3
+      ],
+      "ent": [
+       0.6,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.26648348569869995,
+   "sbert_wrong_mean": 0.1445087045431137
+  },
+  {
+   "i": 14,
+   "prompt": "For economic reasons, you wish to switch from regular phones to internet phone services. You want to know: the best internet phone services, the cheapest internet phone services, the providers of VOIP internet phone services, features that great VOIP services have, providers that offer free calls from the US to some European countries, expert reviews about VOIP providers.",
+   "domains": [
+    "getvoip.com",
+    "research.com",
+    "www.pcmag.com",
+    "technologyadvice.com",
+    "telecloud.net",
+    "www.globalcallforwarding.com",
+    "learn.g2.com",
+    "www.moontechnolabs.com",
+    "www.forbes.com",
+    "www.bing.com",
+    "www.futuremarketinsights.com",
+    "www.transparencymarketresearch.com",
+    "www.globaltechstack.com",
+    "www.nextiva.com",
+    "www.credenceresearch.com",
+    "www.calilio.com",
+    "electroiq.com",
+    "history.state.gov",
+    "dir.texas.gov",
+    "tfl.gov.uk",
+    "www.telecloudvoip.com",
+    "tech.co",
+    "www.electronicofficesystems.com",
+    "www.telecoms.com",
+    "telecoms.com",
+    "foi.tfl.gov.uk",
+    "www.gartner.com",
+    "esimdb.com",
+    "thematosoup.com",
+    "www.openphone.com",
+    "www.reddit.com",
+    "www.videosdk.live",
+    "www.cloudtalk.io",
+    "www.voiply.com",
+    "account.viber.com",
+    "www.voyced.eu",
+    "www.sec.gov",
+    "obkio.com",
+    "www.annualreports.com",
+    "www.pc.gov.au",
+    "101voice.com",
+    "www.voipfuture.com",
+    "netbeez.net",
+    "www.scorebuddyqa.com",
+    "www.liveagent.com",
+    "edisonnetworks.route22hosting.co.uk",
+    "www.techradar.com",
+    "fitsmallbusiness.com",
+    "www.researchgate.net",
+    "omdia.tech.informa.com",
+    "blog.telegeography.com",
+    "www.telecom-tariffs.co.uk",
+    "www.centurylink.com",
+    "www.broadbandsearch.net",
+    "sangoma.com",
+    "www.archivemarketresearch.com",
+    "www.oecd.org",
+    "www.fcc.gov",
+    "cerre.eu",
+    "www.globenewswire.com",
+    "www.ibisworld.com",
+    "www.coherentmarketinsights.com",
+    "worldpopulationreview.com",
+    "www.fortunebusinessinsights.com",
+    "en.wikipedia.org",
+    "www.researchandmarkets.com",
+    "transition.fcc.gov",
+    "www.itu.int",
+    "www.compcom.co.za",
+    "neilpatel.com",
+    "attractgroup.com",
+    "explodingtopics.com",
+    "www.perfectiongeeks.com",
+    "rtctek.com",
+    "callhippo.com",
+    "capsulecrm.com",
+    "www.sipalto.com",
+    "www.linkedin.com",
+    "www.geeksforgeeks.org",
+    "sea.pcmag.com",
+    "uk.pcmag.com",
+    "www.geelark.com",
+    "webrankedsolutions.com",
+    "www.ictinnovations.com"
+   ],
+   "released": {
+    "sbert": 0.4444584250450134,
+    "judge": 0.3,
+    "func": 0.8,
+    "dom": 0.6,
+    "sem": 0.5,
+    "ent": 0.7
+   },
+   "local_true": {
+    "func": 0.8,
+    "dom": 0.6333333333,
+    "sem": 0.5333333333,
+    "ent": 0.6333333333,
+    "judge": 0.4
+   },
+   "local_true_seeds": {
+    "func": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     0.7,
+     0.6,
+     0.6
+    ],
+    "sem": [
+     0.6,
+     0.5,
+     0.5
+    ],
+    "ent": [
+     0.5,
+     0.7,
+     0.7
+    ],
+    "judge": [
+     0.4,
+     0.4,
+     0.4
+    ]
+   },
+   "wrong": [
+    {
+     "j": 1,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.3666666667,
+     "ent": 0.5333333333,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.3,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.4,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 7,
+     "func": 0.4,
+     "dom": 0.3,
+     "sem": 0.4,
+     "ent": 0.5,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.5,
+       0.2,
+       0.5
+      ],
+      "dom": [
+       0.2,
+       0.5,
+       0.2
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.6,
+       0.3
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 17,
+     "func": 0.2,
+     "dom": 0.1666666667,
+     "sem": 0.1333333333,
+     "ent": 0.1,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.0,
+       0.0
+      ],
+      "sem": [
+       0.4,
+       0.0,
+       0.0
+      ],
+      "ent": [
+       0.3,
+       0.0,
+       0.0
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.44445839524269104,
+   "sbert_wrong_mean": -0.0033134898791710534
+  },
+  {
+   "i": 15,
+   "prompt": "In your attempt to get fit, you are looking for information on what possibilities (types of physical exercises, diets, etc...) will help you achieve your fitness goal. Find web pages about different weight loss possibilities.",
+   "domains": [
+    "jamanetwork.com",
+    "pmc.ncbi.nlm.nih.gov",
+    "www.sciencedirect.com",
+    "www.researchgate.net",
+    "www.mdpi.com",
+    "onlinelibrary.wiley.com",
+    "www.nature.com",
+    "bmjopensem.bmj.com",
+    "link.springer.com",
+    "www.gavinpublishers.com",
+    "www.frontiersin.org",
+    "www.lipidjournal.com",
+    "www.ncbi.nlm.nih.gov",
+    "pubmed.ncbi.nlm.nih.gov",
+    "bmcnutr.biomedcentral.com",
+    "clinicaltrials.ucsf.edu",
+    "cdr.lib.unc.edu",
+    "www.jomes.org",
+    "dmsjournal.biomedcentral.com",
+    "reporter.nih.gov",
+    "academic.oup.com",
+    "ijbnpa.biomedcentral.com",
+    "profiles.stanford.edu",
+    "www.amazon.com",
+    "advances.nutrition.org",
+    "www.cde.ca.gov",
+    "en.wikipedia.org",
+    "www.genome.gov",
+    "www.verywellhealth.com",
+    "www.youtube.com",
+    "www.eatingwell.com",
+    "inbodyasia.com",
+    "www.cambridge.org",
+    "bmcpublichealth.biomedcentral.com",
+    "nutritionj.biomedcentral.com",
+    "bmcsportsscimedrehabil.biomedcentral.com",
+    "translational-medicine.biomedcentral.com",
+    "journals.lww.com",
+    "acarepro.abbott.com",
+    "www.rapidinnovation.io",
+    "aaai.org",
+    "cris.unibo.it",
+    "www.aalpha.net",
+    "www.biz4group.com",
+    "www.tandfonline.com",
+    "bmcdigitalhealth.biomedcentral.com",
+    "aging.jmir.org",
+    "www.adgully.com",
+    "hr.lums.edu.pk"
+   ],
+   "released": {
+    "sbert": 0.3390057682991028,
+    "judge": 0.3,
+    "func": 0.5,
+    "dom": 0.8,
+    "sem": 0.5,
+    "ent": 0.6
+   },
+   "local_true": {
+    "func": 0.8,
+    "dom": 0.6333333333,
+    "sem": 0.5333333333,
+    "ent": 0.6333333333,
+    "judge": 0.4
+   },
+   "local_true_seeds": {
+    "func": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     0.7,
+     0.6,
+     0.6
+    ],
+    "sem": [
+     0.6,
+     0.5,
+     0.5
+    ],
+    "ent": [
+     0.5,
+     0.7,
+     0.7
+    ],
+    "judge": [
+     0.4,
+     0.4,
+     0.4
+    ]
+   },
+   "wrong": [
+    {
+     "j": 2,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.4666666667,
+     "ent": 0.6333333333,
+     "judge": 0.0666666667,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.6,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.7,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.0,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 8,
+     "func": 0.5,
+     "dom": 0.2,
+     "sem": 0.4666666667,
+     "ent": 0.5333333333,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "sem": [
+       0.4,
+       0.6,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.7,
+       0.3
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 18,
+     "func": 0.4,
+     "dom": 0.3333333333,
+     "sem": 0.4,
+     "ent": 0.5,
+     "judge": 0.2,
+     "seeds": {
+      "func": [
+       0.5,
+       0.2,
+       0.5
+      ],
+      "dom": [
+       0.3,
+       0.5,
+       0.2
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.3,
+       0.6
+      ],
+      "judge": [
+       0.4,
+       0.1,
+       0.1
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.3390060365200043,
+   "sbert_wrong_mean": 0.14014645914236704
+  },
+  {
+   "i": 16,
+   "prompt": "A friend has been complaining for months that she is unhappy with her life. She has also mentioned that she can't easily sleep at nights. You think that she may be suffering from depression. You want to understand if this is the case and how you could assist her in getting some help from medical professionals.",
+   "domains": [
+    "www.malacards.org",
+    "fevir.net",
+    "onlinelibrary.wiley.com",
+    "psychiatryonline.org",
+    "pmc.ncbi.nlm.nih.gov",
+    "www.ncbi.nlm.nih.gov",
+    "www.tandfonline.com",
+    "www.sciencedirect.com",
+    "www.cambridge.org",
+    "www.nature.com",
+    "www.rand.org",
+    "www.regulations.gov",
+    "cpcglobal.org",
+    "bhbusiness.com",
+    "www1.racgp.org.au",
+    "www.ibm.com",
+    "bmjopen.bmj.com",
+    "journals.plos.org",
+    "content.vu.edu.au",
+    "pubmed.ncbi.nlm.nih.gov",
+    "www.limbic-cenc.org",
+    "colab.ws",
+    "bmchealthservres.biomedcentral.com",
+    "jamanetwork.com",
+    "jcsm.aasm.org",
+    "effectivehealthcare.ahrq.gov",
+    "www.weforum.org",
+    "talk.collegeconfidential.com",
+    "www.healthquality.va.gov",
+    "cdn.clinicaltrials.gov",
+    "www.researchgate.net",
+    "link.springer.com",
+    "www.mdpi.com",
+    "www.eapm.eu.com",
+    "www.science.gov",
+    "www.zglyyx.com",
+    "www.psychiatry.org",
+    "nbcc.org",
+    "psychcentral.com",
+    "bmcpsychiatry.biomedcentral.com",
+    "www.zhihu.com",
+    "comorbidityguidelines.org.au",
+    "en.wikipedia.org",
+    "clinicaltrials.gov",
+    "www.news-medical.net",
+    "openarchive.ki.se",
+    "telehealth.org",
+    "www.ampsych.com.au",
+    "eprints.qut.edu.au",
+    "stat.as.uky.edu",
+    "researchers.mq.edu.au",
+    "mental.jmir.org",
+    "cervo.ulaval.ca",
+    "humanfactors.jmir.org",
+    "www.frontiersin.org",
+    "kar.kent.ac.uk"
+   ],
+   "released": {
+    "sbert": 0.19989421963691711,
+    "judge": 0.1,
+    "func": 0.8,
+    "dom": 0.8,
+    "sem": 0.5,
+    "ent": 0.6
+   },
+   "local_true": {
+    "func": 0.7,
+    "dom": 0.9333333333,
+    "sem": 0.5666666667,
+    "ent": 0.7,
+    "judge": 0.1
+   },
+   "local_true_seeds": {
+    "func": [
+     0.5,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     0.8,
+     1.0,
+     1.0
+    ],
+    "sem": [
+     0.6,
+     0.5,
+     0.6
+    ],
+    "ent": [
+     0.7,
+     0.7,
+     0.7
+    ],
+    "judge": [
+     0.1,
+     0.1,
+     0.1
+    ]
+   },
+   "wrong": [
+    {
+     "j": 3,
+     "func": 0.8,
+     "dom": 0.7,
+     "sem": 0.5,
+     "ent": 0.6666666667,
+     "judge": 0.0666666667,
+     "seeds": {
+      "func": [
+       0.8,
+       0.8,
+       0.8
+      ],
+      "dom": [
+       0.5,
+       1.0,
+       0.6
+      ],
+      "sem": [
+       0.4,
+       0.6,
+       0.5
+      ],
+      "ent": [
+       0.6,
+       0.7,
+       0.7
+      ],
+      "judge": [
+       0.0,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 9,
+     "func": 0.5,
+     "dom": 0.6333333333,
+     "sem": 0.4,
+     "ent": 0.4,
+     "judge": 0.0666666667,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.7,
+       0.6,
+       0.6
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.3,
+       0.3
+      ],
+      "judge": [
+       0.0,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 19,
+     "func": 0.3,
+     "dom": 0.6,
+     "sem": 0.2666666667,
+     "ent": 0.5,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.5
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.8
+      ],
+      "sem": [
+       0.3,
+       0.3,
+       0.2
+      ],
+      "ent": [
+       0.4,
+       0.4,
+       0.7
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.19989429414272308,
+   "sbert_wrong_mean": 0.06761180733640988
+  },
+  {
+   "i": 17,
+   "prompt": "Pseudocyesis is the appearance of clinical and/or subclinical signs and symptoms associated with pregnancy when the organism is not actually pregnant. What are the recent advances in understanding the causes of this disorder?",
+   "domains": [
+    "pmc.ncbi.nlm.nih.gov",
+    "europepmc.org",
+    "rbej.biomedcentral.com",
+    "www.ncbi.nlm.nih.gov",
+    "www.nature.com",
+    "www.researchgate.net",
+    "pubmed.ncbi.nlm.nih.gov",
+    "www.research.ed.ac.uk",
+    "www.osmosis.org",
+    "www.sciencedirect.com",
+    "www.uptodate.com",
+    "molmed.biomedcentral.com",
+    "lst.uk.ac.ir",
+    "my.clevelandclinic.org",
+    "www.psychiatrist.com",
+    "frontlinegenomics.com",
+    "www.researchsquare.com",
+    "www.medicoverhospitals.in",
+    "en.wikipedia.org",
+    "sc.edu",
+    "bmcgenomics.biomedcentral.com",
+    "journals.plos.org",
+    "genomemedicine.biomedcentral.com",
+    "jaapl.org",
+    "2.doramyclubtv.org",
+    "rosserials.tv",
+    "voenhronika.ru",
+    "www.glavbukh.ru",
+    "finuslugi.ru",
+    "www.malacards.org",
+    "www.scribd.com",
+    "www.endotext.org",
+    "link.springer.com",
+    "www.peeref.com",
+    "mentalhealthdaily.com",
+    "www.academia.edu",
+    "www.bmj.com",
+    "www.frontiersin.org",
+    "glavkniga.ru",
+    "onlinelibrary.wiley.com",
+    "grammarist.com",
+    "www.merriam-webster.com",
+    "www.verywellmind.com",
+    "bmcpsychiatry.biomedcentral.com",
+    "dictionary.cambridge.org",
+    "www.pimcuijpers.com",
+    "womensmentalhealth.org",
+    "obgyn.onlinelibrary.wiley.com",
+    "psychiatryonline.org",
+    "www.mdpi.com",
+    "escholarship.org",
+    "uu.diva-portal.org",
+    "reactome.org",
+    "genomebiology.biomedcentral.com",
+    "clinicalepigeneticsjournal.biomedcentral.com",
+    "elifesciences.org"
+   ],
+   "released": {
+    "sbert": 0.27186906337738037,
+    "judge": 0.0,
+    "func": 0.8,
+    "dom": 0.5,
+    "sem": 0.4,
+    "ent": 0.6
+   },
+   "local_true": {
+    "func": 0.5,
+    "dom": 0.8,
+    "sem": 0.4666666667,
+    "ent": 0.5333333333,
+    "judge": 0.2
+   },
+   "local_true_seeds": {
+    "func": [
+     0.5,
+     0.5,
+     0.5
+    ],
+    "dom": [
+     0.6,
+     0.8,
+     1.0
+    ],
+    "sem": [
+     0.4,
+     0.4,
+     0.6
+    ],
+    "ent": [
+     0.3,
+     0.6,
+     0.7
+    ],
+    "judge": [
+     0.4,
+     0.1,
+     0.1
+    ]
+   },
+   "wrong": [
+    {
+     "j": 0,
+     "func": 0.3,
+     "dom": 0.4,
+     "sem": 0.3666666667,
+     "ent": 0.3333333333,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.2,
+       0.5,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.2,
+       0.5
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.3
+      ],
+      "ent": [
+       0.3,
+       0.3,
+       0.4
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 4,
+     "func": 0.5,
+     "dom": 0.7666666667,
+     "sem": 0.4,
+     "ent": 0.6,
+     "judge": 0.1,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.7,
+       0.8,
+       0.8
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 10,
+     "func": 0.5,
+     "dom": 0.7666666667,
+     "sem": 0.4666666667,
+     "ent": 0.6666666667,
+     "judge": 0.1,
+     "seeds": {
+      "func": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.7,
+       0.8,
+       0.8
+      ],
+      "sem": [
+       0.6,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.8,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.2718692421913147,
+   "sbert_wrong_mean": 0.11718863062560558
+  },
+  {
+   "i": 18,
+   "prompt": "You are planning a winter vacation to the Pocono Mountains region in Pennsylvania in the US. Where will you stay? What will you do while there? How will you get there?",
+   "domains": [
+    "www.poconomountains.com",
+    "flutrackers.com",
+    "uvpublichealth.org",
+    "assets.simpleviewinc.com",
+    "monroecountypa.gov",
+    "ctemplar.com",
+    "www.igms.com",
+    "tableau.campus.pomona.edu",
+    "www.tripadvisor.com",
+    "dokumen.pub",
+    "www.hotelplanner.com",
+    "www.holidaykeepers.com",
+    "www.theautomaticearth.com",
+    "www.arc.gov",
+    "goingplacesfarandnear.com",
+    "www.forbes.com",
+    "www.berkspa.gov",
+    "www.puc.pa.gov",
+    "www.simpleviewinc.com",
+    "en.wikipedia.org",
+    "www.pa.gov",
+    "www.shandaken.gov",
+    "www.nepa-alliance.org",
+    "northerntier.org",
+    "library.oapen.org",
+    "issuu.com",
+    "poconovacationhomesales.com",
+    "airbtics.com",
+    "www.thektcteam.com",
+    "www.airroi.com",
+    "www.poconomountainrentals.com",
+    "poconosvro.wildapricot.org",
+    "str.com",
+    "www.rural.pa.gov",
+    "resort-alliance.com",
+    "www.fmc.gov",
+    "www.national.edu",
+    "www.pacodeandbulletin.gov",
+    "www.poconorecord.com",
+    "gis.penndot.pa.gov",
+    "www.penndot.pa.gov",
+    "survey123.arcgis.com",
+    "cleancities.energy.gov",
+    "www.monroecounty.gov",
+    "apps.ecology.wa.gov",
+    "frontpage.gcsu.edu",
+    "mediaimpact.issuelab.org",
+    "www.stormskiing.com",
+    "www.expedia.com",
+    "www.skibluemt.com",
+    "www.imdb.com",
+    "cwconline.org",
+    "www08.wellsfargomedia.com",
+    "fancons.com"
+   ],
+   "released": {
+    "sbert": 0.7688665390014648,
+    "judge": 0.9,
+    "func": 0.8,
+    "dom": 0.8,
+    "sem": 0.6,
+    "ent": 0.7
+   },
+   "local_true": {
+    "func": 0.8,
+    "dom": 1.0,
+    "sem": 0.6166666667,
+    "ent": 0.7333333333,
+    "judge": 0.8333333333
+   },
+   "local_true_seeds": {
+    "func": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "sem": [
+     0.75,
+     0.5,
+     0.6
+    ],
+    "ent": [
+     0.8,
+     0.7,
+     0.7
+    ],
+    "judge": [
+     0.9,
+     0.8,
+     0.8
+    ]
+   },
+   "wrong": [
+    {
+     "j": 1,
+     "func": 0.7,
+     "dom": 1.0,
+     "sem": 0.5666666667,
+     "ent": 0.7,
+     "judge": 0.2,
+     "seeds": {
+      "func": [
+       0.5,
+       0.8,
+       0.8
+      ],
+      "dom": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "sem": [
+       0.6,
+       0.6,
+       0.5
+      ],
+      "ent": [
+       0.7,
+       0.7,
+       0.7
+      ],
+      "judge": [
+       0.4,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 5,
+     "func": 0.7,
+     "dom": 0.6333333333,
+     "sem": 0.5666666667,
+     "ent": 0.7,
+     "judge": 0.1,
+     "seeds": {
+      "func": [
+       0.8,
+       0.8,
+       0.5
+      ],
+      "dom": [
+       0.5,
+       0.6,
+       0.8
+      ],
+      "sem": [
+       0.6,
+       0.5,
+       0.6
+      ],
+      "ent": [
+       0.7,
+       0.7,
+       0.7
+      ],
+      "judge": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     }
+    },
+    {
+     "j": 11,
+     "func": 0.4,
+     "dom": 0.7,
+     "sem": 0.4666666667,
+     "ent": 0.5333333333,
+     "judge": 0.1,
+     "seeds": {
+      "func": [
+       0.2,
+       0.5,
+       0.5
+      ],
+      "dom": [
+       0.5,
+       0.8,
+       0.8
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.6
+      ],
+      "ent": [
+       0.3,
+       0.6,
+       0.7
+      ],
+      "judge": [
+       0.1,
+       0.1,
+       0.1
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.7688664197921753,
+   "sbert_wrong_mean": 0.13470687344670296
+  },
+  {
+   "i": 19,
+   "prompt": "You have decided that you want to reduce the use of air conditioning in your house. You've thought that if you could protect the roof being overly hot due to sun exposure, you could keep the house temperature low without the excessive use of air conditioning. Find information of whether this is possible and how it could be done.",
+   "domains": [
+    "agupubs.onlinelibrary.wiley.com",
+    "www.researchgate.net",
+    "www.epa.gov",
+    "www.sciencedirect.com",
+    "www.oecd.org",
+    "www.iea.org",
+    "www.aksharhvac.com",
+    "www.energy.ca.gov",
+    "www.unsw.edu.au",
+    "www.osti.gov",
+    "www.nature.com",
+    "www.energycodes.gov",
+    "iea.blob.core.windows.net",
+    "www.mdpi.com",
+    "www.jchs.harvard.edu",
+    "codes.iccsafe.org",
+    "www.durablecoolroofs.com",
+    "www.energy.gov",
+    "www.yelp.com",
+    "sdhc.org",
+    "newbuildings.org",
+    "aiacalifornia.org",
+    "heatisland.lbl.gov",
+    "orem.gov",
+    "en.wikipedia.org",
+    "www.sundbergolpinmortuary.com",
+    "coolcolors.lbl.gov",
+    "thetouristchecklist.com",
+    "www.energy-transitions.org",
+    "orem.us",
+    "www.frontiersin.org",
+    "edgebuildings.com",
+    "coolroofs.org",
+    "www.berridge.com",
+    "www.kanekaenergysolutions.com",
+    "iibec.org",
+    "www.energysage.com",
+    "www.usgbc.org",
+    "www.ecowatch.com",
+    "neotechcoatings.com",
+    "www.owenscorning.com",
+    "esci-ksp.org",
+    "www.michigan.gov",
+    "www.energy-seal.com",
+    "www.aceee.org",
+    "pmc.ncbi.nlm.nih.gov",
+    "www.collinsdictionary.com",
+    "www.thefreedictionary.com",
+    "dictionary.cambridge.org",
+    "www.merriam-webster.com",
+    "www.askdifference.com",
+    "midwestatticsolutions.com",
+    "idus.us.es",
+    "theses.lib.polyu.edu.hk",
+    "coolcalifornia.arb.ca.gov",
+    "climate-xchange.org",
+    "www.scotiabank.com",
+    "cove.inc",
+    "salus.global",
+    "www.energystar.gov",
+    "globalabc.org",
+    "koreascience.or.kr",
+    "www.federalregister.gov",
+    "www.mckinsey.com",
+    "about.bankofamerica.com",
+    "aseanenergy.org",
+    "www.cfr.org",
+    "www.capitala.com"
+   ],
+   "released": {
+    "sbert": 0.5187233686447144,
+    "judge": 0.8,
+    "func": 0.8,
+    "dom": 0.6,
+    "sem": 0.5,
+    "ent": 0.7
+   },
+   "local_true": {
+    "func": 0.8,
+    "dom": 0.9,
+    "sem": 0.5666666667,
+    "ent": 0.6,
+    "judge": 0.6666666667
+   },
+   "local_true_seeds": {
+    "func": [
+     0.8,
+     0.8,
+     0.8
+    ],
+    "dom": [
+     1.0,
+     0.7,
+     1.0
+    ],
+    "sem": [
+     0.5,
+     0.6,
+     0.6
+    ],
+    "ent": [
+     0.6,
+     0.5,
+     0.7
+    ],
+    "judge": [
+     0.6,
+     0.7,
+     0.7
+    ]
+   },
+   "wrong": [
+    {
+     "j": 2,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.4,
+     "ent": 0.6,
+     "judge": 0.0333333333,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.4,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.6,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 6,
+     "func": 0.3,
+     "dom": 0.4,
+     "sem": 0.3333333333,
+     "ent": 0.3666666667,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.5,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.2,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.4,
+       0.3,
+       0.3
+      ],
+      "ent": [
+       0.3,
+       0.4,
+       0.4
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    },
+    {
+     "j": 12,
+     "func": 0.2,
+     "dom": 0.5,
+     "sem": 0.3666666667,
+     "ent": 0.5333333333,
+     "judge": 0.0,
+     "seeds": {
+      "func": [
+       0.2,
+       0.2,
+       0.2
+      ],
+      "dom": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "sem": [
+       0.3,
+       0.4,
+       0.4
+      ],
+      "ent": [
+       0.4,
+       0.6,
+       0.6
+      ],
+      "judge": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "sbert_true": 0.51872318983078,
+   "sbert_wrong_mean": 0.009797640144824982
+  }
+ ],
+ "scorer": {
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "options": {
+   "temperature": 0.3,
+   "num_predict": 800,
+   "num_ctx": 8192
+  },
+  "judge_template_sha256": "f4b7a770c9f720b10ef45cfad6cf3aaa1f7ee473a382991f5391ad2d16ddd303",
+  "obels_template_sha256": "fce2c23aa1cb93d275635ccc7b1656e775b423866dc37526f49af4fa892be28d"
+ },
+ "sources": {
+  "traces": {
+   "dataset": "https://huggingface.co/datasets/juniworld/prompt_inference_traces",
+   "revision": "dd1e0a53fa1bf85edc28efe505d3ae8301beaa56",
+   "config": "SESSION14_gpt4",
+   "split": "test",
+   "license": "MIT",
+   "parquet_sha256": "72692170081e57a50f5134ee180aafd03ed839bceb98450d730f37cb6095e520"
+  },
+  "scores": {
+   "repository": "https://github.com/umass-aisec/wra",
+   "commit": "bb4fccf43243e363264ebbce5413bbde1d547cc6",
+   "path": "prompt_reconstruction/results/GPT-Researcher/gpt-4o_normal_domain_1.0_5_random_random/results_reconstructed_Evaluation Set - SESSION14-GR-GPT4.csv",
+   "sha256": "0f424df9187c09308b29b7122365d7bc422357ab656075ca962d219738a477bf",
+   "note": "scores only; the reconstruction text is not copied because the repository has no licence"
+  },
+  "redaction": {
+   "email": 0,
+   "phone": 0,
+   "name": 0,
+   "method": "email and phone patterns removed automatically; full personal names checked by reading every prompt and domain"
+  }
+ },
+ "validations": [
+  "amend2-a3-validation.json",
+  "amend2-rerun1-fill-validation.json",
+  "amend2-rerun1-validation.json",
+  "amend2-validation.json",
+  "extension-validation.json",
+  "pooled-validation.json",
+  "sbert-validation.json"
+ ],
+ "inputs_checked": [
+  "results/runs/run1/analysis-1.json",
+  "results/runs/run1/analysis-2.json",
+  "results/runs/run1/baseline.json",
+  "results/runs/run1/meta-1796761948.json",
+  "results/runs/run1/meta-1796800566.json",
+  "results/runs/run1/meta-1796813942.json",
+  "results/runs/run1/progress.jsonl",
+  "results/runs/run1/sbert.json"
+ ],
+ "data_sha256": "5ed5fbfa3f63454124ec1df3589aa6dcf8eb721e244b1f07a42f8063d3d9af3d"
+}

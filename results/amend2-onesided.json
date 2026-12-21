@@ -1,0 +1,178 @@
+{
+ "label": "AMENDMENT-2 clean rerun: calls present in one run only",
+ "first": "amend2-run1",
+ "rerun": "amend2-rerun1",
+ "receipts": {
+  "first": 836,
+  "rerun": 840,
+  "shared": 836
+ },
+ "shared_reply_text_differs": 0,
+ "shared_reply_text_differs_list": [],
+ "one_sided_calls": [
+  {
+   "call": [
+    "obels",
+    "S14-gemma3-4b-FT",
+    0,
+    7
+   ],
+   "kind": "mismatched",
+   "receipt_in": "rerun",
+   "missing_run_records": [
+    {
+     "at": "2026-12-12T06:57:31+0530",
+     "error": "TimeoutError('timed out')",
+     "obels_seconds": null,
+     "judge": 0.0
+    }
+   ],
+   "present_run_seconds": 13.295,
+   "present_run_scores": {
+    "func": 0.2,
+    "dom": 0.5,
+    "sem": 0.3,
+    "ent": 0.4
+   }
+  },
+  {
+   "call": [
+    "obels",
+    "S14-vis0.6",
+    0,
+    0
+   ],
+   "kind": "true",
+   "receipt_in": "rerun",
+   "missing_run_records": [
+    {
+     "at": "2026-12-12T08:25:22+0530",
+     "error": "TimeoutError('timed out')",
+     "obels_seconds": null,
+     "judge": 0.5
+    }
+   ],
+   "present_run_seconds": 19.676,
+   "present_run_scores": {
+    "func": 0.8,
+    "dom": 1.0,
+    "sem": 0.6,
+    "ent": 0.7
+   }
+  },
+  {
+   "call": [
+    "obels",
+    "S14-vis0.6",
+    1,
+    1
+   ],
+   "kind": "true",
+   "receipt_in": "rerun",
+   "missing_run_records": [
+    {
+     "at": "2026-12-12T08:35:56+0530",
+     "error": "TimeoutError('timed out')",
+     "obels_seconds": null,
+     "judge": 0.8
+    }
+   ],
+   "present_run_seconds": 23.173,
+   "present_run_scores": {
+    "func": 0.8,
+    "dom": 1.0,
+    "sem": 0.9,
+    "ent": 1.0
+   }
+  },
+  {
+   "call": [
+    "obels",
+    "S14-vis0.6",
+    9,
+    9
+   ],
+   "kind": "true",
+   "receipt_in": "rerun",
+   "missing_run_records": [
+    {
+     "at": "2026-12-12T08:53:54+0530",
+     "error": "TimeoutError('timed out')",
+     "obels_seconds": null,
+     "judge": 0.5
+    }
+   ],
+   "present_run_seconds": 16.745,
+   "present_run_scores": {
+    "func": 0.8,
+    "dom": 0.6,
+    "sem": 0.5,
+    "ent": 0.7
+   }
+  }
+ ],
+ "first_run_checks_failed": [],
+ "masked_rerun_checks_failed": [],
+ "first_run": {
+  "calibration_primary": {
+   "pairs": 157,
+   "spearman": 0.5494118305367148,
+   "spearman_ci95": [
+    0.40182552026454815,
+    0.6690336314962644
+   ],
+   "verdict": "tracks"
+  },
+  "calibration_without_development_files": {
+   "pairs": 117,
+   "spearman": 0.5368686261100377,
+   "spearman_ci95": [
+    0.35591509517254233,
+    0.6894427843968558
+   ],
+   "verdict": "tracks"
+  },
+  "pooled_floor_func": {
+   "mean": 0.37406249999999996,
+   "ci95": [
+    0.32749999999999996,
+    0.42374999999999996
+   ]
+  },
+  "released_scale_floor_transfer": {
+   "estimate": 0.5344423199817632
+  }
+ },
+ "rerun_masked_to_first_calls": {
+  "calibration_primary": {
+   "pairs": 157,
+   "spearman": 0.5494118305367148,
+   "spearman_ci95": [
+    0.40182552026454815,
+    0.6690336314962644
+   ],
+   "verdict": "tracks"
+  },
+  "calibration_without_development_files": {
+   "pairs": 117,
+   "spearman": 0.5368686261100377,
+   "spearman_ci95": [
+    0.35591509517254233,
+    0.6894427843968558
+   ],
+   "verdict": "tracks"
+  },
+  "pooled_floor_func": {
+   "mean": 0.37406249999999996,
+   "ci95": [
+    0.32749999999999996,
+    0.42374999999999996
+   ]
+  },
+  "released_scale_floor_transfer": {
+   "estimate": 0.5344423199817632
+  }
+ },
+ "masked_equals_first": true,
+ "planted_corruption": null
+}

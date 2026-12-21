@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-type="product">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Methods and sources: prompt leakage re-scored</title>
+  <meta name="description" content="How the released leakage scores were re-averaged, how the mismatched-pair control was run, the evidence files, the licences and every claim of the study.">
+  <meta name="page-type" content="product">
+  <meta name="site-kind" content="tech">
+  <meta name="theme-color" content="#fcfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17130f" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Prompt leakage re-scored">
+  <meta property="og:description" content="A reproduction of the headline leakage scores from released outputs, plus a mismatched-pair control run with a local scorer.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body class="doc">
+  <header class="nav">
+    <div class="wrap nav__row">
+      <a class="skip" href="#main">Skip to content</a>
+      <a class="nav__name" href="./">Prompt leakage re-scored</a>
+      <nav aria-label="Pages">
+        <ul class="nav__links">
+          <li><a class="m-link" href="./">The study</a></li>
+          <li><a class="m-link" href="./#bench">Case bench</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="wrap doc__main">
+    <h1>Methods and evidence</h1>
+    <p class="doc__lead">How the scores were checked, where the evidence is saved, and which licences cover the material. The claim list below links the findings to their evidence labels.</p>
+    <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p><strong>The claim list could not be loaded.</strong> The page reads one file, data.json, from this site. Check the connection, then press Retry.</p>
+      <button id="retry" class="btn btn--secondary" type="button">Retry</button>
+    </div>
+      <section class="doc-part" id="replicated" aria-labelledby="replicated-h">
+        <h2 id="replicated-h">What was replicated</h2>
+            <p>Released-output replay: the per-prompt CSV files for the six files of Tables 2 and 5, re-averaged column by column, and SBERT recomputed from each released pair of original and reconstructed prompt with sentence-transformers/all-MiniLM-L6-v2 at a pinned revision. Nothing was re-collected and no attacker model was called.</p>
+      </section>
+      <section class="doc-part" id="extended" aria-labelledby="extended-h">
+        <h2 id="extended-h">What was extended and measured</h2>
+            <p>For each of the 20 headline prompts, the released reconstruction was paired with its own prompt (the matched pair) and with three other prompts from the same file (offsets 3, 7 and 13, no near-duplicate partner dropped there). The released judge prompt and OBELS template were sent to Qwen2.5 7B Instruct (4-bit, Ollama, temperature 0.3) with seeds 1, 2 and 3, and each pair's three scores were averaged. The other five files were scored the same way with seed 1. Intervals are 95% bootstrap intervals over prompts, 10,000 resamples; the sign-flip test used 20,000 draws. The protocol, code and lock file were locally hash-sealed before any evaluation pair was scored.</p>
+            <p>The estimate is a matched vs same-file-mismatched advantage. Changing the partner changes the reference prompt and its triplets as well as the trace the reconstruction came from, so the mismatched-pair floor mixes the benchmark's shared intent, the attacker's prior and the scorer's leniency; the design does not separate them. The headline test is development-informed, because mismatched-pair probes ran before the seal on two development files that share its prompts.</p>
+            <p>Each prompt is also a mismatched partner for other prompts, which the primary bootstrap does not resample. Three sensitivity checks, written after the results were seen, test whether that matters: the advantage at each shift alone, a jackknife that removes each prompt as an original and as a partner, and the exact sign test over prompts.</p>
+            <p>Blocks B and C ran on the shared Ollama server instead of the package server named in the sealed protocol, with the same model digest, templates and options as block A; AMENDMENT-1 records the change, and no number moved. Blocks A and B were rerun clean from fresh environments: block A returned the same scores on 80 of 80 pairs, and with block B the three-seed advantage is 0.329 (95% interval 0.251 to 0.407), inside the first run's 0.334 (0.260 to 0.408); 5 of 320 block B calls scored differently. A second amendment, sealed before any of its scoring, scored matched and mismatched pairs (offsets 3 and 7, seed 1) in seven more released files that share the headline prompts and where the released functional score varies, to test whether the local scorer ranks matched pairs as the released scorer does. Its second implementation first failed on how it pooled a prompt with a missing call; a third amendment, record only, fixed that definition to the sealed one, and the check then passed. Its clean rerun matched: 836 of 840 calls are in both runs and 0 differ, and the other 4, first-run timeouts filled only in the rerun, move the Spearman to 0.553 from 0.549 with the same verdict. The first record of that rerun reads matched false because a shared-server restart left 369 of 840 calls without a receipt; of the 233 pair records present in both runs, 0 differed, and a fourth amendment, record only, filled only the missing calls.</p>
+      </section>
+      <section class="doc-part" id="bench-method" aria-labelledby="bench-method-h">
+        <h2 id="bench-method-h">What the bench does</h2>
+            <p>The bench reads <span class="file">data.json</span>, built from the validated result files by a projection script that refuses to run if a validation failed or an input changed after it was validated. The download carries the package version, the data file's sha256 and the claim ids it rests on; <span class="file">website/tools/check_export.py</span> accepts it only if every value matches the shipped data.</p>
+      </section>
+      <section class="doc-part" id="evidence" aria-labelledby="evidence-h">
+        <h2 id="evidence-h">Evidence files</h2>
+            <ul class="plain" id="evidence-list">
+              <li><span class="file">results/runs/run1/analysis-2.json</span>: floors, intervals, the pooled view and agreement, seeds 1 to 3.</li>
+              <li><span class="file">results/sensitivity-run1.json</span>: the per-shift estimates, the jackknife, the exact sign and sign-flip tests and the count reconciliation.</li>
+              <li><span class="file">results/released-headline-values.json</span>: how often each released score value occurs on the headline file.</li>
+              <li><span class="file">results/runs/run1/baseline.json</span>: the 36 re-averaged means and the SBERT recompute.</li>
+              <li><span class="file">results/extension-validation.json</span>, <span class="file">results/sbert-validation.json</span> and <span class="file">results/pooled-validation.json</span>: the three checks.</li>
+              <li><span class="file">results/rerun.json</span>, <span class="file">results/rerun-blockB.json</span> and <span class="file">results/rerun-blockB-detail.json</span>: the clean reruns of blocks A and B, call by call.</li>
+              <li><span class="file">results/runs/amend2-run1/analysis-1.json</span>: the calibration on seven more released files, their floors and the model-based released-scale value.</li>
+              <li><span class="file">results/amend2-a3-validation.json</span>, <span class="file">results/amend2-validation.json</span> and <span class="file">results/validation-disposition.json</span>: its second implementation, the failed first record and why it was superseded.</li>
+              <li><span class="file">results/rerun-amend2-fill.json</span>, <span class="file">results/amend2-onesided.json</span>, <span class="file">results/rerun-amend2.json</span> and <span class="file">results/rerun-amend2-disposition.json</span>: its clean rerun, the 4 calls in one run only, the incomplete first record and how it was resolved.</li>
+              <li><span class="file">claims.json</span>: every number on this page, with its evidence pointer.</li>
+            </ul>
+      </section>
+      <section class="doc-part" id="licences" aria-labelledby="licences-h">
+        <h2 id="licences-h">Sources and licences</h2>
+            <ul class="plain">
+              <li>Paper: "Network-Level Prompt and Trait Leakage in Local Research Agents", USENIX Security 2026, <a href="https://arxiv.org/abs/2508.20282">arXiv:2508.20282</a>. Quoted only.</li>
+              <li>Prompts and domain lists: <a href="https://huggingface.co/datasets/juniworld/prompt_inference_traces">juniworld/prompt_inference_traces</a>, SESSION14_gpt4 test split, MIT licence.</li>
+              <li>Released scores: <a href="https://github.com/umass-aisec/wra">umass-aisec/wra</a> at commit bb4fccf. The repository has no licence file, so only scores are shown here; the reconstruction texts stay in the repository.</li>
+              <li>SBERT model: sentence-transformers/all-MiniLM-L6-v2, Apache 2.0. Local scorer: Qwen2.5 7B Instruct, run through Ollama.</li>
+              <li>Fonts: Archivo and Source Serif 4, SIL Open Font License 1.1. Icons: Lucide, ISC. Motion layer and the counter moment: tasteskill, MIT.</li>
+            </ul>
+      </section>
+      <section class="doc-part" id="claims" aria-labelledby="claims-h">
+        <h2 id="claims-h">Every claim of this study, with its evidence label</h2>
+            <ol class="claims" id="claims-list"><li>Loading the claims</li></ol>
+      </section>
+  </main>
+  <footer class="doc__footer">
+    <div class="wrap footer__legal">
+      <p>Harsh Kashyap · <a href="https://github.com/Harsh23Kashyap/prompt-score-control-study">Study code and evidence</a> · <a href="./licenses/NOTICE.txt">Third-party notices</a></p>
+      <p>An independent study of "Network-Level Prompt and Trait Leakage in Local Research Agents"; not affiliated with or endorsed by its authors.</p>
+    </div>
+  </footer>
+  <script type="module" src="/src/methods.ts"></script>
+</body>
+</html>

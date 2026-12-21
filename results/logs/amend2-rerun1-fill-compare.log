@@ -1,0 +1,21 @@
+{
+ "matched": true,
+ "per_call_identical": false,
+ "calls_compared": 836,
+ "calls_differing": 0,
+ "primary": {
+  "first": 0.5494118305367148,
+  "first_ci95": [
+   0.40182552026454815,
+   0.6690336314962644
+  ],
+  "first_verdict": "tracks",
+  "rerun": 0.5531586541373,
+  "rerun_ci95": [
+   0.4088489945487235,
+   0.6710784073031854
+  ],
+  "rerun_verdict": "tracks",
+  "rerun_inside_first_interval": true
+ }
+}

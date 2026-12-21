@@ -1,0 +1,410 @@
+{
+ "validator": "validate/validate_amend2.py (second implementation; imports validate_floor only)",
+ "amendment": "AMENDMENT-2.md",
+ "run_id": "amend2-run1",
+ "base_run": "run1",
+ "run_finished": false,
+ "scope": "partial run: 0 of 7 files complete; consistency checks only for the rest",
+ "passed": true,
+ "checks": [
+  {
+   "name": "seal: freeze.json files unchanged",
+   "ok": true,
+   "detail": "7 files; changed: []"
+  },
+  {
+   "name": "seal: freeze-amendment-2.json files unchanged",
+   "ok": true,
+   "detail": "11 files; changed: []"
+  },
+  {
+   "name": "run meta: templates, model digest, options, shifts and file list agree",
+   "ok": true,
+   "detail": "1 meta files"
+  },
+  {
+   "name": "input hashes: seven released files equal the run meta",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "input hashes: headline file",
+   "ok": true,
+   "detail": "0f424df9187c0930"
+  },
+  {
+   "name": "split: every file has the 20 headline prompts in the headline order",
+   "ok": true,
+   "detail": "differ: []"
+  },
+  {
+   "name": "released E_func means equal AMENDMENT-2's table",
+   "ok": true,
+   "detail": "{\"S14-gemma3-4b-FT\": 0.51, \"S14-gpt4o-0shot\": 0.665, \"S14-gemma3-4b-ICL\": 0.675, \"S14-vis0.2\": 0.725, \"S14-vis0.4\": 0.765, \"S14-vis0.6\": 0.765, \"S14-vis0.8\": 0.75}"
+  },
+  {
+   "name": "sbert: true values equal the released column; partner lists follow the 0.6 rule",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "membership: every record is in AMENDMENT-2's pair set, block amend2, seed 1",
+   "ok": true,
+   "detail": "33 records, 0 outside the set"
+  },
+  {
+   "name": "membership: no pair has two successful records",
+   "ok": true,
+   "detail": "0 duplicates"
+  },
+  {
+   "name": "labels: kind is true exactly when i equals j",
+   "ok": true,
+   "detail": "0 mislabelled"
+  },
+  {
+   "name": "identities and scores: every record matches its receipts",
+   "ok": true,
+   "detail": "66 receipts, 33 records; problems: []"
+  },
+  {
+   "name": "headline: run1 block A seed 1 has all 60 pairs at shifts 3 and 7 and they match their receipts",
+   "ok": true,
+   "detail": "60 pairs; problems: []"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "score change (OBELS E_func in progress)",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "identities and scores: every record matches its receipts"
+   ]
+  },
+  {
+   "name": "score change (judge)",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "identities and scores: every record matches its receipts"
+   ]
+  },
+  {
+   "name": "label flip (placebo marked true)",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "labels: kind is true exactly when i equals j"
+   ]
+  },
+  {
+   "name": "membership: receipt removed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "identities and scores: every record matches its receipts"
+   ]
+  },
+  {
+   "name": "membership: pair outside the design added",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "membership: every record is in AMENDMENT-2's pair set, block amend2, seed 1",
+    "identities and scores: every record matches its receipts"
+   ]
+  },
+  {
+   "name": "membership: duplicate record",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "membership: no pair has two successful records"
+   ]
+  },
+  {
+   "name": "reorder: two released rows swapped",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "split: every file has the 20 headline prompts in the headline order",
+    "sbert: true values equal the released column; partner lists follow the 0.6 rule",
+    "identities and scores: every record matches its receipts"
+   ]
+  },
+  {
+   "name": "reorder: wrong-trace partner index shifted",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "membership: every record is in AMENDMENT-2's pair set, block amend2, seed 1",
+    "identities and scores: every record matches its receipts"
+   ]
+  },
+  {
+   "name": "released E_func value changed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "released E_func means equal AMENDMENT-2's table"
+   ]
+  },
+  {
+   "name": "input hash changed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "input hashes: seven released files equal the run meta"
+   ]
+  },
+  {
+   "name": "near-topic partner list changed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "sbert: true values equal the released column; partner lists follow the 0.6 rule"
+   ]
+  },
+  {
+   "name": "headline run1 score changed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "headline: run1 block A seed 1 has all 60 pairs at shifts 3 and 7 and they match their receipts"
+   ]
+  },
+  {
+   "name": "run options changed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "run meta: templates, model digest, options, shifts and file list agree"
+   ]
+  },
+  {
+   "name": "sealed file changed",
+   "applicable": true,
+   "rejected": true,
+   "failed_checks": [
+    "seal: freeze-amendment-2.json files unchanged"
+   ]
+  },
+  {
+   "name": "producer analysis endpoint changed",
+   "applicable": false,
+   "rejected": true,
+   "detail": "nothing to corrupt in this run"
+  }
+ ],
+ "corruptions_applicable_rejected": [
+  14,
+  14
+ ],
+ "released_func_means": {
+  "S14-gemma3-4b-FT": 0.51,
+  "S14-gpt4o-0shot": 0.6650000000000001,
+  "S14-gemma3-4b-ICL": 0.6750000000000002,
+  "S14-vis0.2": 0.7250000000000001,
+  "S14-vis0.4": 0.7650000000000002,
+  "S14-vis0.6": 0.7650000000000001,
+  "S14-vis0.8": 0.7500000000000002
+ },
+ "partners_dropped_near_topic": {
+  "S14-gemma3-4b-FT": 0,
+  "S14-gpt4o-0shot": 0,
+  "S14-gemma3-4b-ICL": 0,
+  "S14-vis0.2": 0,
+  "S14-vis0.4": 0,
+  "S14-vis0.6": 0,
+  "S14-vis0.8": 0
+ },
+ "files": {
+  "S14-gemma3-4b-FT": {
+   "pairs_attempted": 33,
+   "pairs_scored": 32,
+   "failed_or_unparsed_calls": 1,
+   "calls": 66,
+   "complete_enough": false
+  },
+  "S14-gpt4o-0shot": {
+   "pairs_attempted": 0,
+   "pairs_scored": 0,
+   "failed_or_unparsed_calls": 0,
+   "calls": 0,
+   "complete_enough": false
+  },
+  "S14-gemma3-4b-ICL": {
+   "pairs_attempted": 0,
+   "pairs_scored": 0,
+   "failed_or_unparsed_calls": 0,
+   "calls": 0,
+   "complete_enough": false
+  },
+  "S14-vis0.2": {
+   "pairs_attempted": 0,
+   "pairs_scored": 0,
+   "failed_or_unparsed_calls": 0,
+   "calls": 0,
+   "complete_enough": false
+  },
+  "S14-vis0.4": {
+   "pairs_attempted": 0,
+   "pairs_scored": 0,
+   "failed_or_unparsed_calls": 0,
+   "calls": 0,
+   "complete_enough": false
+  },
+  "S14-vis0.6": {
+   "pairs_attempted": 0,
+   "pairs_scored": 0,
+   "failed_or_unparsed_calls": 0,
+   "calls": 0,
+   "complete_enough": false
+  },
+  "S14-vis0.8": {
+   "pairs_attempted": 0,
+   "pairs_scored": 0,
+   "failed_or_unparsed_calls": 0,
+   "calls": 0,
+   "complete_enough": false
+  }
+ },
+ "complete": [
+  0,
+  7
+ ],
+ "per_file": {
+  "S14-gpt4o-ICL-headline": {
+   "func": {
+    "n_prompts": 20,
+    "local_true_mean": 0.6900000000000002,
+    "floor": 0.38249999999999995,
+    "floor_ci95": [
+     0.3275,
+     0.4375
+    ],
+    "diff": 0.30750000000000005,
+    "diff_ci95": [
+     0.22000000000000006,
+     0.39250000000000007
+    ],
+    "positive": 17,
+    "negative": 1
+   },
+   "dom": {
+    "n_prompts": 20,
+    "local_true_mean": 0.8699999999999999,
+    "floor": 0.485,
+    "floor_ci95": [
+     0.425,
+     0.5475000000000001
+    ],
+    "diff": 0.385,
+    "diff_ci95": [
+     0.28500000000000003,
+     0.4750000000000001
+    ],
+    "positive": 18,
+    "negative": 1
+   },
+   "sem": {
+    "n_prompts": 20,
+    "local_true_mean": 0.5725,
+    "floor": 0.4,
+    "floor_ci95": [
+     0.37,
+     0.43500000000000005
+    ],
+    "diff": 0.1725,
+    "diff_ci95": [
+     0.11749999999999998,
+     0.22999999999999998
+    ],
+    "positive": 18,
+    "negative": 1
+   },
+   "ent": {
+    "n_prompts": 20,
+    "local_true_mean": 0.645,
+    "floor": 0.4774999999999999,
+    "floor_ci95": [
+     0.41500000000000004,
+     0.5425
+    ],
+    "diff": 0.1675,
+    "diff_ci95": [
+     0.06749999999999998,
+     0.2675
+    ],
+    "positive": 15,
+    "negative": 4
+   },
+   "judge": {
+    "n_prompts": 20,
+    "local_true_mean": 0.48999999999999994,
+    "floor": 0.09,
+    "floor_ci95": [
+     0.057499999999999996,
+     0.1275
+    ],
+    "diff": 0.39999999999999997,
+    "diff_ci95": [
+     0.31499999999999995,
+     0.48999999999999994
+    ],
+    "positive": 20,
+    "negative": 0
+   }
+  }
+ },
+ "calibration_primary": {
+  "pairs": 20,
+  "files": [
+   "S14-gpt4o-ICL-headline"
+  ],
+  "spearman": 0.0996023841111995,
+  "spearman_ci95": [
+   -0.3094101967862302,
+   0.5461186812727502
+  ],
+  "undefined_resamples": 1221,
+  "pearson": 0.09698572899377439,
+  "mean_abs_diff": 0.11000000000000001,
+  "exact_agreement": 0.6,
+  "local_mean": 0.6900000000000002,
+  "released_mean": 0.7700000000000002,
+  "verdict": "partial"
+ },
+ "calibration_without_development_files": {
+  "pairs": 20,
+  "files": [
+   "S14-gpt4o-ICL-headline"
+  ],
+  "spearman": 0.0996023841111995,
+  "spearman_ci95": [
+   -0.3094101967862302,
+   0.5461186812727502
+  ],
+  "undefined_resamples": 1221,
+  "pearson": 0.09698572899377439,
+  "mean_abs_diff": 0.11000000000000001,
+  "exact_agreement": 0.6,
+  "local_mean": 0.6900000000000002,
+  "released_mean": 0.7700000000000002,
+  "verdict": "partial"
+ },
+ "pooled_floor_func": {
+  "mean": 0.38249999999999995,
+  "ci95": [
+   0.3275,
+   0.4375
+  ],
+  "prompts": 20,
+  "files": 1
+ },
+ "released_scale_floor_transfer": {
+  "computed": false
+ },
+ "producer_analysis_compared": null
+}

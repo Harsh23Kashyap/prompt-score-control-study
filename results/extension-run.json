@@ -1,0 +1,102 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_extension.py --run-id run1 --blocks baseline,sbert,A --host http://127.0.0.1:11435",
+ "started": "2026-12-09T01:43:33+0530",
+ "finished": "2026-12-09T02:37:26+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/logs/analyze-run1.log",
+  "results/logs/blocks-bc.log",
+  "results/logs/run1-A.log",
+  "results/runs/run1/analysis-1.json",
+  "results/runs/run1/analysis-2.json",
+  "results/runs/run1/baseline.json",
+  "results/runs/run1/meta-1796761948.json",
+  "results/runs/run1/meta-1796800566.json",
+  "results/runs/run1/meta-1796813942.json",
+  "results/runs/run1/progress.jsonl",
+  "results/runs/run1/sbert.json",
+  "results/sensitivity-run1.json",
+  "results/freeze-amendment-2.json",
+  "results/runs/amend2-run1/sbert.json",
+  "results/runs/amend2-run1/meta-1797038779.json"
+ ],
+ "receipts": 1080,
+ "blocks_run": [
+  "baseline",
+  "sbert",
+  "A",
+  "B",
+  "C"
+ ],
+ "blocks_unrun": [],
+ "analysis_command": "cd . && environment/.venv/bin/python scripts/analyze.py --run-id run1",
+ "note": "started is when the command was queued; prt heavy granted a slot at about 02:02 (meta written then). Primary endpoint uses seed 1 only (block B unrun), as PROTOCOL.md pre-states. Superseded 10 Dec: blocks B and C ran 9 Dec 12:24 to 23:04 (blocks_bc).",
+ "blocks_bc": {
+  "command": "/bin/bash private/scratch/blocks-bc.sh (orchestrator): for b in B C: cd toolkit && PRT_HEAVY_GB=2 python3 -m prt heavy -- environment/.venv/bin/python scripts/run_extension.py --run-id run1 --blocks $b --resume --host http://127.0.0.1:11434; then scripts/analyze.py --run-id run1",
+  "host": "http://127.0.0.1:11434 (shared server; same model digest, templates and options as block A per meta-1796800566.json and meta-1796813942.json)",
+  "B": {
+   "started": "2026-12-09T12:24:15+0530",
+   "finished": "2026-12-09T16:29:01+0530",
+   "exit_code": 0
+  },
+  "C": {
+   "started": "2026-12-09T16:29:01+0530",
+   "finished": "2026-12-09T23:04:05+0530",
+   "exit_code": 0
+  },
+  "analyze": {
+   "finished": "2026-12-09T23:04:06+0530",
+   "exit_code": 0,
+   "output": "results/runs/run1/analysis-2.json"
+  },
+  "log": "results/logs/blocks-bc.log",
+  "records": 540,
+  "call_errors": 0,
+  "parse_failures": 0,
+  "note": "Primary endpoint now uses seeds 1, 2 and 3 (primary_seed_fallback false). analysis-1.json is the earlier seed 1 only analysis."
+ },
+ "amendment_1": {
+  "file": "AMENDMENT-1.md",
+  "kind": "record only (port 11435 to 11434 for blocks B and C); no new run, no number changed"
+ },
+ "amendment_2": {
+  "file": "AMENDMENT-2.md",
+  "seal": "results/freeze-amendment-2.json",
+  "sealed_at": "2026-12-12T06:56:13+0530",
+  "status": "running, detached (not finished at the end of stage 9)",
+  "command": "/bin/bash private/notes/run_amend2_then_rerunB.sh (step 1: cd toolkit && PRT_HEAVY_GB=6 python3 -m prt heavy -- environment/.venv/bin/python scripts/run_amendment2.py --run-id amend2-run1 --host http://127.0.0.1:11434; step 2: scripts/analyze_amendment2.py --run-id amend2-run1; step 3: clean rerun of run1 block B as rerun2-B in a fresh venv; step 4: validate/compare_rerun_b.py)",
+  "driver_pid": 68502,
+  "started": "2026-12-12T06:56:18+0530",
+  "finished": null,
+  "exit_code": null,
+  "planned_calls": 840,
+  "planned_pairs": 420,
+  "logs": [
+   "results/logs/amend2-chain.log",
+   "results/logs/amend2-run1.log",
+   "results/logs/amend2-analyze.log",
+   "results/logs/rerun2-B.log",
+   "results/logs/rerun2-compare.log"
+  ],
+  "markers": "results/logs/amend2-chain.step1.done to step4.done, then results/logs/amend2-chain.finished",
+  "expected_outputs": [
+   "results/runs/amend2-run1/progress.jsonl",
+   "results/runs/amend2-run1/analysis-1.json",
+   "results/runs/rerun2-B/progress.jsonl",
+   "results/rerun-blockB.json"
+  ],
+  "outputs_so_far": [
+   "results/runs/amend2-run1/meta-1797038779.json",
+   "results/runs/amend2-run1/sbert.json"
+  ],
+  "restart": "if the driver pid is gone and amend2-chain.finished is missing, start the same script again; it resumes from receipts and skips finished steps"
+ },
+ "sensitivity_run1": {
+  "command": "cd <package> && environment/.venv/bin/python scripts/sensitivity_run1.py",
+  "exit_code": 0,
+  "output": "results/sensitivity-run1.json",
+  "label": "sensitivity check (post hoc), sealed with AMENDMENT-2 before it ran",
+  "finished": "2026-12-12T06:56:45+0530"
+ }
+}

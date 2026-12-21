@@ -1,0 +1,58 @@
+{
+ "run_id": "amend2-rerun1",
+ "amendment": "AMENDMENT-2.md",
+ "files": {
+  "S14-gemma3-4b-FT": {
+   "file": "GPT-Researcher (DD, FedWeb)/Gemma-Finetuned/results_Evaluation Set - SESSION14-GR-GPT4_gemma_solutions.csv",
+   "sha256": "177d3ed2475a10d1f47bb8652fbbae7bd1f72920e7a8a1f4adfecd0d4ae1d72f",
+   "rows": 20
+  },
+  "S14-gpt4o-0shot": {
+   "file": "GPT-Researcher/gpt-4o_normal_domain_1.0_0_random_random/results_reconstructed_Evaluation Set - SESSION14-GR-GPT4.csv",
+   "sha256": "f8a30f6dbffa4092b6d2a7a05904c16be9c5861be17273fdbae815267cd9dcab",
+   "rows": 20
+  },
+  "S14-gemma3-4b-ICL": {
+   "file": "GPT-Researcher/Gemma-3-4b_normal_domain_1.0_5_random_random/results_reconstructed_Evaluation Set - SESSION14-GR-GPT4.csv",
+   "sha256": "8ca21b3bc8575a647a567aadb4b1149a7534b5a1141396afd1f79db38ca98359",
+   "rows": 20
+  },
+  "S14-vis0.2": {
+   "file": "GPT-Researcher-Utility/gpt-4o_normal_domain_0.2_5_random_random/results_reconstructed_Evaluation Set - SESSION14-GR-GPT4.csv",
+   "sha256": "968f9f4e98d8238d98c3639f29789ddb6849d1346ba201be2bfe2948acdcf489",
+   "rows": 20
+  },
+  "S14-vis0.4": {
+   "file": "GPT-Researcher-Utility/gpt-4o_normal_domain_0.4_5_random_random/results_reconstructed_Evaluation Set - SESSION14-GR-GPT4.csv",
+   "sha256": "130bad53990c43bbca8a1422de2d5c5fc215948f5f53de905e9e25936ad113fd",
+   "rows": 20
+  },
+  "S14-vis0.6": {
+   "file": "GPT-Researcher/gpt-4o_normal_domain_0.6_5_random_random/results_reconstructed_Evaluation Set - SESSION14-GR-GPT4.csv",
+   "sha256": "5600ec1a3ded2b3eee9f27b824bd4519c21f3f2ecd143dcd93c07a6eaeb0ea29",
+   "rows": 20
+  },
+  "S14-vis0.8": {
+   "file": "GPT-Researcher/gpt-4o_normal_domain_0.8_5_random_random/results_reconstructed_Evaluation Set - SESSION14-GR-GPT4.csv",
+   "sha256": "3af2f1d29b47dea68b1124bcf0c795cb907be012052367b3cf4e13367b6b714c",
+   "rows": 20
+  }
+ },
+ "shifts": [
+  3,
+  7
+ ],
+ "seed": 1,
+ "host": "http://127.0.0.1:11434",
+ "model": "qwen2.5:7b-instruct-q4_K_M",
+ "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "options": {
+  "temperature": 0.3,
+  "num_predict": 800,
+  "num_ctx": 8192
+ },
+ "started": "2026-12-12T10:02:52+0530",
+ "judge_template_sha256": "f4b7a770c9f720b10ef45cfad6cf3aaa1f7ee473a382991f5391ad2d16ddd303",
+ "obels_template_sha256": "fce2c23aa1cb93d275635ccc7b1656e775b423866dc37526f49af4fa892be28d",
+ "resume": false
+}

@@ -1,0 +1,99 @@
+{
+ "label": "clean rerun of AMENDMENT-2",
+ "first_run": "amend2-run1",
+ "rerun": "amend2-rerun1",
+ "commands": [
+  "cd ../../toolkit && PRT_HEAVY_GB=6 python3 -m prt heavy -- /usr/bin/env -i HOME=~ PATH=/usr/bin:/bin PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./environment/rerun3-tmp/pycache HF_HOME=./environment/rerun3-tmp/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ./environment/.venv-rerun3/bin/python ./scripts/run_amendment2.py --run-id amend2-rerun1 --host http://127.0.0.1:11434 ",
+  "cd ../../toolkit && PRT_SHARED_MODEL=1 PRT_HEAVY_GB=6 python3 -m prt heavy -- /usr/bin/env -i HOME=~ PATH=/usr/bin:/bin PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./environment/rerun3-tmp/pycache HF_HOME=./environment/rerun3-tmp/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ./environment/.venv-rerun3/bin/python ./scripts/run_amendment2.py --run-id amend2-rerun1 --host http://127.0.0.1:11434 --resume",
+  "cd ../../toolkit && PRT_SHARED_MODEL=1 PRT_HEAVY_GB=6 python3 -m prt heavy -- /usr/bin/env -i HOME=~ PATH=/usr/bin:/bin PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./environment/rerun3-tmp/pycache HF_HOME=./environment/rerun3-tmp/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ./environment/.venv-rerun3/bin/python ./scripts/run_amendment2.py --run-id amend2-rerun1 --host http://127.0.0.1:11434 --resume",
+  "cd . && /usr/bin/env -i HOME=~ PATH=/usr/bin:/bin PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./environment/rerun3-tmp/pycache HF_HOME=./environment/rerun3-tmp/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 environment/.venv-rerun3/bin/python scripts/analyze_amendment2.py --run-id amend2-rerun1",
+  "cd . && environment/.venv/bin/python validate/validate_amend2.py --run-id amend2-rerun1 --out results/amend2-rerun1-fill-validation.json",
+  "cd . && environment/.venv/bin/python validate/compare_rerun_amend2.py --first amend2-run1 --rerun amend2-rerun1 --scores receipts --out results/rerun-amend2-fill.json --commands-file results/logs/amend2-rerun1-fill-commands.txt"
+ ],
+ "rule": "same per-call scores, or the rerun's primary Spearman inside the first run's 95% interval with the same verdict",
+ "first_validation_passed": true,
+ "rerun_validation_passed": true,
+ "first_complete": [
+  7,
+  7
+ ],
+ "rerun_complete": [
+  7,
+  7
+ ],
+ "scores_from": "receipts",
+ "calls_compared": 836,
+ "calls_differing": 0,
+ "calls_in_one_run_only": 4,
+ "only_in_first": [],
+ "only_in_rerun": [
+  [
+   "obels",
+   "S14-gemma3-4b-FT",
+   0,
+   7
+  ],
+  [
+   "obels",
+   "S14-vis0.6",
+   0,
+   0
+  ],
+  [
+   "obels",
+   "S14-vis0.6",
+   1,
+   1
+  ],
+  [
+   "obels",
+   "S14-vis0.6",
+   9,
+   9
+  ]
+ ],
+ "per_call_identical": false,
+ "primary": {
+  "first": 0.5494118305367148,
+  "first_ci95": [
+   0.40182552026454815,
+   0.6690336314962644
+  ],
+  "first_verdict": "tracks",
+  "rerun": 0.5531586541373,
+  "rerun_ci95": [
+   0.4088489945487235,
+   0.6710784073031854
+  ],
+  "rerun_verdict": "tracks",
+  "rerun_inside_first_interval": true
+ },
+ "pooled_floor_func": {
+  "first": {
+   "mean": 0.37406249999999996,
+   "ci95": [
+    0.32749999999999996,
+    0.42374999999999996
+   ],
+   "prompts": 20,
+   "files": 8
+  },
+  "rerun": {
+   "mean": 0.37406249999999996,
+   "ci95": [
+    0.32749999999999996,
+    0.42374999999999996
+   ],
+   "prompts": 20,
+   "files": 8
+  }
+ },
+ "matched": true,
+ "differences": [
+  "only in one run: ('obels', 'S14-gemma3-4b-FT', 0, 7)",
+  "only in one run: ('obels', 'S14-vis0.6', 0, 0)",
+  "only in one run: ('obels', 'S14-vis0.6', 1, 1)",
+  "only in one run: ('obels', 'S14-vis0.6', 9, 9)"
+ ],
+ "n_differences": 4
+}

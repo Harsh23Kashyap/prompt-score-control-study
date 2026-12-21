@@ -1,0 +1,18 @@
+{
+ "run_id": "rerun2-B",
+ "blocks": [
+  "B"
+ ],
+ "host": "http://127.0.0.1:11434",
+ "model": "qwen2.5:7b-instruct-q4_K_M",
+ "started": "2026-12-12T17:24:38+0530",
+ "judge_template_sha256": "f4b7a770c9f720b10ef45cfad6cf3aaa1f7ee473a382991f5391ad2d16ddd303",
+ "obels_template_sha256": "fce2c23aa1cb93d275635ccc7b1656e775b423866dc37526f49af4fa892be28d",
+ "resume": true,
+ "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+ "options": {
+  "temperature": 0.3,
+  "num_predict": 800,
+  "num_ctx": 8192
+ }
+}

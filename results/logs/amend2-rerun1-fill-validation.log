@@ -1,0 +1,46 @@
+{
+ "passed": true,
+ "scope": "full run",
+ "checks_ok": [
+  14,
+  14
+ ],
+ "corruptions": [
+  15,
+  15
+ ],
+ "calibration_primary": {
+  "pairs": 160,
+  "files": [
+   "S14-gemma3-4b-FT",
+   "S14-gemma3-4b-ICL",
+   "S14-gpt4o-0shot",
+   "S14-gpt4o-ICL-headline",
+   "S14-vis0.2",
+   "S14-vis0.4",
+   "S14-vis0.6",
+   "S14-vis0.8"
+  ],
+  "spearman": 0.5531586541373,
+  "spearman_ci95": [
+   0.4088489945487235,
+   0.6710784073031854
+  ],
+  "undefined_resamples": 0,
+  "pearson": 0.5560248811144373,
+  "mean_abs_diff": 0.09437500000000001,
+  "exact_agreement": 0.65,
+  "local_mean": 0.6612499999999999,
+  "released_mean": 0.703125,
+  "verdict": "tracks"
+ },
+ "pooled_floor_func": {
+  "mean": 0.37406249999999996,
+  "ci95": [
+   0.32749999999999996,
+   0.42374999999999996
+  ],
+  "prompts": 20,
+  "files": 8
+ }
+}

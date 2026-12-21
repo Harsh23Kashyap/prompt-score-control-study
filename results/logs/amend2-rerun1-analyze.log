@@ -1,0 +1,62 @@
+{
+ "calibration": {
+  "pairs": 99,
+  "prompts": 20,
+  "files": [
+   "S14-gemma3-4b-FT",
+   "S14-gemma3-4b-ICL",
+   "S14-gpt4o-0shot",
+   "S14-gpt4o-ICL-headline",
+   "S14-vis0.2"
+  ],
+  "spearman": 0.5363217893481955,
+  "spearman_ci95": [
+   0.36425195090421547,
+   0.6810425278410489
+  ],
+  "pearson": 0.5410033181210627,
+  "mean_abs_diff": 0.10505050505050506,
+  "exact_agreement": 0.6060606060606061,
+  "local_mean": 0.6353535353535353,
+  "released_mean": 0.6676767676767676,
+  "released_distinct_values": [
+   0.0,
+   0.2,
+   0.5,
+   0.6,
+   0.8,
+   1.0
+  ],
+  "local_distinct_values": [
+   0.2,
+   0.5,
+   0.6,
+   0.8,
+   0.9
+  ],
+  "ols_released_on_local": {
+   "slope": 0.6219393848910124,
+   "intercept": 0.2725253807106598,
+   "slope_ci95": [
+    0.41252802982772263,
+    0.835472599880545
+   ]
+  },
+  "undefined_resamples": 0,
+  "verdict": "tracks"
+ },
+ "pooled_floor": {
+  "mean": 0.36325,
+  "ci95": [
+   0.31950000000000006,
+   0.40825000000000006
+  ],
+  "prompts": 20,
+  "files": 5,
+  "note": "per prompt, mean wrong-trace local E_func over the files used; interval resamples the 20 prompts"
+ },
+ "complete": [
+  4,
+  7
+ ]
+}

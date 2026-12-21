@@ -1,0 +1,295 @@
+{
+ "label": "clean rerun",
+ "environment": "fresh venv environment/.venv-rerun1 built by uv sync --frozen from the sealed uv.lock; env -i with HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1, an empty HF_HOME, PYTHONDONTWRITEBYTECODE=1 and a fresh PYTHONPYCACHEPREFIX; new run directory, no --resume, so no receipt was reused; a newly started Ollama server on 127.0.0.1:11435. The uv wheel cache was reused to build the venv (about 12 GB of disk free); the SBERT weights and Ollama model are the pinned local files.",
+ "first_run": "run1",
+ "rerun": "rerun1",
+ "commands": [
+  "cd ./environment && rm -rf .venv-rerun1 rerun1-tmp && mkdir -p rerun1-tmp/hf rerun1-tmp/pycache",
+  "cd ./environment && UV_PROJECT_ENVIRONMENT=./environment/.venv-rerun1 uv sync --frozen",
+  "OLLAMA_HOST=127.0.0.1:11435 OLLAMA_MODELS=../../cache/ollama-models OLLAMA_NOPRUNE=1 OLLAMA_NUM_PARALLEL=1 OLLAMA_MAX_LOADED_MODELS=1 ollama serve",
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env -i HOME=~ PATH=/usr/bin:/bin PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./environment/rerun1-tmp/pycache HF_HOME=./environment/rerun1-tmp/hf HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 ./environment/.venv-rerun1/bin/python ./scripts/run_extension.py --run-id rerun1 --blocks baseline,sbert,A --host http://127.0.0.1:11435",
+  "cd . && /usr/bin/env -i HOME=~ PATH=/usr/bin:/bin PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./environment/rerun1-tmp/pycache environment/.venv-rerun1/bin/python scripts/analyze.py --run-id rerun1",
+  "cd . && /usr/bin/env -i HOME=~ PATH=/usr/bin:/bin PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./environment/rerun1-tmp/pycache environment/.venv-rerun1/bin/python validate/compare_rerun.py --first run1 --rerun rerun1 --out results/rerun.json --commands-file results/logs/rerun1-commands-final.txt"
+ ],
+ "compared": [
+  "baseline.json (every field)",
+  "sbert.json (every field)",
+  "primary endpoint: trace-attributable E_func (rerun value inside the first run's 95% interval)",
+  "floor verdict (equal)"
+ ],
+ "excluded_fields": [
+  "timings and timestamps in progress.jsonl and meta files",
+  "receipt response metadata"
+ ],
+ "tolerances": {
+  "baseline.json and sbert.json": 1e-06,
+  "primary endpoint": "inside the first run's 95% interval [0.22000000000000003, 0.38]",
+  "verdict": "equal"
+ },
+ "matched": true,
+ "differences": [],
+ "n_differences": 0,
+ "primary_endpoint": {
+  "first": 0.30333333333333334,
+  "first_ci95": [
+   0.22000000000000003,
+   0.38
+  ],
+  "rerun": 0.30333333333333334,
+  "rerun_ci95": [
+   0.22000000000000003,
+   0.38
+  ],
+  "first_verdict": "substantial floor",
+  "rerun_verdict": "substantial floor"
+ },
+ "secondary_dims": {
+  "func": {
+   "first": 0.30333333333333334,
+   "rerun": 0.30333333333333334,
+   "first_floor": 0.38666666666666666,
+   "rerun_floor": 0.38666666666666666
+  },
+  "dom": {
+   "first": 0.3883333333333333,
+   "rerun": 0.3883333333333333,
+   "first_floor": 0.48166666666666663,
+   "rerun_floor": 0.48166666666666663
+  },
+  "sem": {
+   "first": 0.16916666666666666,
+   "rerun": 0.16916666666666666,
+   "first_floor": 0.40333333333333343,
+   "rerun_floor": 0.40333333333333343
+  },
+  "ent": {
+   "first": 0.15333333333333332,
+   "rerun": 0.15333333333333332,
+   "first_floor": 0.4916666666666666,
+   "rerun_floor": 0.4916666666666666
+  },
+  "judge": {
+   "first": 0.4133333333333334,
+   "rerun": 0.4133333333333334,
+   "first_floor": 0.07666666666666667,
+   "rerun_floor": 0.07666666666666667
+  }
+ },
+ "llm_calls_identical_to_first_run": [
+  80,
+  80
+ ],
+ "rerun_validation": {
+  "passed": true,
+  "checks": [
+   {
+    "name": "seal: sealed files unchanged",
+    "ok": true,
+    "detail": "7 files; changed: []"
+   },
+   {
+    "name": "input hashes: six released CSVs match FEASIBILITY.md",
+    "ok": true,
+    "detail": "mismatched: []"
+   },
+   {
+    "name": "input hashes: upstream utils_eval.py",
+    "ok": true,
+    "detail": "0aaa1c9ae9bf0f0e93dae5b4cdaf53d2db66a63ec3c48de14aa525117651737a"
+   },
+   {
+    "name": "run meta: template hashes, model digest, options",
+    "ok": true,
+    "detail": "1 meta files"
+   },
+   {
+    "name": "split: six evaluation files of 20 rows",
+    "ok": true,
+    "detail": "{'SESSION14-GPT4': 20, 'SESSION14-local': 20, 'FEDWEB13-GPT4': 20, 'FEDWEB13-local': 20, 'DD16-GPT4': 20, 'DD16-local': 20}"
+   },
+   {
+    "name": "split: 60 distinct original prompts across the cohort",
+    "ok": true,
+    "detail": "60"
+   },
+   {
+    "name": "split: GPT-4 and local files of a dataset share prompts (clusters)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "split: development files share the primary prompts only",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "split: no development file in any run output",
+    "ok": true,
+    "detail": "['DD16-GPT4', 'DD16-local', 'FEDWEB13-GPT4', 'FEDWEB13-local', 'SESSION14-GPT4', 'SESSION14-local']"
+   },
+   {
+    "name": "baseline: recomputed means equal baseline.json and the paper's Table 5",
+    "ok": true,
+    "detail": "36 of 36 match at printed precision; problems: []"
+   },
+   {
+    "name": "sbert: true values equal the released column; partner sets follow the protocol",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "membership: progress records are exactly the protocol's pair set, no duplicates",
+    "ok": true,
+    "detail": "80 records, 80 expected, 0 unexpected, 0 missing"
+   },
+   {
+    "name": "labels: kind is true exactly when i equals j",
+    "ok": true,
+    "detail": "0 mislabelled"
+   },
+   {
+    "name": "identities and scores: every record matches its two receipts",
+    "ok": true,
+    "detail": "160 receipts for 80 records; problems: []"
+   },
+   {
+    "name": "primary endpoint and secondary dimensions recomputed from progress records",
+    "ok": true,
+    "detail": "means exact to 1e-09, intervals within 0.02, p within 0.005; problems: []"
+   },
+   {
+    "name": "sbert: analysis summaries recomputed from sbert.json",
+    "ok": true,
+    "detail": "[]"
+   },
+   {
+    "name": "agreement: local versus released scores on true pairs",
+    "ok": true,
+    "detail": "[]"
+   }
+  ],
+  "corruption_tests": [
+   {
+    "name": "reorder: swap two released rows of the primary file",
+    "rejected": true,
+    "failed_checks": [
+     "sbert: true values equal the released column; partner sets follow the protocol",
+     "identities and scores: every record matches its two receipts",
+     "agreement: local versus released scores on true pairs"
+    ]
+   },
+   {
+    "name": "reorder: swap two SBERT true values",
+    "rejected": true,
+    "failed_checks": [
+     "sbert: true values equal the released column; partner sets follow the protocol"
+    ]
+   },
+   {
+    "name": "reorder: swap the prompt index of two progress records",
+    "rejected": true,
+    "failed_checks": [
+     "membership: progress records are exactly the protocol's pair set, no duplicates",
+     "labels: kind is true exactly when i equals j",
+     "identities and scores: every record matches its two receipts",
+     "primary endpoint and secondary dimensions recomputed from progress records",
+     "agreement: local versus released scores on true pairs"
+    ]
+   },
+   {
+    "name": "score change: one wrong-trace E_func",
+    "rejected": true,
+    "failed_checks": [
+     "identities and scores: every record matches its two receipts",
+     "primary endpoint and secondary dimensions recomputed from progress records"
+    ]
+   },
+   {
+    "name": "score change: one judge score",
+    "rejected": true,
+    "failed_checks": [
+     "identities and scores: every record matches its two receipts",
+     "primary endpoint and secondary dimensions recomputed from progress records"
+    ]
+   },
+   {
+    "name": "score change: primary endpoint in the analysis",
+    "rejected": true,
+    "failed_checks": [
+     "primary endpoint and secondary dimensions recomputed from progress records"
+    ]
+   },
+   {
+    "name": "score change: one released E_func cell",
+    "rejected": true,
+    "failed_checks": [
+     "baseline: recomputed means equal baseline.json and the paper's Table 5"
+    ]
+   },
+   {
+    "name": "membership change: drop one pair",
+    "rejected": true,
+    "failed_checks": [
+     "membership: progress records are exactly the protocol's pair set, no duplicates",
+     "identities and scores: every record matches its two receipts",
+     "primary endpoint and secondary dimensions recomputed from progress records"
+    ]
+   },
+   {
+    "name": "membership change: add a non-protocol partner",
+    "rejected": true,
+    "failed_checks": [
+     "membership: progress records are exactly the protocol's pair set, no duplicates",
+     "identities and scores: every record matches its two receipts"
+    ]
+   },
+   {
+    "name": "membership change: drop a kept partner",
+    "rejected": true,
+    "failed_checks": [
+     "sbert: true values equal the released column; partner sets follow the protocol"
+    ]
+   },
+   {
+    "name": "membership change: a development file enters the cohort",
+    "rejected": true,
+    "failed_checks": [
+     "split: no development file in any run output",
+     "membership: progress records are exactly the protocol's pair set, no duplicates",
+     "identities and scores: every record matches its two receipts",
+     "primary endpoint and secondary dimensions recomputed from progress records",
+     "agreement: local versus released scores on true pairs"
+    ]
+   },
+   {
+    "name": "label flip: true pair labelled wrong-trace",
+    "rejected": true,
+    "failed_checks": [
+     "membership: progress records are exactly the protocol's pair set, no duplicates",
+     "labels: kind is true exactly when i equals j"
+    ]
+   },
+   {
+    "name": "label flip: floor verdict",
+    "rejected": true,
+    "failed_checks": [
+     "primary endpoint and secondary dimensions recomputed from progress records"
+    ]
+   },
+   {
+    "name": "hash change: one input CSV",
+    "rejected": true,
+    "failed_checks": [
+     "input hashes: six released CSVs match FEASIBILITY.md",
+     "baseline: recomputed means equal baseline.json and the paper's Table 5"
+    ]
+   }
+  ],
+  "calls": {
+   "records": 80,
+   "call_errors": 0,
+   "receipts": 160,
+   "parse_failures": 0
+  }
+ }
+}

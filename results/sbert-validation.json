@@ -1,0 +1,207 @@
+{
+ "validator": "validate/validate_sbert.py",
+ "label": "separately implemented local validation",
+ "run_id": "run1",
+ "analysis_file": "analysis-1.json",
+ "inputs": {
+  "results/runs/run1/sbert.json": "4f6657ba2152c6e7aa73c4181dc34e129468df077fc21cdfb52cfa7ecec97b07",
+  "results/runs/run1/baseline.json": "1f7d926c627b663b6c015e782045765dbcbed5782b07fce67c74a2e7855af8b6",
+  "results/runs/run1/analysis-1.json": "a12fc353a70b1ea4ad4e0ededac61863962a43133bc4e783ca2881bb217e1914",
+  "released/SESSION14-GPT4": "0f424df9187c09308b29b7122365d7bc422357ab656075ca962d219738a477bf",
+  "released/SESSION14-local": "9008a859af34aafb98021a85235a733bea214395bbfb35025947054ab05192b5",
+  "released/FEDWEB13-GPT4": "9cc7cbca1d35f1db061cbba94235f04ad3e8ae64ca54246bdc5b66e28c8dcc9c",
+  "released/FEDWEB13-local": "b3e2ba54b6c58502afa507d2b4ce8b8a5ec5a34516aa040980b4ad01048b780c",
+  "released/DD16-GPT4": "87a677486ee3e2a52a99886cd75a7ef718c21ccab279e1903f58d870c51ab6e1",
+  "released/DD16-local": "273702ac427b28cd8987056d3f444847f8af74ed9af9fbeba13b00650c420008",
+  "model.safetensors": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+ },
+ "embedding_path": "transformers AutoModel, masked mean pooling, L2 norm, max_length 256, CPU, one text per call",
+ "texts_embedded": 180,
+ "passed": true,
+ "checks": [
+  {
+   "name": "model weights: pinned sha256",
+   "ok": true,
+   "detail": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+  },
+  {
+   "name": "input hashes: six released CSVs match FEASIBILITY.md",
+   "ok": true,
+   "detail": "mismatched: []"
+  },
+  {
+   "name": "split: sbert.json covers exactly the six evaluation files",
+   "ok": true,
+   "detail": "['DD16-GPT4', 'DD16-local', 'FEDWEB13-GPT4', 'FEDWEB13-local', 'SESSION14-GPT4', 'SESSION14-local']"
+  },
+  {
+   "name": "sbert: recomputed true values equal the released sbert_similarity column",
+   "ok": true,
+   "detail": "tolerance 1e-05; problems: []"
+  },
+  {
+   "name": "sbert: recomputed true, wrong-trace and original-original values equal sbert.json",
+   "ok": true,
+   "detail": "tolerance 1e-05; problems: []"
+  },
+  {
+   "name": "membership: near-topic partner sets follow PROTOCOL.md (shifts, cosine below 0.6)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "baseline: SBERT recompute deviation in baseline.json",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "analysis: SBERT summaries recomputed from independent embeddings",
+   "ok": true,
+   "detail": "[]"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two reconstructions in the primary file",
+   "rejected": true,
+   "failed_checks": [
+    "sbert: recomputed true values equal the released sbert_similarity column",
+    "sbert: recomputed true, wrong-trace and original-original values equal sbert.json",
+    "baseline: SBERT recompute deviation in baseline.json",
+    "analysis: SBERT summaries recomputed from independent embeddings"
+   ]
+  },
+  {
+   "name": "reorder: swap two wrong-trace SBERT values",
+   "rejected": true,
+   "failed_checks": [
+    "sbert: recomputed true, wrong-trace and original-original values equal sbert.json"
+   ]
+  },
+  {
+   "name": "score change: one true SBERT value in sbert.json",
+   "rejected": true,
+   "failed_checks": [
+    "sbert: recomputed true, wrong-trace and original-original values equal sbert.json"
+   ]
+  },
+  {
+   "name": "score change: one released sbert_similarity cell",
+   "rejected": true,
+   "failed_checks": [
+    "sbert: recomputed true values equal the released sbert_similarity column",
+    "baseline: SBERT recompute deviation in baseline.json"
+   ]
+  },
+  {
+   "name": "score change: primary SBERT difference in the analysis",
+   "rejected": true,
+   "failed_checks": [
+    "analysis: SBERT summaries recomputed from independent embeddings"
+   ]
+  },
+  {
+   "name": "membership change: drop a kept partner",
+   "rejected": true,
+   "failed_checks": [
+    "membership: near-topic partner sets follow PROTOCOL.md (shifts, cosine below 0.6)"
+   ]
+  },
+  {
+   "name": "membership change: add a non-protocol partner",
+   "rejected": true,
+   "failed_checks": [
+    "membership: near-topic partner sets follow PROTOCOL.md (shifts, cosine below 0.6)"
+   ]
+  },
+  {
+   "name": "membership change: drop one evaluation file",
+   "rejected": true,
+   "failed_checks": [
+    "split: sbert.json covers exactly the six evaluation files",
+    "sbert: recomputed true, wrong-trace and original-original values equal sbert.json",
+    "membership: near-topic partner sets follow PROTOCOL.md (shifts, cosine below 0.6)"
+   ]
+  },
+  {
+   "name": "label flip: true and wrong-trace SBERT swapped for one prompt",
+   "rejected": true,
+   "failed_checks": [
+    "sbert: recomputed true, wrong-trace and original-original values equal sbert.json"
+   ]
+  },
+  {
+   "name": "hash change: one input CSV",
+   "rejected": true,
+   "failed_checks": [
+    "input hashes: six released CSVs match FEASIBILITY.md"
+   ]
+  }
+ ],
+ "recomputed": {
+  "files": {
+   "SESSION14-GPT4": {
+    "max_abs_diff_vs_released": 2.7343914921207357e-07,
+    "true_mean": 0.4924819325943366,
+    "placebo_all_mean": 0.12760021072069452,
+    "placebo_shifts_mean": 0.12987039205586118,
+    "partners_dropped_near_topic": 0
+   },
+   "SESSION14-local": {
+    "max_abs_diff_vs_released": 3.2383957082604553e-07,
+    "true_mean": 0.5123057256444022,
+    "placebo_all_mean": 0.11897006354659652,
+    "placebo_shifts_mean": 0.12161293979327596,
+    "partners_dropped_near_topic": 0
+   },
+   "FEDWEB13-GPT4": {
+    "max_abs_diff_vs_released": 2.1893825774554898e-07,
+    "true_mean": 0.5047687223453269,
+    "placebo_all_mean": 0.1366987438207993,
+    "placebo_shifts_mean": 0.15138709807540107,
+    "partners_dropped_near_topic": 0
+   },
+   "FEDWEB13-local": {
+    "max_abs_diff_vs_released": 3.0374960502399517e-07,
+    "true_mean": 0.4927352030942888,
+    "placebo_all_mean": 0.13197060065696445,
+    "placebo_shifts_mean": 0.14367439848385608,
+    "partners_dropped_near_topic": 0
+   },
+   "DD16-GPT4": {
+    "max_abs_diff_vs_released": 2.5208967058265586e-07,
+    "true_mean": 0.45340523821670853,
+    "placebo_all_mean": 0.3206333235567434,
+    "placebo_shifts_mean": 0.29536702948156784,
+    "partners_dropped_near_topic": 8
+   },
+   "DD16-local": {
+    "max_abs_diff_vs_released": 1.642970576254399e-07,
+    "true_mean": 0.4448374611366823,
+    "placebo_all_mean": 0.3432480397499241,
+    "placebo_shifts_mean": 0.3327620253522405,
+    "partners_dropped_near_topic": 8
+   }
+  },
+  "primary_diff_shifts": {
+   "mean": 0.36261154053847544,
+   "ci95": [
+    0.2919576349039963,
+    0.4352840805691067
+   ]
+  },
+  "primary_diff_all_partners": {
+   "mean": 0.3648817218736421,
+   "ci95": [
+    0.2967242162890325,
+    0.43573329559818397
+   ]
+  },
+  "pooled_all_partners": {
+   "mean": 0.28690221683000394,
+   "pairs": 120,
+   "clusters": 60
+  },
+  "primary_endpoint": 0.36261154053847544
+ }
+}

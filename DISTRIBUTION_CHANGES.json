@@ -1,0 +1,170 @@
+{
+  "basis": "Received PUBLIC_RELEASE; additional publication notes and this change ledger are new; MANIFEST.sha256 is a distribution manifest, not a scientific seal",
+  "files": [
+    {
+      "path": ".gitignore",
+      "received_sha256": null,
+      "release_sha256": "9e87bada2eeed990f9a4c0afa893640f73bf1a404ff73de0951f613c49f9dd51"
+    },
+    {
+      "path": "FINDINGS.md",
+      "received_sha256": "1e80c52e4a6624f1f3c1373a15efac97a5c0f1a3eced159401cd6f879081f6d7",
+      "release_sha256": "9146e44d092d1405d07667a63d67710b6a8da22bb6ffd5b91e6579db862467bb"
+    },
+    {
+      "path": "README.md",
+      "received_sha256": "7dae5322b03161acfcaf945195ef17f75de99d1655e07611b487ba224617523d",
+      "release_sha256": "867cb43628009d7f3364ea2823aeafb29c66574a985d70afae81b573d0057ce3"
+    },
+    {
+      "path": "vendor/prompt-inference-traces-dataset-card.md",
+      "received_sha256": null,
+      "release_sha256": "2c487b52629e249a2ff006a7ee4803760a6cae454f163f642ea6e3958fe87400"
+    },
+    {
+      "path": "website/404.html",
+      "received_sha256": "5349aa7556e94455c0939d2f244d3f980e828c3a55403a8f150c160c134c0a6f",
+      "release_sha256": "e5ae7ccdfc99e03010a188c477144ec99d14d90c0d0733f2bf56dde820caba50"
+    },
+    {
+      "path": "website/README.md",
+      "received_sha256": "c7425056119a804849b19bc20105cbb3e5c2899d3d587b9905a0bdb0c692648e",
+      "release_sha256": "c0129cdc7794dfd4f6be18f2cdd009cddb6394dc786c05c57f8d69cc5013dfa3"
+    },
+    {
+      "path": "website/TASTE_REVIEW.md",
+      "received_sha256": "7b582744b70adb63e62d2d3cff4137aa508c63862ae6308f3e72b846a4202851",
+      "release_sha256": "8ccd8b03428fbcec600202b99456e8794c5311739005ba861c24f7c869703ef7"
+    },
+    {
+      "path": "website/design-entry.json",
+      "received_sha256": "3231e468694d7bf6186f700b350ca5e14644763f304154009da96345fbd789dd",
+      "release_sha256": "7290b6979bb2bfa865c10b00997d0769d89161aa9355f6741f51f589c3a0e055"
+    },
+    {
+      "path": "website/dist/404.html",
+      "received_sha256": "5349aa7556e94455c0939d2f244d3f980e828c3a55403a8f150c160c134c0a6f",
+      "release_sha256": "50d0d1f769668331793da7da47c1b08ed8039f233a2b128b736b46513f4bba63"
+    },
+    {
+      "path": "website/dist/index.html",
+      "received_sha256": "6643dd6f73c0257770f797ff42137f515cbe504efaa7322fb4ca2ca341a83b05",
+      "release_sha256": "2be7f2de67c6a2cffc511bd1d8b5c7a608a6d822759d773c0541ba0cdac3eb7d"
+    },
+    {
+      "path": "website/dist/licenses/Lucide-ISC-MIT.txt",
+      "received_sha256": null,
+      "release_sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    {
+      "path": "website/dist/licenses/NOTICE.txt",
+      "received_sha256": null,
+      "release_sha256": "a259d1ff501a74b9766d1c3ce588ee9a297214c7e7aede5f8c61e57e0694ac54"
+    },
+    {
+      "path": "website/dist/licenses/Taste-MIT.txt",
+      "received_sha256": null,
+      "release_sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df"
+    },
+    {
+      "path": "website/dist/licenses/archivo-OFL.txt",
+      "received_sha256": null,
+      "release_sha256": "c3c8402eec0e31dc9a76851235b1c02a0bb821488b2db8e35bcc2ab60ca8fc2b"
+    },
+    {
+      "path": "website/dist/licenses/source-serif-4-OFL.txt",
+      "received_sha256": null,
+      "release_sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "path": "website/dist/methods.html",
+      "received_sha256": "865ae03de8ddcfba593a5f7bdd1ab02aab81941e9b7a1acee7756ed4c4efe2ae",
+      "release_sha256": "48df346fabd8edac5f188045e2cde679f3f6ad4072de7cfde13eb8901034de27"
+    },
+    {
+      "path": "website/dist/robots.txt",
+      "received_sha256": "1c38b087190050780e83742e16edacaf396bb91c2292c6a931eead4bde1af47e",
+      "release_sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+    },
+    {
+      "path": "website/dist/static/data-D3N6kpAO.js",
+      "received_sha256": null,
+      "release_sha256": "4376b7309d79374769fae1cdf99ad26f1410ee5204422ca367a7c8dc34346b19"
+    },
+    {
+      "path": "website/dist/static/data-DSyABC6r.css",
+      "received_sha256": null,
+      "release_sha256": "d9cfc1c0be8b27eed5bc26c48e059aa47b0fc2d53e066265d0702ecd55681fd6"
+    },
+    {
+      "path": "website/dist/static/main-Cpw-nY6v.js",
+      "received_sha256": null,
+      "release_sha256": "7a5619d918dfa131b80394e386bd6911f07c916d43493ad79d95bfc410f77b36"
+    },
+    {
+      "path": "website/dist/static/methods-CblyttLI.js",
+      "received_sha256": null,
+      "release_sha256": "8f5fc47fd6e0e21056ee3bc90feb9fe136cb3b70685ec66119ce8d39eeecf32c"
+    },
+    {
+      "path": "website/index.html",
+      "received_sha256": "793a8ca8c7867785ee2302cc362d6673cee31aa5e63ef1b5b58347d8af43d097",
+      "release_sha256": "3c15652399998db76ccf4149fd057c32862bada35ea783c5a0227e8e8dac951b"
+    },
+    {
+      "path": "website/methods.html",
+      "received_sha256": "279b787158da878d2c1d3822c7af0eee113fc12d64d37b489c53883593a72b3c",
+      "release_sha256": "92d4477f336aa9dacbd11b86a95dc16d1dd2869b46e26b06c4b361e0cbea4b90"
+    },
+    {
+      "path": "website/public/licenses/Lucide-ISC-MIT.txt",
+      "received_sha256": null,
+      "release_sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    },
+    {
+      "path": "website/public/licenses/NOTICE.txt",
+      "received_sha256": null,
+      "release_sha256": "a259d1ff501a74b9766d1c3ce588ee9a297214c7e7aede5f8c61e57e0694ac54"
+    },
+    {
+      "path": "website/public/licenses/Taste-MIT.txt",
+      "received_sha256": null,
+      "release_sha256": "4575a543ab88dad12ccea7d97e563d0bce5b448b06072e65d3264497dad326df"
+    },
+    {
+      "path": "website/public/licenses/archivo-OFL.txt",
+      "received_sha256": null,
+      "release_sha256": "c3c8402eec0e31dc9a76851235b1c02a0bb821488b2db8e35bcc2ab60ca8fc2b"
+    },
+    {
+      "path": "website/public/licenses/source-serif-4-OFL.txt",
+      "received_sha256": null,
+      "release_sha256": "18aabf190848725e2576eefb5c29ba06aac1029d02132252a7f312eac2e50cf3"
+    },
+    {
+      "path": "website/src/main.ts",
+      "received_sha256": "793189c4cbe50d2bf83607e6edf38092f6b0f46ef6a208a307c8569ca4e8c616",
+      "release_sha256": "3e5ffc56187a529902152045de698361d86463783e5e93f6dc3fe09d533f6758"
+    },
+    {
+      "path": "website/src/playback.ts",
+      "received_sha256": "dcfbc32a59b8dc78b98b16b579c79cd3131e1e980ee022b8f95a3d493793a668",
+      "release_sha256": "793fc6d172c74f87ffdec9a26b11ff34dab0ea1eb3767e4c6ee34d276219748d"
+    },
+    {
+      "path": "website/src/site.css",
+      "received_sha256": "8362806c92ac31b28418c65e55fa1957232097b88332c975e2ecc19be7abc4f5",
+      "release_sha256": "3950aafe3430d3e026bac77c22f77ad66efa4182ea42b25e6cd83853abc41913"
+    },
+    {
+      "path": "website/tools/check_export.py",
+      "received_sha256": "08ac1e0fb980802cc0d27818d278ce1507ca2f99023373693d655beed321aeda",
+      "release_sha256": "e6987c9e05339ff5b262ee669899258b854eb5c4a0c6e8958ff9f49b3d99d69b"
+    },
+    {
+      "path": "website/vite.config.ts",
+      "received_sha256": "977ba6fe280c94974658deb59c40f23de21aeb9e711d5205146401d763792e86",
+      "release_sha256": "c7f07daf1ad7a2074fd4051ffdb1f6be5602be07d30f9869eff0a02424466cf8"
+    }
+  ]
+}

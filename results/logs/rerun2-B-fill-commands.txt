@@ -1,0 +1,1 @@
+cd ../../toolkit && PRT_SHARED_MODEL=1 PRT_HEAVY_GB=6 python3 -m prt heavy -- /usr/bin/env -i HOME=~ PATH=/usr/bin:/bin PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=./environment/rerun2-tmp/pycache ./environment/.venv-rerun2/bin/python ./scripts/run_extension.py --run-id rerun2-B --blocks B --resume --host http://127.0.0.1:11434

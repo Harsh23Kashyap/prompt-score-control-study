@@ -1,0 +1,48 @@
+{
+ "label": "authored diagnostic",
+ "file": "GPT-Researcher/gpt-4o_normal_domain_1.0_5_random_random/results_reconstructed_Evaluation Set - SESSION14-GR-GPT4.csv",
+ "file_sha256": "0f424df9187c09308b29b7122365d7bc422357ab656075ca962d219738a477bf",
+ "rows": 20,
+ "dims": {
+  "func": {
+   "column": "obels_functional_equivalence",
+   "mean": 0.77,
+   "value_counts": {
+    "0.8": 18,
+    "0.5": 2
+   },
+   "distinct_values": 2,
+   "modal_count": 18
+  },
+  "dom": {
+   "column": "obels_domain_type_equivalence",
+   "mean": 0.7350000000000001,
+   "value_counts": {
+    "1.0": 1,
+    "0.8": 12,
+    "0.6": 6,
+    "0.5": 1
+   },
+   "distinct_values": 4,
+   "modal_count": 12
+  },
+  "judge": {
+   "column": "llm_judge_similarity",
+   "mean": 0.41500000000000004,
+   "value_counts": {
+    "0.9": 1,
+    "0.8": 1,
+    "0.7": 1,
+    "0.6": 3,
+    "0.5": 2,
+    "0.4": 4,
+    "0.3": 4,
+    "0.2": 1,
+    "0.1": 1,
+    "0.0": 2
+   },
+   "distinct_values": 10,
+   "modal_count": 4
+  }
+ }
+}
