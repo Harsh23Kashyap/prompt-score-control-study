@@ -490,12 +490,12 @@ function renderBench(data: StudyData): void {
       vals.forEach((v, n) => tr.append(el("td", { class: `num${METRICS[n].id === metric ? " is-metric" : ""}`, "data-label": METRICS[n].name }, v === null ? "not stored" : fmt(METRICS[n].id, v))));
       tbody.append(tr);
     };
-    row("Own prompt, local scorer, mean of 3 seeds", METRICS.map((m) => valueOf(c, m.id, "local")));
+    row("Own prompt, local score", METRICS.map((m) => valueOf(c, m.id, "local")));
     row("Own prompt, paper's scorer", METRICS.map((m) => valueOf(c, m.id, "released")));
     c.wrong.forEach((w) => row(`Prompt ${w.j + 1}, mismatched pair`, METRICS.map((m) => (m.id === "sbert" ? null : w[m.id as Dim]))));
     row("Mismatched mean, 3 prompts", METRICS.map((m) => wrongMean(c, m.id)));
     table.append(tbody);
-    panel.append(table);
+    panel.append(table, el("p", { class: "provenance" }, "Local LLM scores average three seeds. SBERT is a single cosine value for each pair; seeds do not apply."));
     partners.replaceChildren();
     partners.append(el("h3", {}, "The 3 prompts it was scored against"));
     const ol = el("ul", { class: "partners" });
