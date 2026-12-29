@@ -1,5 +1,9 @@
 # Mismatched-pair floor for prompt-leakage scores
 
+[Open the website](https://harsh-prompt-score-control-study.dhruv249983.chatgpt.site) · [Browse the source](https://github.com/Harsh23Kashyap/prompt-score-control-study)
+
+**Project guide:** [Results and limitations](FINDINGS.md) · [Study plan](PROTOCOL.md) · [Website setup](website/README.md) · [Release notes](SOURCE_RELEASE_NOTES.md)
+
 A re-scoring study of "Network-Level Prompt and Trait Leakage in Local Research Agents" (USENIX Security 2026, arXiv:2508.20282 v3). The paper shows that a passive network observer can reconstruct what a user asked a local research agent from the sequence of domains the agent visits, and reports that the reconstructions recover "over 73% of the functional and domain knowledge" of the original prompts.
 
 ## The question
