@@ -4,7 +4,7 @@
   --slate: #6d8bb0; --link: #465f7d; --floor: #7e7870; --on-slate: #17130f;
   --font-head: "Archivo Variable", "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-text: "Source Serif 4 Variable", "Source Serif 4", Georgia, serif;
-  --t-13: 0.8125rem; --t-16: 1rem; --t-20: 1.25rem; --t-32: 2rem; --t-40: 2.5rem; --t-50: 3.125rem;
+  --t-13: 0.875rem; --t-16: 1rem; --t-20: 1.25rem; --t-32: 2rem; --t-40: 2.5rem; --t-50: 3.125rem;
   --s-1: 8px; --s-2: 16px; --s-3: 24px; --s-4: 32px; --s-6: 48px; --s-8: 64px; --s-12: 96px;
   --r: 8px;
   --action: var(--slate);
@@ -149,7 +149,7 @@ table, .t-stat, .num { font-variant-numeric: tabular-nums; }
 .trace__meta { font: 400 var(--t-13)/1.4 var(--font-head); color: var(--graphite); margin: var(--s-1) 0 var(--s-2); }
 .rail { margin: 0; }
 .rail svg { display: block; width: 100%; height: auto; }
-.rail text { font-family: var(--font-head); font-size: 13px; fill: var(--ink); }
+.rail text { font-family: var(--font-head); font-size: 14px; fill: var(--ink); }
 .rail .rail__axis { stroke: var(--rule); stroke-width: 1; }
 .rail .rail__tick { fill: var(--graphite); }
 .dot-true { fill: var(--slate); stroke: var(--ink); stroke-width: 1; }
@@ -164,7 +164,7 @@ table, .t-stat, .num { font-variant-numeric: tabular-nums; }
 .pl-box--key { stroke: var(--slate); stroke-width: 2.5; }
 .pl-line { stroke: var(--graphite); }
 .pl-text text { font-family: var(--font-head); fill: var(--ink); }
-.pl-text .pl-sub { fill: var(--graphite); font-size: 13px; }
+.pl-text .pl-sub { fill: var(--graphite); font-size: 14px; }
 .steps { list-style: none; padding-left: 0; margin: 0 0 var(--s-2); }
 .steps li { margin-bottom: var(--s-1); }
 
@@ -180,7 +180,7 @@ table, .t-stat, .num { font-variant-numeric: tabular-nums; }
 /* Control chart */
 .chart-fig { margin: 0; }
 .chart svg { width: 100%; height: auto; display: block; }
-.chart text { font-family: var(--font-head); font-size: 13px; fill: var(--ink); }
+.chart text { font-family: var(--font-head); font-size: 14px; fill: var(--ink); }
 .chart .lab-muted { fill: var(--graphite); }
 .chart .grid { stroke: var(--rule); stroke-width: 1; }
 .chart .zero { stroke: var(--graphite); stroke-width: 1; }
@@ -294,10 +294,10 @@ details > :not(summary) { margin-top: var(--s-2); }
 .footer__legal p { margin: 0 0 var(--s-1); }
 .bars { margin: 0; }
 .bars svg { width: 100%; height: auto; display: block; }
-.bars text { font-family: var(--font-head); font-size: 13px; fill: var(--ink); }
+.bars text { font-family: var(--font-head); font-size: 14px; fill: var(--ink); }
 
 .bar-grid line { stroke: var(--rule); stroke-width: 1; }
-.bar-axis text { fill: var(--graphite); font-size: 13px; }
+.bar-axis text { fill: var(--graphite); font-size: 14px; }
 .bar { fill: var(--floor); }
 .bar--hi { fill: var(--slate); }
 /* Under 640px the bars turn into columns drawn at the phone column's width, so labels stay 13px and the bars stay tall. */
