@@ -406,7 +406,7 @@ function renderBench(data: StudyData): void {
   const exportStatus = el("p", { class: "export-status", id: "export-status", role: "status" });
   exportRow.append(exportBtn, exportStatus);
   const checkNote = el("p", { class: "hint" });
-  checkNote.innerHTML = "It carries the data file's sha256 and claim ids; check it with <code>python3 website/tools/check_export.py &lt;file&gt;</code>.";
+  checkNote.innerHTML = "The record includes its data hash and claim IDs. Verify it with <code>python3 website/tools/check_export.py &lt;file&gt;</code>.";
   const partners = el("div", { class: "partners-box" });
   aside.append(partners, exportRow, checkNote);
   const tabsHost = el("div", { class: "tabs-host" });

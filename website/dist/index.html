@@ -22,7 +22,7 @@
   <link rel="modulepreload" href="/assets/moments/moments.js">
   <link rel="modulepreload" href="/assets/moments/lib.js">
   <link rel="modulepreload" href="/assets/moments/counter-rolls/moment.js">
-  <script type="module" crossorigin src="/static/main-Cpw-nY6v.js"></script>
+  <script type="module" crossorigin src="/static/main-fIr85zTs.js"></script>
   <link rel="modulepreload" crossorigin href="/static/data-D3N6kpAO.js">
   <link rel="stylesheet" crossorigin href="/static/data-DSyABC6r.css">
   <link rel="canonical" href="https://harsh-prompt-score-control-study.dhruv249983.chatgpt.site/">
@@ -73,7 +73,7 @@
 
     <p id="status" class="wrap status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" class="wrap error" hidden>
-      <p><strong>The saved results could not be loaded.</strong> The page reads one file, data.json, from this site. Check the connection, then press Retry.</p>
+      <p><strong>The saved results could not be loaded.</strong> The page needs its saved results file. Check your connection and try again.</p>
       <button id="retry" class="btn btn--secondary" type="button">Retry</button>
     </div>
 
@@ -152,8 +152,8 @@
 
     <section class="section" id="bench" aria-labelledby="bench-h">
       <div class="wrap">
-        <h2 id="bench-h" class="measure">Case bench for one headline-file prompt and its trace</h2>
-        <p class="measure">Pick one of the 20 test prompts, then play the domains its agent contacted, in order.</p>
+        <h2 id="bench-h" class="measure">Explore a saved prompt and its domain trace</h2>
+        <p class="measure">Choose one of the 20 test prompts to replay the domains its agent contacted, in order.</p>
         <div id="app" class="bench" hidden></div>
       </div>
     </section>
@@ -246,18 +246,18 @@
       <div class="wrap split">
         <div class="measure">
           <h2 id="sources-h">Methods, evidence and sources of this reproduction</h2>
-          <h3>What this reproduction replicated</h3>
+          <h3>What was reproduced</h3>
           <p>The released per-prompt scores of the six Table 2 and 5 files, re-averaged column by column, and SBERT recomputed from each released text pair. No trace was re-collected and no attacker model was called.</p>
-          <h3>What the study extended and measured</h3>
+          <h3>How the mismatched-pair control was tested</h3>
           <p>Each headline reconstruction was scored by a local model against its own prompt and three other prompts from the same file, under a locally hash-sealed protocol, with 95% bootstrap intervals over prompts and labelled sensitivity checks.</p>
-          <h3>What the study's case bench does</h3>
+          <h3>How the interactive comparison works</h3>
           <p>It reads data.json, built only from validated results, and downloads a record that <span class="file">website/tools/check_export.py</span> checks against the shipped data.</p>
           <h3>Sources and licences of the study</h3>
           <p>The paper on arXiv, quoted only; prompts and domains from the authors' Hugging Face dataset, MIT; scores from their repository, which has no licence file, so its reconstruction texts stay there.</p>
           <p class="links-row"><a class="link-strong" href="./methods.html">Read the full methods, licences and every claim</a></p>
         </div>
         <figure class="record" data-ui="case-record" aria-labelledby="record-h">
-          <p class="record__head" id="record-h">Fields of the case record the bench downloads</p>
+          <p class="record__head" id="record-h">What the downloaded record contains</p>
           <dl class="record__rows" id="record-rows"><div><dt>status</dt><dd>Loading the record fields</dd></div></dl>
         </figure>
       </div>
@@ -268,7 +268,7 @@
     <div class="wrap">
       <div class="closing__cta">
         <h2 id="close-h">Case records for all 20 headline prompts</h2>
-        <p>Every number on this page comes from <span class="file">claims.json</span> and the validated result files. Pick any of the 20 prompts, compare its matched pair with its mismatched pairs, and download its record.</p>
+        <p>Every number on this page comes from <span class="file">claims.json</span> and the validated result files. Choose one of the 20 prompts to compare its matched and mismatched scores, then download the record.</p>
         <a class="btn btn--primary" href="#bench">Compare a case</a>
       </div>
       <div class="closing__links">
