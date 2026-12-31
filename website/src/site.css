@@ -313,3 +313,7 @@ details > :not(summary) { margin-top: var(--s-2); }
 .doc-part { margin-top: var(--s-6); }
 .doc-part h2 { font-size: min(var(--t-32), 8vw); }
 .doc__footer { padding-block: var(--s-6); background: var(--shelf); }
+
+@media (max-width: 639px) {
+  .record__rows dt { flex-basis: min(7rem, 100%); min-width: 0; }
+}
